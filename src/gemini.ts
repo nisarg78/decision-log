@@ -22,6 +22,7 @@ export class Gemini {
     private readonly apiKey: string,
     readonly models: Models,
     readonly embeddingDims: number,
+    private readonly base: string = GEMINI_BASE,
   ) {}
 
   private async request(url: string, body: unknown | null, signal?: AbortSignal): Promise<Response> {
@@ -65,7 +66,7 @@ export class Gemini {
   /** Ask for a JSON object matching `schema` (Gemini's OpenAPI-style schema). */
   async generateJson(tier: Tier, system: string, prompt: string, schema: unknown, temperature = 0.4): Promise<unknown> {
     const model = this.models[tier];
-    const res = await this.request(`${GEMINI_BASE}/models/${model}:generateContent`, {
+    const res = await this.request(`${this.base}/models/${model}:generateContent`, {
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: "user", parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: "application/json", responseSchema: schema, temperature },
@@ -76,7 +77,7 @@ export class Gemini {
   /** Embed text for similarity search. Returns the vector and the model that made it. */
   async embed(text: string): Promise<{ vector: number[]; model: string }> {
     const model = this.models.embedding;
-    const res = await this.request(`${GEMINI_BASE}/models/${model}:embedContent`, {
+    const res = await this.request(`${this.base}/models/${model}:embedContent`, {
       model: `models/${model}`,
       content: { parts: [{ text }] },
       outputDimensionality: this.embeddingDims,
@@ -91,7 +92,7 @@ export class Gemini {
     contents: { role: "user" | "model"; text: string }[],
   ): AsyncGenerator<string> {
     const model = this.models[tier];
-    const res = await this.request(`${GEMINI_BASE}/models/${model}:streamGenerateContent?alt=sse`, {
+    const res = await this.request(`${this.base}/models/${model}:streamGenerateContent?alt=sse`, {
       systemInstruction: { parts: [{ text: system }] },
       contents: contents.map((c) => ({ role: c.role, parts: [{ text: c.text }] })),
       generationConfig: { temperature: 0.7 },
@@ -117,7 +118,7 @@ export class Gemini {
 
   /** Models this key can use (for the "Test Gemini" button). */
   async listModels(): Promise<{ id: string; display_name: string; methods: string[] }[]> {
-    const res = await this.request(`${GEMINI_BASE}/models?pageSize=200`, null);
+    const res = await this.request(`${this.base}/models?pageSize=200`, null);
     const body = (await res.json()) as {
       models?: { name?: string; displayName?: string; supportedGenerationMethods?: string[] }[];
     };
@@ -211,5 +212,6 @@ export async function openAi(env: Env, target: AiTarget = {}): Promise<Gemini> {
     throw new ApiError(503, "ai_not_configured", "No Gemini API key is set on the server (GEMINI_API_KEY).");
   }
   const dims = Number(env.GEMINI_EMBEDDING_DIMS) || 768;
-  return new Gemini(env.GEMINI_API_KEY, activeModels(env, settings), dims);
+  const base = env.GEMINI_BASE_URL && /^https?:\/\//.test(env.GEMINI_BASE_URL) ? env.GEMINI_BASE_URL.replace(/\/$/, "") : GEMINI_BASE;
+  return new Gemini(env.GEMINI_API_KEY, activeModels(env, settings), dims, base);
 }

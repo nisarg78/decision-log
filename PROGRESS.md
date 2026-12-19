@@ -47,3 +47,16 @@
 
 ## Gate B: green
 - Vitest 86/86: private = 0 Gemini calls (incl. embeddings), AI off = 0 calls, 429 retried once, mismatched embedding model skipped, history excludes private, streamed replies saved.
+
+## Tasks 9–13: web app (passing)
+Built together because the screens share one shell; each task has its own checks in `scripts/ui_check.py`.
+- **9 Shell:** `public/` is vanilla ES modules, no build step. One `<script type="module">`; no inline scripts, handlers or style attributes (checked statically). Bottom sheets (`<dialog>`) for every confirmation. Gemini replies go through `js/markdown.js`, which escapes all HTML before applying Markdown.
+- **10 Capture:** Quick Dump → coach structures the note into a draft (or keeps it as context when AI is off/private). 3 steps with ticks, "X of 7 done", lock sheet in margin red.
+- **11 Review:** Original | Reflect | Audit tabs; 2×2 grid Earned / Bad Luck / Lucky / Lesson.
+- **12 Offline:** service worker caches the app shell (network-first, `/api` never cached). Drafts and reflections live in localStorage until synced; banner says "saved on this phone only"; reconnect syncs; lock/complete need the server and say why.
+- **13 iPhone polish:** 44px targets, 17px inputs, `100dvh`, safe areas, `touch-action: manipulation`, reduced motion.
+- Local test rig: `scripts/dev-fresh.sh` (empty local D1 + `scripts/fake-gemini.mjs`), via an optional `GEMINI_BASE_URL` var used only locally. A first CSP test also showed the policy blocks injected stylesheets.
+
+## Gate C: green
+- `scripts/ui_check.py`, light + dark at 390×844, from an empty database: 47 checks, 0 problems (0 console errors, 0 failed requests, 0 CSP violations, 0 overflow, 0 small targets, 0 contrast failures). The auditor itself was mutation-tested and catches planted defects.
+- tsc + Vitest still green (86/86).
