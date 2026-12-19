@@ -10,6 +10,8 @@ export default defineConfig(async () => {
         remoteBindings: false,
         wrangler: { configPath: "./wrangler.jsonc" },
         miniflare: {
+          // A second, empty database so export -> import round trips can be tested.
+          d1Databases: { DB2: "import-target" },
           bindings: {
             TEST_MIGRATIONS: migrations,
             APP_PASSPHRASE: "correct horse battery staple test passphrase",

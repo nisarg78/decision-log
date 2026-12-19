@@ -1,0 +1,431 @@
+// Export (JSON backup + readable Markdown) and Import.
+//
+// Import rules:
+//   * Never overwrites anything: decisions whose id already exists are skipped entirely, and every
+//     insert is INSERT OR IGNORE (never REPLACE, which would DELETE locked rows).
+//   * The lock triggers stay in force. A locked or completed decision is inserted as a DRAFT and
+//     walked forward through the legal status changes, each UPDATE guarded by the expected status.
+//   * Statements are grouped into db.batch() calls (a batch counts as one query toward D1's
+//     50-queries-per-invocation limit). The app sends large files in several requests.
+//   * Embeddings are not exported (they're large and can be rebuilt).
+
+import { cleanPhase1, cleanPhase2, MAX_TITLE } from "./decisions";
+import { type DecisionRow, nowIso, toDecision } from "./db";
+import { ApiError, json, readJson, SECURITY_HEADERS } from "./http";
+import type { Route } from "./router";
+import type { Decision, Status } from "./types";
+import { STATUSES } from "./types";
+
+export const EXPORT_FORMAT = "decision-log-export";
+export const EXPORT_VERSION = 1;
+/** Per request; the app splits bigger files. Keeps each request well inside the CPU limit. */
+export const IMPORT_MAX_DECISIONS = 50;
+export const IMPORT_MAX_MESSAGES = 500;
+const DECISIONS_PER_BATCH = 20;
+const MESSAGES_PER_BATCH = 200;
+const IDS_PER_LOOKUP = 90; // D1 allows 100 bound parameters per statement.
+
+type ExportedDecision = Omit<Decision, "has_embedding">;
+
+interface ThreadRow {
+  id: string;
+  title: string;
+  model_tier: string;
+  use_history: number;
+  created_at: string;
+  updated_at: string;
+}
+
+interface MessageRow {
+  id: string;
+  thread_id: string;
+  role: string;
+  content: string;
+  model: string | null;
+  created_at: string;
+}
+
+interface SettingRow {
+  key: string;
+  value: string;
+  updated_at: string;
+}
+
+export interface ExportFile {
+  format: string;
+  version: number;
+  exported_at: string;
+  decisions: ExportedDecision[];
+  chat_threads: ThreadRow[];
+  chat_messages: MessageRow[];
+  settings: SettingRow[];
+}
+
+export async function buildExport(db: D1Database): Promise<ExportFile> {
+  const [d, t, m, s] = await db.batch([
+    db.prepare("SELECT * FROM decisions ORDER BY created_at"),
+    db.prepare("SELECT * FROM chat_threads ORDER BY created_at"),
+    db.prepare("SELECT * FROM chat_messages ORDER BY thread_id, created_at"),
+    db.prepare("SELECT * FROM settings ORDER BY key"),
+  ]);
+  const decisions = (d!.results as DecisionRow[]).map((row) => {
+    const { has_embedding: _drop, ...rest } = toDecision(row);
+    return rest;
+  });
+  return {
+    format: EXPORT_FORMAT,
+    version: EXPORT_VERSION,
+    exported_at: nowIso(),
+    decisions,
+    chat_threads: t!.results as ThreadRow[],
+    chat_messages: m!.results as MessageRow[],
+    settings: s!.results as SettingRow[],
+  };
+}
+
+// ---------- Markdown ----------
+
+function mdEscape(s: string): string {
+  return s.replace(/\r\n/g, "\n");
+}
+
+function section(title: string, body: string | null | undefined): string {
+  return body && body.trim() ? `**${title}**\n\n${mdEscape(body.trim())}\n\n` : "";
+}
+
+export function toMarkdown(file: ExportFile): string {
+  const out: string[] = [`# Decision Log\n\nExported ${file.exported_at}. ${file.decisions.length} decisions.\n`];
+  for (const d of file.decisions) {
+    const p = d.phase1;
+    out.push(`\n---\n\n## ${mdEscape(d.title)}\n`);
+    const meta = [`Status: ${d.status}`];
+    if (d.impact_type) meta.push(`Impact: ${d.impact_type}`);
+    if (d.locked_at) meta.push(`Locked: ${d.locked_at}`);
+    if (d.review_date) meta.push(`Review date: ${d.review_date}`);
+    if (d.completed_at) meta.push(`Reviewed: ${d.completed_at}`);
+    if (d.is_private) meta.push("Private (never sent to Gemini)");
+    out.push(`${meta.join("  \n")}\n\n### Before (Phase 1)\n\n`);
+    out.push(section("The decision", p.decision_statement));
+    if (p.options_considered.length) {
+      out.push(
+        `**Options considered**\n\n${p.options_considered
+          .map((o) => `- ${mdEscape(o)}${o === p.chosen_option ? " **(chosen)**" : ""}`)
+          .join("\n")}\n\n`,
+      );
+    }
+    out.push(section("Reasoning and evidence", p.reasoning_and_evidence));
+    if (p.assumptions.length) out.push(`**Assumptions**\n\n${p.assumptions.map((a) => `- ${mdEscape(a)}`).join("\n")}\n\n`);
+    out.push(section("What success looks like", p.success_criteria));
+    out.push(section("Downside and regret check", p.downside_or_regret_check));
+    for (const q of p.custom_questions) out.push(section(q.question, q.answer));
+    if (d.phase2) {
+      const r = d.phase2;
+      out.push("### After (Phase 2)\n\n");
+      out.push(section("What actually happened", r.actual_outcome));
+      if (r.assumption_audit.length) {
+        out.push(
+          `**Assumptions**\n\n${r.assumption_audit
+            .map((a) => `- ${a.held ? "Held" : "Did not hold"}: ${mdEscape(a.assumption)}${a.note ? ` (${mdEscape(a.note)})` : ""}`)
+            .join("\n")}\n\n`,
+        );
+      }
+      out.push(section("What I missed", r.blind_spots));
+      out.push(section("What I'd change about my process", r.process_improvements));
+      out.push(
+        section(
+          "Would I make the same call again?",
+          `${r.would_decide_again ? "Yes" : "No"}${r.would_decide_again_note ? `. ${r.would_decide_again_note}` : ""}`,
+        ),
+      );
+    }
+    if (d.audit) {
+      out.push("### Coach's audit\n\n");
+      out.push(section("Wisdom rule", d.audit.wisdom_rule));
+      out.push(section("Verdict", `${d.audit.quadrant} (process ${d.audit.process_quality}, outcome ${d.audit.outcome_quality})`));
+      out.push(section("Process", d.audit.process_assessment));
+      out.push(section("Luck", d.audit.luck_assessment));
+    }
+  }
+  if (file.chat_threads.length) {
+    out.push(`\n---\n\n# Ask Gemini chats\n`);
+    for (const t of file.chat_threads) {
+      out.push(`\n## ${mdEscape(t.title)}\n\n`);
+      for (const m of file.chat_messages.filter((x) => x.thread_id === t.id)) {
+        out.push(`**${m.role === "user" ? "You" : "Gemini"}:** ${mdEscape(m.content)}\n\n`);
+      }
+    }
+  }
+  return out.join("");
+}
+
+// ---------- Import ----------
+
+interface ImportResult {
+  imported: { decisions: number; chat_threads: number; chat_messages: number; settings: number };
+  skipped: { id: string; kind: string; reason: string }[];
+}
+
+function str(v: unknown): string | null {
+  return typeof v === "string" && v.trim() !== "" ? v : null;
+}
+
+function validateDecision(raw: unknown): { ok: true; d: ExportedDecision } | { ok: false; reason: string } {
+  const d = (raw ?? {}) as Record<string, unknown>;
+  const id = str(d.id);
+  if (!id || !/^[0-9a-fA-F-]{36}$/.test(id)) return { ok: false, reason: "missing or invalid id" };
+  const title = str(d.title);
+  if (!title || title.length > MAX_TITLE) return { ok: false, reason: "missing or too-long title" };
+  const status = d.status as Status;
+  if (!STATUSES.includes(status)) return { ok: false, reason: "unknown status" };
+  if (!str(d.created_at)) return { ok: false, reason: "missing created_at" };
+  let phase1;
+  let phase2 = null;
+  try {
+    phase1 = cleanPhase1(d.phase1);
+    if (status === "COMPLETED") phase2 = cleanPhase2(d.phase2);
+  } catch (e) {
+    return { ok: false, reason: e instanceof Error ? e.message : "invalid phase data" };
+  }
+  if (status !== "DRAFT" && (!str(d.locked_at) || !phase1.review_date)) {
+    return { ok: false, reason: "locked decision without locked_at or review_date" };
+  }
+  if (status === "COMPLETED" && !str(d.completed_at)) return { ok: false, reason: "completed decision without completed_at" };
+  return {
+    ok: true,
+    d: {
+      ...(d as unknown as ExportedDecision),
+      id,
+      title,
+      status,
+      phase1,
+      phase2,
+      is_private: d.is_private === true,
+      description: typeof d.description === "string" ? d.description : "",
+    },
+  };
+}
+
+type Kind = "decision" | "decision_step" | "chat_thread" | "chat_message" | "setting";
+interface Item {
+  stmt: D1PreparedStatement;
+  kind: Kind;
+}
+
+/** Marks rows created by this import; every follow-up step only touches marked rows. */
+const IMPORT_MARK = "__importing__";
+
+function decisionStatements(db: D1Database, d: ExportedDecision): Item[] {
+  const s: D1PreparedStatement[] = [];
+  const updated = str(d.updated_at) ?? d.created_at;
+  s.push(
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO decisions
+           (id, title, description, category, impact_type, is_private, created_at, updated_at, phase_1_json, triage_json, challenge_json)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?11, ?8, ?9, ?10)`,
+      )
+      .bind(
+        d.id,
+        d.title,
+        d.description,
+        d.category ?? null,
+        ["hat", "haircut", "tattoo"].includes(d.impact_type ?? "") ? d.impact_type : null,
+        d.is_private ? 1 : 0,
+        d.created_at,
+        JSON.stringify(d.phase1),
+        d.triage ? JSON.stringify(d.triage) : null,
+        d.challenge ? JSON.stringify(d.challenge) : null,
+        IMPORT_MARK,
+      ),
+  );
+  const order: Status[] = ["DRAFT", "LOCKED", "PENDING_REVIEW", "COMPLETED"];
+  const target = order.indexOf(d.status);
+  if (target >= 1) {
+    s.push(
+      db
+        .prepare(
+          "UPDATE decisions SET status = 'LOCKED', locked_at = ?2, review_date = ?3 WHERE id = ?1 AND status = 'DRAFT' AND updated_at = ?4",
+        )
+        .bind(d.id, d.locked_at, d.phase1.review_date, IMPORT_MARK),
+    );
+  }
+  if (target >= 2) {
+    s.push(
+      db
+        .prepare("UPDATE decisions SET status = 'PENDING_REVIEW' WHERE id = ?1 AND status = 'LOCKED' AND updated_at = ?2")
+        .bind(d.id, IMPORT_MARK),
+    );
+  }
+  if (target >= 3) {
+    s.push(
+      db
+        .prepare(
+          "UPDATE decisions SET status = 'COMPLETED', phase_2_json = ?2, completed_at = ?3 WHERE id = ?1 AND status = 'PENDING_REVIEW' AND updated_at = ?4",
+        )
+        .bind(d.id, JSON.stringify(d.phase2), d.completed_at, IMPORT_MARK),
+    );
+    if (d.audit) {
+      s.push(
+        db
+          .prepare(
+            "UPDATE decisions SET ai_audit_json = ?2, wisdom_rule = ?3, wisdom_category = ?4 WHERE id = ?1 AND updated_at = ?5",
+          )
+          .bind(d.id, JSON.stringify(d.audit), d.wisdom_rule ?? d.audit.wisdom_rule ?? null, d.wisdom_category ?? null, IMPORT_MARK),
+      );
+    }
+  }
+  s.push(db.prepare("UPDATE decisions SET updated_at = ?2 WHERE id = ?1 AND updated_at = ?3").bind(d.id, updated, IMPORT_MARK));
+  return s.map((stmt, i) => ({ stmt, kind: i === 0 ? "decision" : "decision_step" }));
+}
+
+async function existingIds(db: D1Database, table: string, ids: string[]): Promise<Set<string>> {
+  const found = new Set<string>();
+  const lookups: D1PreparedStatement[] = [];
+  for (let i = 0; i < ids.length; i += IDS_PER_LOOKUP) {
+    const chunk = ids.slice(i, i + IDS_PER_LOOKUP);
+    lookups.push(
+      db.prepare(`SELECT id FROM ${table} WHERE id IN (${chunk.map((_, j) => `?${j + 1}`).join(", ")})`).bind(...chunk),
+    );
+  }
+  if (lookups.length) {
+    for (const res of await db.batch<{ id: string }>(lookups)) for (const r of res.results) found.add(r.id);
+  }
+  return found;
+}
+
+export async function importData(db: D1Database, raw: unknown): Promise<ImportResult> {
+  const file = (raw ?? {}) as Partial<ExportFile>;
+  if (file.format !== EXPORT_FORMAT) throw new ApiError(400, "bad_request", "This isn't a Decision Log export file.");
+  if (file.version !== EXPORT_VERSION) throw new ApiError(400, "bad_request", `Unsupported export version ${String(file.version)}.`);
+  const decisions = Array.isArray(file.decisions) ? file.decisions : [];
+  const threads = Array.isArray(file.chat_threads) ? file.chat_threads : [];
+  const messages = Array.isArray(file.chat_messages) ? file.chat_messages : [];
+  const settings = Array.isArray(file.settings) ? file.settings : [];
+  if (decisions.length > IMPORT_MAX_DECISIONS || messages.length > IMPORT_MAX_MESSAGES) {
+    throw new ApiError(
+      413,
+      "too_large",
+      `Send at most ${IMPORT_MAX_DECISIONS} decisions and ${IMPORT_MAX_MESSAGES} messages per request (the app splits files automatically).`,
+    );
+  }
+
+  const result: ImportResult = { imported: { decisions: 0, chat_threads: 0, chat_messages: 0, settings: 0 }, skipped: [] };
+
+  // Decisions
+  const valid: ExportedDecision[] = [];
+  for (const raw of decisions) {
+    const v = validateDecision(raw);
+    if (v.ok) valid.push(v.d);
+    else result.skipped.push({ id: String((raw as { id?: unknown })?.id ?? "?"), kind: "decision", reason: v.reason });
+  }
+  const existing = await existingIds(db, "decisions", valid.map((d) => d.id));
+  const fresh = valid.filter((d) => {
+    if (existing.has(d.id)) {
+      result.skipped.push({ id: d.id, kind: "decision", reason: "already exists (left unchanged)" });
+      return false;
+    }
+    return true;
+  });
+  const batches: Item[][] = [];
+  for (let i = 0; i < fresh.length; i += DECISIONS_PER_BATCH) {
+    batches.push(fresh.slice(i, i + DECISIONS_PER_BATCH).flatMap((d) => decisionStatements(db, d)));
+  }
+
+  // Chat threads, then messages whose thread exists in the file or the database.
+  const validThreads = threads.filter(
+    (t): t is ThreadRow => !!str(t?.id) && !!str(t?.title) && !!str(t?.created_at),
+  );
+  const existingThreads = await existingIds(db, "chat_threads", validThreads.map((t) => t.id));
+  const threadIds = new Set([...validThreads.map((t) => t.id), ...existingThreads]);
+  const threadStmts = validThreads
+    .filter((t) => !existingThreads.has(t.id))
+    .map((t): Item => ({
+      kind: "chat_thread",
+      stmt: db
+        .prepare(
+          `INSERT OR IGNORE INTO chat_threads (id, title, model_tier, use_history, created_at, updated_at)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6)`,
+        )
+        .bind(
+          t.id,
+          t.title.slice(0, 200),
+          ["fast", "balanced", "deep"].includes(t.model_tier) ? t.model_tier : "balanced",
+          t.use_history === 1 ? 1 : 0,
+          t.created_at,
+          str(t.updated_at) ?? t.created_at,
+        ),
+    }));
+  if (threadStmts.length) batches.push(threadStmts);
+
+  const msgStmts: Item[] = [];
+  for (const m of messages) {
+    if (!str(m?.id) || !threadIds.has(m.thread_id) || !["user", "model"].includes(m.role) || typeof m.content !== "string") {
+      result.skipped.push({ id: String(m?.id ?? "?"), kind: "chat_message", reason: "invalid or its chat is missing" });
+      continue;
+    }
+    msgStmts.push({
+      kind: "chat_message",
+      stmt: db
+        .prepare(
+          "INSERT OR IGNORE INTO chat_messages (id, thread_id, role, content, model, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+        )
+        .bind(m.id, m.thread_id, m.role, m.content, m.model ?? null, str(m.created_at) ?? nowIso()),
+    });
+  }
+  for (let i = 0; i < msgStmts.length; i += MESSAGES_PER_BATCH) batches.push(msgStmts.slice(i, i + MESSAGES_PER_BATCH));
+
+  // Settings: existing values on this server win.
+  const settingStmts = settings
+    .filter((s) => !!str(s?.key) && typeof s.value === "string")
+    .map(
+      (s): Item => ({
+        kind: "setting",
+        stmt: db
+          .prepare("INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES (?1, ?2, ?3)")
+          .bind(s.key, s.value, str(s.updated_at) ?? nowIso()),
+      }),
+    );
+  if (settingStmts.length) batches.push(settingStmts);
+
+  for (const batch of batches) {
+    const results = await db.batch(batch.map((item) => item.stmt));
+    results.forEach((r, i) => {
+      const kind = batch[i]!.kind;
+      if (!r.meta.changes || kind === "decision_step") return;
+      const key = kind === "decision" ? "decisions" : kind === "chat_thread" ? "chat_threads" : kind === "chat_message" ? "chat_messages" : "settings";
+      result.imported[key] += 1;
+    });
+  }
+  return result;
+}
+
+// ---------- routes ----------
+
+function today(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+async function exportHandler(request: Request, env: Env): Promise<Response> {
+  const format = new URL(request.url).searchParams.get("format") ?? "json";
+  const file = await buildExport(env.DB);
+  if (format === "md") {
+    return new Response(toMarkdown(file), {
+      headers: {
+        ...SECURITY_HEADERS,
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Content-Disposition": `attachment; filename="decision-log-${today()}.md"`,
+      },
+    });
+  }
+  if (format !== "json") throw new ApiError(400, "bad_request", "format must be json or md.");
+  return json(file, 200, { "Content-Disposition": `attachment; filename="decision-log-${today()}.json"` });
+}
+
+async function importHandler(request: Request, env: Env): Promise<Response> {
+  return json(await importData(env.DB, await readJson(request)));
+}
+
+export const exportRoutes: Route[] = [
+  { method: "GET", pattern: /^\/api\/export$/, handler: (r, e) => exportHandler(r, e) },
+  { method: "POST", pattern: /^\/api\/import$/, handler: (r, e) => importHandler(r, e) },
+];

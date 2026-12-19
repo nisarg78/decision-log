@@ -79,9 +79,9 @@
       ],
       "gate": "A",
       "acceptance": "Vitest: export -> import into empty DB round-trips decisions, chat_threads, chat_messages, settings; importing over locked rows never alters them",
-      "status": "todo",
-      "attempts": 0,
-      "evidence": null
+      "status": "passing",
+      "attempts": 1,
+      "evidence": "Vitest 47/47 (5 files): JSON export has all 4 tables, no embeddings, attachment header; Markdown bundle readable; export/import need sign-in; export -> import into empty DB2 -> re-export is identical (5 decisions in all 4 states, 1 thread, 2 messages, 1 setting) and triggers still protect imported locked rows; tampered same-id import changes nothing; invalid entries skipped with reasons; 50 completed decisions import in one request via batching; 51 -> 413; non-export files -> 400. Defense in depth: import marker guard verified by probe with id-check disabled (existing row byte-identical)."
     },
     {
       "id": 5,

@@ -20,3 +20,12 @@
 - Fix found while porting: Workers run on UTC, so "today" now comes from the phone's `X-Local-Date` header (trusted only within 1 day of UTC).
 - New rule: the chosen option must be one of the listed options.
 - Self-review caught a test that dropped a trigger to simulate time passing; replaced with an honest one-day-ahead test.
+
+## Task 8: Export and import (passing)
+- `GET /api/export?format=json|md`, `POST /api/import`. JSON includes decisions, chat_threads, chat_messages, settings; embeddings are left out (large; rebuilt later).
+- Import walks locked/completed decisions forward from DRAFT so every trigger still applies; `INSERT OR IGNORE` only; existing ids skipped.
+- Defense in depth found during self-review: follow-up import steps only touch rows carrying an `__importing__` marker, so existing rows stay untouched even if the id check failed (proved with a probe).
+- D1 counts a whole `db.batch()` as one query; import is capped at 50 decisions per request and the app will split bigger files.
+
+## Gate A: green
+- tsc (src + tests) 0 errors; Vitest 47/47 across schema, auth, auth-global, decisions, export.
