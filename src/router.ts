@@ -2,6 +2,7 @@
 // marked `open: true`.
 
 import { checkSameOrigin, hasValidSession, login, logout } from "./auth";
+import { chatRoutes } from "./chat";
 import { auditAfterComplete, coachRoutes, embedAfterLock } from "./coach";
 import { decisionRoutes, setDecisionHooks } from "./decisions";
 import { exportRoutes } from "./export";
@@ -40,7 +41,7 @@ const coreRoutes: Route[] = [
   },
 ];
 
-const routes: Route[] = [...coreRoutes, ...decisionRoutes, ...coachRoutes, ...exportRoutes, ...settingsRoutes];
+const routes: Route[] = [...coreRoutes, ...decisionRoutes, ...coachRoutes, ...chatRoutes, ...exportRoutes, ...settingsRoutes];
 
 // The AI audit after completing a review, and the embedding stored after locking.
 setDecisionHooks({ afterComplete: auditAfterComplete, afterLock: embedAfterLock });

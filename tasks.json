@@ -115,9 +115,9 @@
       ],
       "gate": "B",
       "acceptance": "Vitest: stream saves completed reply; history context excludes private decisions",
-      "status": "todo",
-      "attempts": 0,
-      "evidence": null
+      "status": "passing",
+      "attempts": 1,
+      "evidence": "Vitest 86/86 (8 files), stable over 2 runs. Threads CRUD (messages cascade on delete); validation 422/400/404/401; SSE stream deltas join to full reply, done event names model; user+model messages saved and chat titled from first question; reader.cancel() after first chunk -> complete reply still saved (ctx.waitUntil); earlier turns sent as context; tier per thread/message (fast/deep models verified); Gemini 500 -> error event, question kept; use_history adds non-private wisdom + decisions and never the private one; toggle off sends no history block; AI off -> 503 before saving, 0 calls."
     },
     {
       "id": 9,

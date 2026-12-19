@@ -39,3 +39,11 @@
 - Ported prompts (triage, challenge, audit) + new Quick Dump structuring prompt; PROMPT_VERSION 2026-12-19.v2. Tiers: fast = structure/triage, balanced = challenge/audit, deep = challenge on tattoos.
 - Lock stores an embedding in the background (ctx.waitUntil); completion runs the audit; both skip private decisions; failures never lose data.
 - Attempt 1 failed for real reasons: tests were reaching the real network once lock/complete called Gemini, queued fake Responses crossed request contexts, and a ranking test was crowded by earlier data. Fixed with a permanent per-file network guard, lazily built fake responses, and an un-truncated ranking check.
+
+## Task 7: Ask Gemini chat (passing)
+- Threads + messages in D1; replies streamed as SSE (delta / done / error). The whole stream job runs in ctx.waitUntil, so closing the app mid-reply still saves the full answer (tested by cancelling after the first chunk).
+- "Use my decision history": non-private wisdom rules + top 3 relevant non-private decisions by keyword (no embedding quota spent); private rows excluded in SQL.
+- One test bug fixed: the system prompt legitimately mentions the history tag; the check now looks only at conversation turns.
+
+## Gate B: green
+- Vitest 86/86: private = 0 Gemini calls (incl. embeddings), AI off = 0 calls, 429 retried once, mismatched embedding model skipped, history excludes private, streamed replies saved.
