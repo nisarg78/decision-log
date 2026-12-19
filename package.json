@@ -1,0 +1,20 @@
+{
+  "name": "decision-log",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Decision Log: Cloudflare Worker + D1 + Gemini, installable on iPhone",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.0"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "project": "decision-log v2",
+  "gates": {
+    "A": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "B": [
+      5,
+      6,
+      7
+    ],
+    "C": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "C+": "evaluator loop, max 2",
+    "D": [
+      14
+    ]
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Worker skeleton: static assets, D1 binding, run_worker_first, noindex, CSP",
+      "depends_on": [],
+      "gate": "Gate 0",
+      "acceptance": "tsc passes; /api/health hits D1; decoy /api/probe.txt not served; browser page has 0 console errors; dry-run deploy builds",
+      "status": "passing",
+      "attempts": 1,
+      "evidence": "tsc 0 errors; GET /api/health -> {ok:true,database:true}; /api/probe.txt decoy -> Worker 404 JSON; Playwright 0 console errors; dry-run 2.34 KiB"
+    },
+    {
+      "id": 2,
+      "title": "D1 schema, lock triggers, indexes, is_private + embedding_model columns",
+      "depends_on": [
+        1
+      ],
+      "gate": "A",
+      "acceptance": "Vitest in workerd: raw SQL cannot edit/delete locked Phase 1, cannot move status backwards, cannot alter Phase 2 after COMPLETED",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 3,
+      "title": "Passphrase auth: SHA-256 + timingSafeEqual, HttpOnly session cookie, per-IP sliding cooldown + global cap",
+      "depends_on": [
+        2
+      ],
+      "gate": "A",
+      "acceptance": "Vitest: wrong passphrase 401; 11th bad attempt from same IP blocked; other IP still allowed below global cap; cookie HttpOnly/Secure/SameSite=Strict; unauthenticated /api/* returns 401",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 4,
+      "title": "Decisions API + state machine (port of v1 logic)",
+      "depends_on": [
+        3
+      ],
+      "gate": "A",
+      "acceptance": "Vitest: full DRAFT->LOCKED->PENDING_REVIEW->COMPLETED lifecycle, validation errors, 409 on locked edits, review-date promotion",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 8,
+      "title": "Export (JSON + Markdown) and Import (chunked db.batch, INSERT OR IGNORE) incl. chats + settings",
+      "depends_on": [
+        4
+      ],
+      "gate": "A",
+      "acceptance": "Vitest: export -> import into empty DB round-trips decisions, chat_threads, chat_messages, settings; importing over locked rows never alters them",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 5,
+      "title": "Gemini client: configurable models (+settings override), timeouts, single 429 retry w/ Retry-After, AI-off + private bypass",
+      "depends_on": [
+        4
+      ],
+      "gate": "B",
+      "acceptance": "Fake-Gemini Vitest: private decision = 0 calls (incl. embeddings); global AI off = 0 calls; 429 retried once; failures degrade cleanly",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 6,
+      "title": "Decision coach: Quick Dump structuring, triage, challenge, related, audit + wisdom rule",
+      "depends_on": [
+        5
+      ],
+      "gate": "B",
+      "acceptance": "Vitest: outputs validated/normalized; mismatched embedding_model vectors skipped; audit failure never loses the review",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 7,
+      "title": "Ask chat: threads, streaming replies, ctx.waitUntil save, Use-my-history (non-private only)",
+      "depends_on": [
+        5
+      ],
+      "gate": "B",
+      "acceptance": "Vitest: stream saves completed reply; history context excludes private decisions",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 9,
+      "title": "Web app shell: passphrase screen, 3 tabs (Log, Ask, Wisdom+Settings), safe Markdown, in-app sheets",
+      "depends_on": [
+        7,
+        8
+      ],
+      "gate": "C",
+      "acceptance": "ui_check.py: 0 console/CSP errors, 0 overflow; no inline scripts/handlers; no alert/confirm/prompt",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 10,
+      "title": "Capture: Quick Dump + 3-step Phase 1, X of Y done, lock ritual",
+      "depends_on": [
+        9,
+        6
+      ],
+      "gate": "C",
+      "acceptance": "ui_check.py flow: create -> fill -> lock passes",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 11,
+      "title": "Review: Original | Reflect | Audit tabs, 2x2 grid (Earned, Bad Luck, Lucky, Lesson)",
+      "depends_on": [
+        10
+      ],
+      "gate": "C",
+      "acceptance": "ui_check.py flow: review -> complete -> audit view passes",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 12,
+      "title": "Offline: local draft/reflection autosave, Saved-on-this-phone banner, sync on reconnect, offline lock blocked",
+      "depends_on": [
+        11
+      ],
+      "gate": "C",
+      "acceptance": "ui_check.py: offline text survives reload, syncs when online; offline lock blocked with explanation",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 13,
+      "title": "iPhone polish: 44px targets, 4.5:1 contrast, >=16px inputs, touch-action, safe areas, 100dvh, reduced motion",
+      "depends_on": [
+        12
+      ],
+      "gate": "C",
+      "acceptance": "ui_check.py reports 0 failures in light and dark",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    },
+    {
+      "id": 14,
+      "title": "check-gemini script + endpoint + Settings button/model overrides, README (Option A + B), packaging",
+      "depends_on": [
+        13
+      ],
+      "gate": "D",
+      "acceptance": "Full regression (tsc, Vitest, ui_check.py, wrangler deploy --dry-run) green; decision-log-v2.zip built",
+      "status": "todo",
+      "attempts": 0,
+      "evidence": null
+    }
+  ]
+}

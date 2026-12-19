@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Rename this to something hard to guess (e.g. "dl-7f3k9q"). It becomes part of your
+  // public address: https://<name>.<your-subdomain>.workers.dev
+  "name": "decision-log",
+
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The web app. Static files are served directly (free, unlimited);
+  // only /api/* runs the Worker.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "decision-log",
+      // Paste the ID shown when you create the database (Cloudflare dashboard → D1,
+      // or `npx wrangler d1 create decision-log`).
+      "database_id": "PASTE-YOUR-D1-DATABASE-ID-HERE",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Gemini model names. Change them here (or override in the app's Settings)
+  // without touching code. Secrets (APP_PASSPHRASE, GEMINI_API_KEY) are NOT set here:
+  // use the dashboard or `npx wrangler secret put`.
+  "vars": {
+    "GEMINI_MODEL_FAST": "gemini-3.5-flash-lite",
+    "GEMINI_MODEL_BALANCED": "gemini-3.8-flash",
+    "GEMINI_MODEL_DEEP": "gemini-4-carbon",
+    "GEMINI_EMBEDDING_MODEL": "gemini-embedding-2",
+    "GEMINI_EMBEDDING_DIMS": "768"
+  },
+
+  "observability": { "enabled": true }
+}
