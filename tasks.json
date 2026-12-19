@@ -55,9 +55,9 @@
       ],
       "gate": "A",
       "acceptance": "Vitest: wrong passphrase 401; 11th bad attempt from same IP blocked; other IP still allowed below global cap; cookie HttpOnly/Secure/SameSite=Strict; unauthenticated /api/* returns 401",
-      "status": "todo",
-      "attempts": 0,
-      "evidence": null
+      "status": "passing",
+      "attempts": 1,
+      "evidence": "Vitest 27/27 (3 files): wrong passphrase 401; 11th attempt from same IP 429 even with correct passphrase; other IP 200; sliding cooldown extends; success clears IP bucket; cookie HttpOnly+Secure+SameSite=Strict+Path=/+Max-Age=15552000; only SHA-256 token hash stored; missing/short APP_PASSPHRASE 503; protected routes 401 unauth/forged/expired/after logout; cross-origin POST 403; GLOBAL_MAX failures across 50 IPs pauses all sign-ins. Mutation (throttle disabled) fails 3 tests. tsc 0 errors."
     },
     {
       "id": 4,
