@@ -67,9 +67,9 @@
       ],
       "gate": "A",
       "acceptance": "Vitest: full DRAFT->LOCKED->PENDING_REVIEW->COMPLETED lifecycle, validation errors, 409 on locked edits, review-date promotion",
-      "status": "todo",
-      "attempts": 0,
-      "evidence": null
+      "status": "passing",
+      "attempts": 1,
+      "evidence": "Vitest 38/38 (4 files): full DRAFT->LOCKED->PENDING_REVIEW->COMPLETED lifecycle; lock lists every missing piece (422); edits/deletes/early completion after lock = 409; completion validation 422; second completion 409; chosen option must be one of the options; every assumption must be checked; review opens on user's local date (X-Local-Date, trusted within 1 day of UTC); far-off local dates ignored; privacy toggle clears embeddings; bad input 400/404/422. No test drops triggers (grep DROP TRIGGER = 0; trigger count asserted = 10). tsc 0 errors."
     },
     {
       "id": 8,

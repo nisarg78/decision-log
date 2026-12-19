@@ -2,6 +2,7 @@
 // marked `open: true`.
 
 import { checkSameOrigin, hasValidSession, login, logout } from "./auth";
+import { decisionRoutes } from "./decisions";
 import { ApiError, json } from "./http";
 
 export const VERSION = "2.0.0";
@@ -36,12 +37,7 @@ const coreRoutes: Route[] = [
   },
 ];
 
-const routes: Route[] = [...coreRoutes];
-
-/** Later tasks register their routes here. */
-export function registerRoutes(more: Route[]): void {
-  routes.push(...more);
-}
+const routes: Route[] = [...coreRoutes, ...decisionRoutes];
 
 export async function handleApi(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   checkSameOrigin(request);
