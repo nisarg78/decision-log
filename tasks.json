@@ -43,9 +43,9 @@
       ],
       "gate": "A",
       "acceptance": "Vitest in workerd: raw SQL cannot edit/delete locked Phase 1, cannot move status backwards, cannot alter Phase 2 after COMPLETED",
-      "status": "todo",
-      "attempts": 0,
-      "evidence": null
+      "status": "passing",
+      "attempts": 1,
+      "evidence": "Vitest (workerd + real SQLite): 13/13 pass; raw SQL cannot edit any Phase 1 field, delete locked rows, move status backwards/skip, write Phase 2 early or after COMPLETED, or store embeddings on private rows. Mutation check: removing decisions_phase1_frozen makes exactly that test fail. tsc src+tests 0 errors."
     },
     {
       "id": 3,
