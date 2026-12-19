@@ -5,6 +5,7 @@ import { checkSameOrigin, hasValidSession, login, logout } from "./auth";
 import { decisionRoutes } from "./decisions";
 import { exportRoutes } from "./export";
 import { ApiError, json } from "./http";
+import { settingsRoutes } from "./settings";
 
 export const VERSION = "2.0.0";
 
@@ -38,7 +39,7 @@ const coreRoutes: Route[] = [
   },
 ];
 
-const routes: Route[] = [...coreRoutes, ...decisionRoutes, ...exportRoutes];
+const routes: Route[] = [...coreRoutes, ...decisionRoutes, ...exportRoutes, ...settingsRoutes];
 
 export async function handleApi(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   checkSameOrigin(request);

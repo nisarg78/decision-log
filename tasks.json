@@ -91,9 +91,9 @@
       ],
       "gate": "B",
       "acceptance": "Fake-Gemini Vitest: private decision = 0 calls (incl. embeddings); global AI off = 0 calls; 429 retried once; failures degrade cleanly",
-      "status": "todo",
-      "attempts": 0,
-      "evidence": null
+      "status": "passing",
+      "attempts": 1,
+      "evidence": "Vitest 63/63 (6 files). AI gate refuses with 0 fetch calls for private decisions (403), AI off in Settings (503), no API key (503); 429 retried exactly once (2 calls) honouring Retry-After; second 429 -> 429 ai_rate_limited; retryDelay 30s -> no wait, 1 call, message says 30 seconds; 404 -> 502 with Google's message; timeout -> 504; embeddings report their model; SSE stream parsed, thinking parts skipped; models list mapped; Settings shows wrangler defaults, overrides take effect and clear; bad settings 400; key never in URL. Mutation (private check removed) fails the private test."
     },
     {
       "id": 6,

@@ -29,3 +29,8 @@
 
 ## Gate A: green
 - tsc (src + tests) 0 errors; Vitest 47/47 across schema, auth, auth-global, decisions, export.
+
+## Task 5: Gemini client (passing)
+- `src/gemini.ts`: one door (`openAi`) refuses before any network call when private / AI off / no key. Timeouts 45 s; one 429 retry honouring Retry-After or Google's `retryDelay` (waits up to 8 s, otherwise reports the wait).
+- `src/settings.ts`: AI on/off, default tier, model overrides (validated ids) on top of wrangler.jsonc defaults; `GET/PUT /api/settings`.
+- Tests use a fake Gemini that intercepts fetch and counts calls.
