@@ -67,7 +67,7 @@ describe("requests", () => {
 
   it("doesn't wait when Google asks for a long pause, and says how long", async () => {
     fake = installFakeGemini({
-      queue: [rateLimit(null, JSON.stringify({ error: { details: [{ retryDelay: "30s" }] } }))],
+        queue: [rateLimit(null, JSON.stringify({ error: { details: [{ retryDelay: "30s" }] } }))],
     });
     const g = await openAi(env);
     await expect(g.generateJson("fast", "s", "p", schema)).rejects.toMatchObject({
@@ -78,14 +78,12 @@ describe("requests", () => {
   });
 
   it("turns server errors and timeouts into clear messages", async () => {
-    fake = installFakeGemini({ queue: [Response.json({ error: { message: "model not found" } }, { status: 404 })] });
+    fake = installFakeGemini({ queue: [() => Response.json({ error: { message: "model not found" } }, { status: 404 })] });
     const g = await openAi(env);
     await expect(g.generateJson("fast", "s", "p", schema)).rejects.toMatchObject({
       status: 502,
       message: expect.stringContaining("model not found"),
     });
-    fake.restore();
-    fake = installFakeGemini();
     const spy = globalThis.fetch as unknown as { mockImplementationOnce: (f: () => Promise<never>) => void };
     spy.mockImplementationOnce(() => Promise.reject(new DOMException("timed out", "TimeoutError")));
     await expect(g.generateJson("fast", "s", "p", schema)).rejects.toMatchObject({ status: 504, code: "ai_timeout" });

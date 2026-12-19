@@ -34,3 +34,8 @@
 - `src/gemini.ts`: one door (`openAi`) refuses before any network call when private / AI off / no key. Timeouts 45 s; one 429 retry honouring Retry-After or Google's `retryDelay` (waits up to 8 s, otherwise reports the wait).
 - `src/settings.ts`: AI on/off, default tier, model overrides (validated ids) on top of wrangler.jsonc defaults; `GET/PUT /api/settings`.
 - Tests use a fake Gemini that intercepts fetch and counts calls.
+
+## Task 6: Decision coach (passing, 2 attempts)
+- Ported prompts (triage, challenge, audit) + new Quick Dump structuring prompt; PROMPT_VERSION 2026-12-19.v2. Tiers: fast = structure/triage, balanced = challenge/audit, deep = challenge on tattoos.
+- Lock stores an embedding in the background (ctx.waitUntil); completion runs the audit; both skip private decisions; failures never lose data.
+- Attempt 1 failed for real reasons: tests were reaching the real network once lock/complete called Gemini, queued fake Responses crossed request contexts, and a ranking test was crowded by earlier data. Fixed with a permanent per-file network guard, lazily built fake responses, and an un-truncated ranking check.

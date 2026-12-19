@@ -103,9 +103,9 @@
       ],
       "gate": "B",
       "acceptance": "Vitest: outputs validated/normalized; mismatched embedding_model vectors skipped; audit failure never loses the review",
-      "status": "todo",
-      "attempts": 0,
-      "evidence": null
+      "status": "passing",
+      "attempts": 2,
+      "evidence": "Vitest 76/76, stable over 3 runs, no uncaught errors. Through real HTTP routes with a counting fake Gemini: Quick Dump returns suggestions (fast model, <note> wrapper) without saving; chosen option never invented; review window clamped 1-24 months; triage saved with prompt_version; challenge uses balanced model, deep for tattoo; PRIVATE decision: structure/triage/challenge 403, lock+related+complete+audit -> fake.calls == [] and no embedding/audit stored; AI OFF: complete saves with 0 calls; lock stores embedding + embedding_model in background; completion audit adds wisdom rule; failed audit keeps review and retry works; related ranks by embedding and falls back to keyword for vectors from another embedding model. Test harness: permanent network guard blocks real Gemini in every test file."
     },
     {
       "id": 7,

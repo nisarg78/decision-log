@@ -2,7 +2,8 @@
 // marked `open: true`.
 
 import { checkSameOrigin, hasValidSession, login, logout } from "./auth";
-import { decisionRoutes } from "./decisions";
+import { auditAfterComplete, coachRoutes, embedAfterLock } from "./coach";
+import { decisionRoutes, setDecisionHooks } from "./decisions";
 import { exportRoutes } from "./export";
 import { ApiError, json } from "./http";
 import { settingsRoutes } from "./settings";
@@ -39,7 +40,10 @@ const coreRoutes: Route[] = [
   },
 ];
 
-const routes: Route[] = [...coreRoutes, ...decisionRoutes, ...exportRoutes, ...settingsRoutes];
+const routes: Route[] = [...coreRoutes, ...decisionRoutes, ...coachRoutes, ...exportRoutes, ...settingsRoutes];
+
+// The AI audit after completing a review, and the embedding stored after locking.
+setDecisionHooks({ afterComplete: auditAfterComplete, afterLock: embedAfterLock });
 
 export async function handleApi(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   checkSameOrigin(request);

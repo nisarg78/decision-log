@@ -10,9 +10,12 @@ export interface GeminiCall {
   body: any;
 }
 
+type Reply = Response | (() => Response);
+
 export interface FakeOptions {
-  /** Responses to return before normal behaviour (e.g. a 429). */
-  queue?: Response[];
+  /** Responses to return before normal behaviour (e.g. a 429). Use functions for route-level tests:
+   *  Workers forbids handing a Response created in the test to a different request. */
+  queue?: Reply[];
   /** Override JSON answers for generateContent by schema property name. */
   answers?: Record<string, unknown>;
   streamPieces?: string[];
@@ -56,13 +59,27 @@ function sse(pieces: string[]): Response {
   return new Response(body, { headers: { "Content-Type": "text/event-stream" } });
 }
 
+type Handler = (url: string, init?: RequestInit) => Promise<Response>;
+let current: Handler | null = null;
+
+/**
+ * Installed once per test file (see apply-migrations.ts). Gemini URLs go to the active fake, or,
+ * when no fake is active, get a clear 503 so no test ever reaches the real API.
+ */
+export function installNetworkGuard(): void {
+  const realFetch = globalThis.fetch;
+  vi.spyOn(globalThis, "fetch").mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (!url.startsWith(GEMINI_BASE)) return realFetch(input as RequestInfo, init);
+    if (current) return current(url, init);
+    return Response.json({ error: { message: "network to Gemini is disabled in tests (no fake installed)" } }, { status: 503 });
+  });
+}
+
 export function installFakeGemini(opts: FakeOptions = {}) {
   const calls: GeminiCall[] = [];
   const queue = [...(opts.queue ?? [])];
-  const realFetch = globalThis.fetch;
-  const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-    if (!url.startsWith(GEMINI_BASE)) return realFetch(input as RequestInfo, init);
+  current = async (url, init) => {
     const body = init?.body ? JSON.parse(String(init.body)) : null;
     const kind: GeminiCall["kind"] = url.includes(":streamGenerateContent")
       ? "stream"
@@ -74,7 +91,7 @@ export function installFakeGemini(opts: FakeOptions = {}) {
     const model = /\/models\/([^:?]+)/.exec(url)?.[1] ?? "";
     calls.push({ url, kind, model, body });
     const queued = queue.shift();
-    if (queued) return queued;
+    if (queued) return typeof queued === "function" ? queued() : queued;
     if (kind === "generate") {
       const schema = body?.generationConfig?.responseSchema;
       const key = Object.keys(schema?.properties ?? {})[0] ?? "";
@@ -87,10 +104,15 @@ export function installFakeGemini(opts: FakeOptions = {}) {
     }
     if (kind === "stream") return sse(opts.streamPieces ?? ["Hello", " there", "!"]);
     return Response.json({ models: [{ name: "models/gemini-3.8-flash", displayName: "Gemini 3.8 Flash", supportedGenerationMethods: ["generateContent"] }] });
-  });
-  return { calls, restore: () => spy.mockRestore() };
+  };
+  return {
+    calls,
+    restore: () => {
+      current = null;
+    },
+  };
 }
 
-export function rateLimit(retryAfterSeconds: string | null, body = "{}"): Response {
-  return new Response(body, { status: 429, headers: retryAfterSeconds === null ? {} : { "Retry-After": retryAfterSeconds } });
+export function rateLimit(retryAfterSeconds: string | null, body = "{}"): () => Response {
+  return () => new Response(body, { status: 429, headers: retryAfterSeconds === null ? {} : { "Retry-After": retryAfterSeconds } });
 }

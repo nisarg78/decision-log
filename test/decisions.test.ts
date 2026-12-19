@@ -6,6 +6,8 @@ import { api as rawApi, type CallOptions, signIn } from "./helpers";
 let cookie = "";
 beforeAll(async () => {
   cookie = await signIn();
+  // These tests cover the plain state machine; the coach has its own tests.
+  await rawApi("/api/settings", { method: "PUT", body: { ai_enabled: false }, cookie });
 });
 
 const api = (path: string, opts: CallOptions = {}) => rawApi(path, { ...opts, cookie });
@@ -86,7 +88,7 @@ describe("lifecycle", () => {
     expect(r.status).toBe(200);
     expect(r.body.decision.status).toBe("COMPLETED");
     expect(r.body.decision.phase1.decision_statement).toBe("Move to design or stay");
-    expect(r.body.audit_error).toBeNull();
+    expect(r.body.audit_error).toBe("AI is turned off in Settings.");
 
     expect((await api(`/api/decisions/${id}/complete`, { body: { phase2 } })).status).toBe(409);
   });
