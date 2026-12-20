@@ -109,10 +109,10 @@ export async function renderNew() {
             </div>`}
         <label class="toggle">
           <span><b>Keep private</b><br><span class="small muted">Never sent to Gemini, not even to find similar decisions.</span></span>
-          <input type="checkbox" id="private">
+<span class="switch-wrap"><span class="switch-state" aria-hidden="true"></span><input type="checkbox" class="switch" role="switch" id="private"></span>
         </label>
         ${mode === "dump" && !app.aiReady() ? `<div class="note note-warn"><p>${esc(coachUnavailable())}</p></div>` : ""}
-        <p class="hint" id="new-error" role="alert"></p>
+        <p class="form-error" id="new-error" role="alert"></p>
         <button class="btn btn-block" type="submit">${mode === "dump" ? "Turn into a draft" : "Start the draft"}</button>
       </form>`;
     $$("[data-mode]", view).forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; draw(); }));
@@ -133,7 +133,7 @@ export async function renderNew() {
     const button = e.submitter ?? $("#new-form button[type=submit]");
     if (mode === "write") {
       const title = $("#title").value.trim();
-      if (!title) { err.textContent = "Give the decision a short title."; return; }
+      if (!title) { fieldError("#title", "Give the decision a short title."); return; }
       const done = busy(button, "Starting…");
       try {
         const d = await api.post("/api/decisions", { title, description: $("#description").value.trim(), is_private: isPrivate });
@@ -143,7 +143,7 @@ export async function renderNew() {
       return;
     }
     const note = $("#note").value.trim();
-    if (note.length < 10) { err.textContent = "Say a little more first: a sentence or two about the decision."; return; }
+    if (note.length < 10) { fieldError("#note", "Say a little more first: a sentence or two about the decision."); return; }
     if (isPrivate || !app.aiReady()) {
       // No coach: keep the note as the draft's context and fill the fields by hand.
       const done = busy(button, "Starting…");
@@ -176,6 +176,19 @@ export async function renderNew() {
     }
   }
   draw();
+}
+
+/** Show an error under the form and point at the field it's about (UX-10). */
+function fieldError(selector, message) {
+  const field = $(selector);
+  const err = $("#new-error");
+  err.textContent = message;
+  if (field) {
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", "new-error");
+    field.addEventListener("input", () => field.removeAttribute("aria-invalid"), { once: true });
+    field.focus();
+  }
 }
 
 function firstLine(note) {

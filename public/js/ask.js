@@ -102,13 +102,19 @@ export async function renderAsk(threadId) {
     try {
       if (!thread) {
         thread = await api.post("/api/chat/threads", { model_tier: opts.tier, use_history: opts.history });
-        // Switch the address without re-rendering, so the reply can stream into this screen.
-        history.replaceState(null, "", `#/ask/${thread.id}`);
+        // Switch the address without re-rendering, so the reply can stream into this screen,
+        // and give the new chat the same top bar as any other chat (UX-4).
+        history.replaceState({ depth: app.depth }, "", `#/ask/${thread.id}`);
         $("#threads")?.remove();
+        $(".topbar .left").innerHTML = backLink("#/ask", "All chats");
+        $(".topbar .right").innerHTML = `<a class="icon-btn" href="#/ask" aria-label="New chat">${ICONS.plus}</a>`;
+        $(".topbar h1").textContent = content.length > 60 ? `${content.slice(0, 57).trimEnd()}…` : content;
       }
       box.value = "";
       box.style.height = "auto";
       $("#messages").insertAdjacentHTML("beforeend", bubble({ role: "user", content }));
+      // Bring the question to the top, so it and the reply below it aren't hidden by the composer (UX-5).
+      $("#messages").lastElementChild.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
       await stream(thread.id, { content, model_tier: opts.tier, use_history: opts.history });
     } catch (ex) {
       toast(ex.message, true);
@@ -132,7 +138,6 @@ async function stream(threadId, body) {
   out.className = "msg msg-model";
   out.innerHTML = `<p class="muted"><span class="spinner" aria-hidden="true"></span> Thinking…</p>`;
   $("#messages").append(out);
-  out.scrollIntoView({ block: "end", behavior: reducedMotion() ? "auto" : "smooth" });
 
   const reader = res.body.getReader();
   const decoder = new TextDecoder();

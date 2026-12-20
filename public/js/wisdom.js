@@ -73,7 +73,7 @@ export async function renderSettings() {
       <h2 id="coach-h">Coach</h2>
       <label class="toggle">
         <span><b>Use Gemini</b><br><span class="small muted">Off means nothing is sent to Google, from any screen.</span></span>
-        <input type="checkbox" id="ai-enabled" ${s.ai_enabled ? "checked" : ""}>
+<span class="switch-wrap"><span class="switch-state" aria-hidden="true"></span><input type="checkbox" class="switch" role="switch" id="ai-enabled" ${s.ai_enabled ? "checked" : ""}></span>
       </label>
       <p class="small">${s.gemini_key_configured
         ? "Gemini API key: set."
@@ -95,7 +95,7 @@ export async function renderSettings() {
         <div id="check-result" aria-live="polite"></div>
         <button type="button" class="btn" id="save-settings">Save models</button>
       </details>
-      <p class="hint" id="settings-error" role="alert"></p>
+      <p class="form-error" id="settings-error" role="alert"></p>
     </section>
 
     <section aria-labelledby="data-h">

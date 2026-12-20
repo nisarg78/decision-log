@@ -359,7 +359,7 @@ function renderDraft(d) {
         <h2 id="private-h">Privacy</h2>
         <label class="toggle">
           <span><b>Keep private</b><br><span class="small muted">Never sent to Gemini, not even to find similar decisions.</span></span>
-          <input type="checkbox" id="private-toggle" ${d.is_private ? "checked" : ""} ${app.online ? "" : "disabled"}>
+<span class="switch-wrap"><span class="switch-state" aria-hidden="true"></span><input type="checkbox" class="switch" role="switch" id="private-toggle" ${d.is_private ? "checked" : ""} ${app.online ? "" : "disabled"}></span>
         </label>
         ${app.online ? "" : `<p class="small muted">Change this when you're online.</p>`}
       </section>
@@ -614,10 +614,11 @@ function renderReview(d, tabParam) {
   const tabs = [["original", "Original"], ["reflect", "Reflect"], ["audit", "Audit"]];
   view.innerHTML = `
     <h2>${esc(d.title)}</h2>
-    <div class="segmented" role="tablist" aria-label="Review">
-      ${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}" aria-controls="tab-panel" ${k === "audit" && !completed ? "disabled" : ""}>${l}</button>`).join("")}
-    </div>
-    <div id="tab-panel" role="tabpanel"></div>`;
+    <nav class="segmented" aria-label="Review">
+      ${tabs.map(([k, l]) => `<button type="button" data-tab="${k}"${tab === k ? ' aria-current="page"' : ""} ${k === "audit" && !completed ? 'disabled aria-describedby="audit-later"' : ""}>${l}</button>`).join("")}
+    </nav>
+    ${completed ? "" : `<p class="small muted" id="audit-later">The audit opens after you complete the review.</p>`}
+    <div id="tab-panel"></div>`;
   $$("[data-tab]", view).forEach((b) => b.addEventListener("click", () => app.go(`#/d/${d.id}/${b.dataset.tab}`, { replace: true })));
   const panel = $("#tab-panel");
   if (tab === "original") {

@@ -53,6 +53,7 @@ const TABS = [
 export function frame({ title, tab = null, left = "", right = "", tabs = true }) {
   // A new screen starts at the top (the browser would otherwise keep the last screen's scroll).
   window.scrollTo(0, 0);
+  document.title = title === "Decision Log" ? title : `${title} – Decision Log`;
   root.innerHTML = `
     <header class="topbar">
       <div class="left">${left}</div>
@@ -60,7 +61,7 @@ export function frame({ title, tab = null, left = "", right = "", tabs = true })
       <div class="right">${right}</div>
     </header>
     <main id="main" class="${tabs ? "" : "no-tabs"}" tabindex="-1">
-      ${app.online ? "" : `<p class="banner" role="status">You're offline. What you type is saved on this phone only and syncs when you're back online.</p>`}
+      ${app.online ? "" : `<p class="banner" role="status">Offline: what you type is saved on this phone only and syncs when you're back.</p>`}
       <div id="view"></div>
     </main>
     ${tabs ? `<nav class="tabbar" aria-label="Sections">${TABS.map((t) => `<a href="${t.href}"${t.id === tab ? ' aria-current="page"' : ""}>${t.icon}<span>${t.label}</span></a>`).join("")}</nav>` : ""}`;
@@ -90,7 +91,7 @@ function renderSignIn() {
           <label class="field-label" for="passphrase">Passphrase</label>
           <input id="passphrase" name="passphrase" type="password" autocomplete="current-password" required>
         </div>
-        <p class="hint" id="signin-error" role="alert"></p>
+        <p class="form-error" id="signin-error" role="alert"></p>
         <button class="btn btn-block" type="submit">Unlock</button>
         <p class="small muted">This phone stays signed in for 180 days.</p>
       </form>
@@ -99,7 +100,16 @@ function renderSignIn() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const err = $("#signin-error");
+    const field = $("#passphrase");
     err.textContent = "";
+    field.removeAttribute("aria-invalid");
+    if (!field.value) {
+      // Don't send an empty passphrase to the server (and count it as a wrong guess) (UX-10).
+      err.textContent = "Type your passphrase.";
+      field.setAttribute("aria-invalid", "true");
+      field.focus();
+      return;
+    }
     const done = busy(form.querySelector("button"), "Unlocking…");
     try {
       await api.post("/api/auth/login", { passphrase: $("#passphrase").value });
@@ -108,8 +118,9 @@ function renderSignIn() {
       app.go("#/");
     } catch (ex) {
       err.textContent = ex.message;
+      field.setAttribute("aria-invalid", "true");
       done();
-      $("#passphrase").select();
+      field.select();
     }
   });
   $("#passphrase").focus();
@@ -135,8 +146,11 @@ async function route() {
   for (const [pattern, view] of ROUTES) {
     const m = hash.match(pattern);
     if (m) {
+      const seq = app.seq;
       try {
         await view(m);
+        // Move focus to the new screen so keyboard and screen-reader users start there (DES-4).
+        if (seq === app.seq && !document.querySelector("dialog[open]")) $("#main")?.focus({ preventScroll: true });
       } catch (e) {
         if (e.status === 401) return;
         frame({ title: "Something went wrong" }).innerHTML = `<div class="note note-warn"><p>${esc(e.message)}</p><p><a href="#/">Back to the log</a></p></div>`;
@@ -171,8 +185,7 @@ function setOnline(online) {
       route();
     });
   } else {
-    toast("You're offline. Drafts are saved on this phone.");
-    route();
+    route(); // the offline banner explains it; no extra toast on top (DES-11)
   }
 }
 window.addEventListener("online", () => setOnline(true));
