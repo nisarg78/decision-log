@@ -81,3 +81,11 @@ Reviewed every key screen (login, empty log, capture, coach, lock sheet, locked,
 - `scripts/ui_check.py`, light + dark, empty database: PASS, 0 problems (49 checks, including the new Test Gemini button).
 - `wrangler deploy --dry-run`: 82.91 KiB (gzip 23.43 KiB); bindings DB, ASSETS and the 5 model vars.
 - Not verifiable here: a live deploy, a real Gemini call, and the on-iPhone checks. See the README checklist.
+
+## Pre-deploy audit and polish (QA, red team, performance, design)
+Six independent auditors (security, chaos, performance, real user, design/a11y, release) found 117 items:
+3 P0, 47 P1, 67 P2. All P0s and every P1 not demoted are fixed in small commits, each P0 and security/chaos
+fix with a permanent regression test. Full detail in `audit/SUMMARY.md` and `audit/findings.json` (not in the zip).
+Final checks: `npm run check` (tsc app + tests, Vitest 135/135, ReDoS), `scripts/ui_check.py` light + dark 0 problems,
+`scripts/viewport_check.py` 80 screens 0 problems, `wrangler deploy --dry-run` 94.83 KiB.
+New migrations: `0002_draft_version.sql` (versioned drafts), `0003_session_passphrase.sql` (passphrase change signs out).

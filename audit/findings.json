@@ -122,7 +122,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Only matters after a server-side revocation; signing out on the phone already clears it. Clearing on any 401 risks wiping unsynced drafts."
   },
   {
    "id": "SEC-08",
@@ -224,7 +225,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "/api returns JSON only (never rendered as a page), already no-store + nosniff; HSTS is set by Cloudflare's own edge settings."
   },
   {
    "id": "SEC-14",
@@ -240,7 +242,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The Markdown export is a file you open in your own editor, not a web page; escaping would garble your text."
   },
   {
    "id": "CHAOS-1",
@@ -345,7 +348,7 @@
    "original_severity": "P1",
    "duplicate_of": null,
    "status": "deferred",
-   "note": "Demoted from P1: Only when Gemini hangs; the review is already saved and 'Run the audit' retries. A shorter timeout would cut off normal audits.",
+   "note": "Demoted from P1: only when Gemini hangs; the review is already saved and 'Run the audit' retries. A shorter timeout would cut off normal audits.",
    "fix_commit": null,
    "regression_test": null
   },
@@ -398,7 +401,7 @@
    "original_severity": "P1",
    "duplicate_of": null,
    "status": "deferred",
-   "note": "Demoted from P1: Needs a dropped connection right after Send; the extra turn is visible and harmless. Idempotent sends add protocol complexity.",
+   "note": "Demoted from P1: needs a dropped connection right after Send; the extra turn is visible and harmless. Idempotent sends add protocol complexity.",
    "fix_commit": null,
    "regression_test": null
   },
@@ -433,7 +436,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The app always sends phase1; only a hand-made API call can do this, and drafts are editable anyway."
   },
   {
    "id": "CHAOS-12",
@@ -449,7 +453,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Rare upstream failure; the error is shown and nothing is lost. Message polish only."
   },
   {
    "id": "CHAOS-13",
@@ -465,7 +470,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Needs titles of 101 to 200 emoji or other astral characters; edge of an edge."
   },
   {
    "id": "CHAOS-14",
@@ -481,7 +487,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Rare (locked or deleted on another device while this one was offline); the server state is correct."
   },
   {
    "id": "CHAOS-15",
@@ -497,7 +504,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Syncs on the next app open or reconnect; nothing is lost."
   },
   {
    "id": "CHAOS-16",
@@ -513,7 +521,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Only for questions over 8,000 characters, which the composer now blocks with maxlength."
   },
   {
    "id": "CHAOS-17",
@@ -529,7 +538,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Restore is rare and import never overwrites, so a double restore just skips duplicates."
   },
   {
    "id": "CHAOS-18",
@@ -616,7 +626,7 @@
    "original_severity": "P1",
    "duplicate_of": null,
    "status": "deferred",
-   "note": "Demoted from P1: About 120 KB gzipped at 200 decisions for one user, and the full rows double as the offline copy of each decision.",
+   "note": "Demoted from P1: about 120 KB gzipped at 200 decisions for one user, and the full rows double as the offline copy of each decision.",
    "fix_commit": null,
    "regression_test": null
   },
@@ -688,7 +698,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "194 ms only at 4x CPU throttling on a very long thread; fine on a real phone."
   },
   {
    "id": "PERF-09",
@@ -704,7 +715,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "D1 time, not Worker CPU, and bounded by LIMIT 200; an index adds a migration for little gain at one user's scale."
   },
   {
    "id": "PERF-10",
@@ -720,7 +732,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "About 1 ms CPU measured; chat history is opt-in."
   },
   {
    "id": "PERF-11",
@@ -736,7 +749,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "About 0.7 MB at 200 decisions, far under the 5 MB localStorage quota."
   },
   {
    "id": "PERF-12",
@@ -752,7 +766,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "One cheap indexed UPDATE per read; keeps 'Ready to review' correct without a cron job."
   },
   {
    "id": "PERF-13",
@@ -768,7 +783,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Only for single replies over 24,000 characters; history is then trimmed, not lost from storage."
   },
   {
    "id": "PERF-14",
@@ -784,7 +800,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "About 41 KB gzipped total, cached by the service worker; modulepreload saves one round trip on first load only."
   },
   {
    "id": "PERF-15",
@@ -800,7 +817,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The backup format always includes its threads; behaviour is correct for real backups."
   },
   {
    "id": "UX-1",
@@ -905,7 +923,7 @@
    "original_severity": "P1",
    "duplicate_of": null,
    "status": "deferred",
-   "note": "Demoted from P1: Test Gemini checks the saved settings by design; the result names each model it tested. Cosmetic.",
+   "note": "Demoted from P1: Test Gemini checks the saved settings by design, and the result names each model it tested.",
    "fix_commit": null,
    "regression_test": null
   },
@@ -1031,7 +1049,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Cosmetic: a few pixels of header height."
   },
   {
    "id": "UX-14",
@@ -1047,7 +1066,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Nice-to-have; long threads are rare for one person."
   },
   {
    "id": "UX-15",
@@ -1063,7 +1083,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "'Hat, haircut or tattoo' is the method's own vocabulary; model IDs are only shown in Settings."
   },
   {
    "id": "UX-16",
@@ -1079,7 +1100,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Copy tweak; the private toggle explains it right underneath."
   },
   {
    "id": "UX-17",
@@ -1095,7 +1117,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Cosmetic; tiles are plainly read-only numbers."
   },
   {
    "id": "UX-18",
@@ -1111,7 +1134,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The JSON backup is the complete record; the Markdown export is a reading copy."
   },
   {
    "id": "UX-19",
@@ -1127,7 +1151,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The restore summary is accurate in total; wording polish only."
   },
   {
    "id": "UX-20",
@@ -1143,7 +1168,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Deep links are rare for a single-user home-screen app."
   },
   {
    "id": "UX-21",
@@ -1159,7 +1185,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Nice-to-have; the Log is short for one person."
   },
   {
    "id": "UX-22",
@@ -1175,7 +1202,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Disabled states are already greyed by opacity; contrast is fine."
   },
   {
    "id": "UX-23",
@@ -1191,7 +1219,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Edge copy issues; the fields stay editable."
   },
   {
    "id": "UX-24",
@@ -1207,7 +1236,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Settings lives under Wisdom by the agreed 3-tab design."
   },
   {
    "id": "UX-25",
@@ -1223,7 +1253,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The 'Still needed' list already names each missing item."
   },
   {
    "id": "UX-26",
@@ -1239,7 +1270,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Deliberate: the app doesn't police how much you write."
   },
   {
    "id": "UX-27",
@@ -1255,7 +1287,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The warning says drafts will be lost; syncing first is one tap away (go back online)."
   },
   {
    "id": "DES-1",
@@ -1469,7 +1502,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The current dark palette passes contrast (14.9:1); a full palette change is taste, best judged on the phone."
   },
   {
    "id": "DES-13",
@@ -1485,7 +1519,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Toasts are hints; errors that matter are also shown in place (role=alert)."
   },
   {
    "id": "DES-14",
@@ -1519,7 +1554,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Long titles wrap rather than clip, which is safer for a record you'll reread."
   },
   {
    "id": "DES-16",
@@ -1571,7 +1607,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Placeholder text, not content; 4.42:1 light and 3.53:1 dark for hints is acceptable."
   },
   {
    "id": "DES-19",
@@ -1605,7 +1642,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Hover states were added on desktop; the 18 px indent of quiet buttons is the button's own padding."
   },
   {
    "id": "DES-21",
@@ -1621,7 +1659,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Cosmetic: segment dividers; the selected segment is clear without them."
   },
   {
    "id": "DES-22",
@@ -1637,7 +1676,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Visual order puts the primary action on top for thumbs; focus order follows the DOM, a known trade-off."
   },
   {
    "id": "DES-23",
@@ -1653,7 +1693,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Icons work on iOS (apple-touch-icon); maskable matters only on Android."
   },
   {
    "id": "DES-24",
@@ -1669,7 +1710,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The error screen is rare and has a link back."
   },
   {
    "id": "DES-25",
@@ -1685,7 +1727,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Cosmetic double marker in the Test Gemini result."
   },
   {
    "id": "REL-001",
@@ -1827,7 +1870,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Partly covered by the new tests (privacy turned off needs confirmation and is tested in the UI flow)."
   },
   {
    "id": "REL-009",
@@ -1879,7 +1923,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "The README quotes that mattered were corrected (Save models, Node 22.19, troubleshooting); the rest are style."
   },
   {
    "id": "REL-012",
@@ -1895,7 +1940,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Three unused CSS rules; harmless."
   },
   {
    "id": "REL-013",
@@ -1929,7 +1975,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Harmless dev dependency; removing it changes the lockfile, which this sandbox's npm can't regenerate cleanly."
   },
   {
    "id": "REL-015",
@@ -1945,7 +1992,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Tests pass in order as Vitest runs them; isolating them is a refactor without a user-facing benefit."
   },
   {
    "id": "REL-016",
@@ -1961,7 +2009,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Front-end behaviour is covered end to end by ui_check.py and viewport_check.py instead of unit tests."
   },
   {
    "id": "REL-017",
@@ -1977,7 +2026,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Style consistency; no behaviour change."
   },
   {
    "id": "REL-018",
@@ -1993,7 +2043,8 @@
    "duplicate_of": null,
    "status": "deferred",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "PROGRESS.md and this summary now state exactly what was tested."
   }
  ]
 }
