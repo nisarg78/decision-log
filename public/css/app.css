@@ -367,7 +367,8 @@ dialog.sheet h2 { margin-top: 0; font-size: var(--step-1); }
 }
 .toast.is-error { background: var(--margin); color: var(--on-margin); }
 
-.signin { min-height: 100dvh; display: grid; place-items: center; padding: calc(var(--safe-top) + 1rem) 1.5rem calc(var(--safe-bottom) + 1rem); }
+.signin { min-height: 100dvh; display: grid; place-items: center; padding: calc(var(--safe-top) + 1rem) var(--pad) calc(var(--safe-bottom) + 1rem) var(--gutter); }
+.signin .btn-block + p { margin-top: 0.75rem; }
 .signin form { width: 100%; max-width: 24rem; position: relative; z-index: 1; }
 .signin h1 { font: 600 2rem / 1.2 var(--serif); margin: 0 0 0.5rem; }
 .loading { font: italic var(--step-0) var(--serif); color: var(--ink-soft); margin: 2rem 0; }

@@ -60,3 +60,11 @@ Built together because the screens share one shell; each task has its own checks
 ## Gate C: green
 - `scripts/ui_check.py`, light + dark at 390×844, from an empty database: 47 checks, 0 problems (0 console errors, 0 failed requests, 0 CSP violations, 0 overflow, 0 small targets, 0 contrast failures). The auditor itself was mutation-tested and catches planted defects.
 - tsc + Vitest still green (86/86).
+
+## Gate C+: skeptical screenshot review (1 iteration)
+Reviewed every key screen (login, empty log, capture, coach, lock sheet, locked, review, offline review, audit, ask, wisdom, settings, offline draft, log) in light and dark.
+- P1 fixed: new screens kept the previous screen's scroll position, so after locking you landed at the bottom of the Locked screen with the confirmation and title off-screen. `frame()` now starts every screen at the top.
+- P1 fixed: on the sign-in screen the red margin rule ran through the heading and passphrase box; content now starts right of the rule.
+- P2 fixed: spacing under the Unlock button.
+- P2 left as is: a "Locked." toast repeats the on-screen confirmation; the native checkbox for "Keep private" could be a styled switch.
+- Rerun of `scripts/ui_check.py` (light + dark, empty database): PASS, 0 problems.

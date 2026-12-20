@@ -41,6 +41,8 @@ const TABS = [
  * Draw the frame of a screen. `left`/`right` are HTML for the top bar. Returns the <main>.
  */
 export function frame({ title, tab = null, left = "", right = "", tabs = true }) {
+  // A new screen starts at the top (the browser would otherwise keep the last screen's scroll).
+  window.scrollTo(0, 0);
   root.innerHTML = `
     <header class="topbar">
       <div class="left">${left}</div>
