@@ -1,0 +1,12 @@
+{
+  "new_dump_over_5000": {
+    "error": "description is too long (max 5000 characters).",
+    "url": "http://127.0.0.1:8704/#/new",
+    "screenshot": "audit/chaos/shots/new-dump-long.png"
+  },
+  "new_write_over_5000": {
+    "error": "description is too long (max 5000 characters).",
+    "url": "http://127.0.0.1:8704/#/new",
+    "screenshot": "audit/chaos/shots/new-write-long.png"
+  }
+}

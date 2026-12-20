@@ -2,3 +2,11 @@ node_modules/
 .wrangler/
 .dev.vars
 *.log
+
+# Audit screenshots and bulky scratch output stay local
+audit/**/shots/
+audit/**/*.png
+audit/**/*.json.gz
+audit/perf/*.json
+__pycache__/
+*.pyc

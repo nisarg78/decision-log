@@ -1,0 +1,15 @@
+{
+  "complete_upstream_hang": {
+    "mid": {
+      "button": "Completing, then auditing…",
+      "server_status_while_waiting": "COMPLETED"
+    },
+    "seconds_until_done": 45.6,
+    "toasts": [
+      "ERR: Review saved. No audit: Gemini took too long to answer. Try again."
+    ],
+    "panel": "No audit yet.\n\nRun the audit",
+    "reflection_left": false,
+    "screenshot": "audit/chaos/shots/complete-upstream-hang.png"
+  }
+}

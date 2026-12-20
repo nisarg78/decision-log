@@ -1,0 +1,20 @@
+{
+  "back_during_lock_before_response": {
+    "screen": "Decision Log"
+  },
+  "back_during_lock": {
+    "url_hash": "#/",
+    "screen": "Locked",
+    "screenshot": "audit/chaos/shots/nav-back-during-lock.png"
+  },
+  "back_during_lock_tabbar": {
+    "tabbar": 0
+  },
+  "back_arrow_after_stale_render": {
+    "screen": "Locked",
+    "url_hash": "#/"
+  },
+  "page_errors": {
+    "errors": []
+  }
+}

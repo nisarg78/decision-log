@@ -1,0 +1,2374 @@
+{
+ "light-390": {
+  "log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step1": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-capture": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "p.written \"A note that came from the long-title tes\" overlap 195x27",
+    "p#saved-state.saved-state \"Saved\" overlap 195x12"
+   ]
+  },
+  "toast-capture-scrolled": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "button.link-btn \"Add option\" overlap 12x40"
+   ]
+  },
+  "draft-step2": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-private-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "lock-sheet": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "focus-after-sheet-escape": "lock-btn",
+  "locked": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-locked": {
+   "toast": [
+    152,
+    729,
+    86,
+    43
+   ],
+   "hits": [
+    "li. \"My hours stay hybrid, three days in the \" overlap 86x35"
+   ]
+  },
+  "review-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "review-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-audit": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-list": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-ask": {
+   "toast": [
+    134,
+    729,
+    123,
+    43
+   ],
+   "hits": []
+  },
+  "ask-thread": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-thread-long": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-composer": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "p. \"Raw <b>HTML</b> stays text.\" overlap 195x12",
+    "p.msg-meta \"gemini-3.8-flash, Dec 19, 2026, 9:22 PM\" overlap 195x17",
+    "form#composer.composer \"\" overlap 195x45",
+    "textarea#question. \"Ask anything\" overlap 195x37"
+   ]
+  },
+  "wisdom": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings-test-gemini": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "offline-log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-offline": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "li.entry.is-draft \"Should I accept the relocation package a\" overlap 195x64",
+    "a. \"Should I accept the relocation package a\" overlap 195x63"
+   ]
+  },
+  "offline-draft": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "console_errors": []
+ },
+ "light-375": {
+  "log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step1": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-capture": {
+   "toast": [
+    94,
+    491,
+    188,
+    104
+   ],
+   "hits": [
+    "p.hint \"Include the ones you're turning down. Ta\" overlap 188x28",
+    "input. \"Option 1\" overlap 188x45",
+    "input. \"Option 2\" overlap 188x16"
+   ]
+  },
+  "toast-capture-scrolled": {
+   "toast": [
+    94,
+    491,
+    188,
+    104
+   ],
+   "hits": [
+    "input. \"Option 1\" overlap 188x1",
+    "input. \"Option 2\" overlap 188x45",
+    "button.link-btn \"Add option\" overlap 16x42"
+   ]
+  },
+  "draft-step2": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-private-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "lock-sheet": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "focus-after-sheet-escape": "lock-btn",
+  "locked": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-locked": {
+   "toast": [
+    145,
+    552,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "review-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "review-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-audit": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-list": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-ask": {
+   "toast": [
+    126,
+    552,
+    123,
+    43
+   ],
+   "hits": []
+  },
+  "ask-thread": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-thread-long": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-composer": {
+   "toast": [
+    94,
+    512,
+    188,
+    83
+   ],
+   "hits": [
+    "p. \"Here's a way to think about it.\" overlap 188x2",
+    "form#composer.composer \"\" overlap 188x45",
+    "textarea#question. \"Ask anything\" overlap 188x37"
+   ]
+  },
+  "wisdom": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings-test-gemini": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "offline-log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-offline": {
+   "toast": [
+    94,
+    512,
+    188,
+    83
+   ],
+   "hits": [
+    "li.entry.is-draft \"Sell the old car privately Draft7 of 7 d\" overlap 188x11",
+    "a. \"Sell the old car privately Draft7 of 7 d\" overlap 188x10",
+    "li.entry.is-draft \"Should I accept the relocation package a\" overlap 188x72",
+    "a. \"Should I accept the relocation package a\" overlap 188x72"
+   ]
+  },
+  "offline-draft": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "console_errors": []
+ },
+ "light-430": {
+  "log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step1": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-capture": {
+   "toast": [
+    108,
+    777,
+    215,
+    83
+   ],
+   "hits": [
+    "p#saved-state.saved-state \"Saved\" overlap 215x4",
+    "button#next-btn.btn \"Next: Your thinking\" overlap 113x44"
+   ]
+  },
+  "toast-capture-scrolled": {
+   "toast": [
+    108,
+    777,
+    215,
+    83
+   ],
+   "hits": [
+    "p.written \"A note that came from the long-title tes\" overlap 215x27",
+    "p#saved-state.saved-state \"Saved\" overlap 215x20",
+    "button#next-btn.btn \"Next: Your thinking\" overlap 113x10"
+   ]
+  },
+  "draft-step2": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-private-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "lock-sheet": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "focus-after-sheet-escape": "lock-btn",
+  "locked": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-locked": {
+   "toast": [
+    172,
+    817,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "review-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "review-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-audit": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-list": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-ask": {
+   "toast": [
+    154,
+    817,
+    123,
+    43
+   ],
+   "hits": []
+  },
+  "ask-thread": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-thread-long": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-composer": {
+   "toast": [
+    108,
+    797,
+    215,
+    63
+   ],
+   "hits": [
+    "button#delete-chat.btn.btn-danger \"Delete this chat\" overlap 86x26"
+   ]
+  },
+  "wisdom": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings-test-gemini": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "offline-log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-offline": {
+   "toast": [
+    108,
+    797,
+    215,
+    63
+   ],
+   "hits": [
+    "li.entry. \"Move to the apartment on Bloor Street Ha\" overlap 215x8",
+    "a. \"Move to the apartment on Bloor Street Ha\" overlap 215x7",
+    "li.entry. \"Light offline draft Locked Dec 20, 2026R\" overlap 215x55",
+    "a. \"Light offline draft Locked Dec 20, 2026R\" overlap 215x55"
+   ]
+  },
+  "offline-draft": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "console_errors": []
+ },
+ "light-1280": {
+  "log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "draft-step1": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-capture": {
+   "toast": [
+    400,
+    685,
+    480,
+    43
+   ],
+   "hits": [
+    "p.written \"A note that came from the long-title tes\" overlap 480x25",
+    "p#saved-state.saved-state \"Saved\" overlap 480x8"
+   ]
+  },
+  "toast-capture-scrolled": {
+   "toast": [
+    400,
+    685,
+    480,
+    43
+   ],
+   "hits": [
+    "button.link-btn \"Add option\" overlap 58x3"
+   ]
+  },
+  "draft-step2": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "draft-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "draft-private-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "lock-sheet": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "focus-after-sheet-escape": "lock-btn",
+  "locked": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-locked": {
+   "toast": [
+    597,
+    685,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "review-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "review-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "completed-audit": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "completed-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "completed-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "ask-list": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-ask": {
+   "toast": [
+    579,
+    685,
+    123,
+    43
+   ],
+   "hits": []
+  },
+  "ask-thread": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "ask-thread-long": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-composer": {
+   "toast": [
+    456,
+    685,
+    368,
+    43
+   ],
+   "hits": [
+    "button#delete-chat.btn.btn-danger \"Delete this chat\" overlap 85x16"
+   ]
+  },
+  "wisdom": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "settings": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "settings-test-gemini": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "offline-log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-offline": {
+   "toast": [
+    470,
+    685,
+    340,
+    43
+   ],
+   "hits": [
+    "li.entry. \"Move to the apartment on Bloor Street Ha\" overlap 340x43",
+    "a. \"Move to the apartment on Bloor Street Ha\" overlap 340x43"
+   ]
+  },
+  "offline-draft": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "console_errors": []
+ },
+ "dark-375": {
+  "log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step1": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-capture": {
+   "toast": [
+    94,
+    491,
+    188,
+    104
+   ],
+   "hits": [
+    "p.hint \"Include the ones you're turning down. Ta\" overlap 188x28",
+    "input. \"Option 1\" overlap 188x45",
+    "input. \"Option 2\" overlap 188x16"
+   ]
+  },
+  "toast-capture-scrolled": {
+   "toast": [
+    94,
+    491,
+    188,
+    104
+   ],
+   "hits": [
+    "input. \"Option 1\" overlap 188x1",
+    "input. \"Option 2\" overlap 188x45",
+    "button.link-btn \"Add option\" overlap 16x42"
+   ]
+  },
+  "draft-step2": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-private-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "lock-sheet": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "focus-after-sheet-escape": "lock-btn",
+  "locked": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-locked": {
+   "toast": [
+    145,
+    552,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "review-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "review-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-audit": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-list": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-ask": {
+   "toast": [
+    126,
+    552,
+    123,
+    43
+   ],
+   "hits": []
+  },
+  "ask-thread": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-thread-long": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-composer": {
+   "toast": [
+    94,
+    512,
+    188,
+    83
+   ],
+   "hits": [
+    "p. \"Here's a way to think about it.\" overlap 188x2",
+    "form#composer.composer \"\" overlap 188x45",
+    "textarea#question. \"Ask anything\" overlap 188x37"
+   ]
+  },
+  "wisdom": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings-test-gemini": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "offline-log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-offline": {
+   "toast": [
+    94,
+    512,
+    188,
+    83
+   ],
+   "hits": [
+    "li.entry.is-draft \"Sell the old car privately Draft7 of 7 d\" overlap 188x11",
+    "a. \"Sell the old car privately Draft7 of 7 d\" overlap 188x10",
+    "li.entry.is-draft \"Should I accept the relocation package a\" overlap 188x72",
+    "a. \"Should I accept the relocation package a\" overlap 188x72"
+   ]
+  },
+  "offline-draft": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 323x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "console_errors": []
+ },
+ "dark-390": {
+  "log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step1": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-capture": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "p.written \"A note that came from the long-title tes\" overlap 195x27",
+    "p#saved-state.saved-state \"Saved\" overlap 195x12"
+   ]
+  },
+  "toast-capture-scrolled": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "button.link-btn \"Add option\" overlap 12x40"
+   ]
+  },
+  "draft-step2": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-private-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "lock-sheet": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "focus-after-sheet-escape": "lock-btn",
+  "locked": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-locked": {
+   "toast": [
+    152,
+    729,
+    86,
+    43
+   ],
+   "hits": [
+    "li. \"My hours stay hybrid, three days in the \" overlap 86x23"
+   ]
+  },
+  "review-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "review-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-audit": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-list": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-ask": {
+   "toast": [
+    134,
+    729,
+    123,
+    43
+   ],
+   "hits": []
+  },
+  "ask-thread": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-thread-long": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-composer": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "p. \"Raw <b>HTML</b> stays text.\" overlap 195x12",
+    "p.msg-meta \"gemini-3.8-flash, Dec 19, 2026, 9:22 PM\" overlap 195x17",
+    "form#composer.composer \"\" overlap 195x45",
+    "textarea#question. \"Ask anything\" overlap 195x37"
+   ]
+  },
+  "wisdom": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings-test-gemini": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "offline-log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-offline": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "li.entry.is-draft \"Should I accept the relocation package a\" overlap 195x64",
+    "a. \"Should I accept the relocation package a\" overlap 195x63"
+   ]
+  },
+  "offline-draft": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 338x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "console_errors": []
+ },
+ "dark-430": {
+  "log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step1": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-capture": {
+   "toast": [
+    108,
+    777,
+    215,
+    83
+   ],
+   "hits": [
+    "p#saved-state.saved-state \"Saved\" overlap 215x4",
+    "button#next-btn.btn \"Next: Your thinking\" overlap 113x44"
+   ]
+  },
+  "toast-capture-scrolled": {
+   "toast": [
+    108,
+    777,
+    215,
+    83
+   ],
+   "hits": [
+    "p.written \"A note that came from the long-title tes\" overlap 215x27",
+    "p#saved-state.saved-state \"Saved\" overlap 215x20",
+    "button#next-btn.btn \"Next: Your thinking\" overlap 113x10"
+   ]
+  },
+  "draft-step2": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "draft-private-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "lock-sheet": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "focus-after-sheet-escape": "lock-btn",
+  "locked": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-locked": {
+   "toast": [
+    172,
+    817,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "review-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "review-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-audit": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "completed-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-list": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-ask": {
+   "toast": [
+    154,
+    817,
+    123,
+    43
+   ],
+   "hits": []
+  },
+  "ask-thread": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "ask-thread-long": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-composer": {
+   "toast": [
+    108,
+    797,
+    215,
+    63
+   ],
+   "hits": [
+    "button#delete-chat.btn.btn-danger \"Delete this chat\" overlap 86x26"
+   ]
+  },
+  "wisdom": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "settings-test-gemini": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "offline-log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [
+    "box a \"Hire a contractor for the bath\" left=24",
+    "box a \"Sell the old car privately Dra\" left=24",
+    "box a \"Should I accept the relocation\" left=24",
+    "box a \"Move to the apartment on Bloor\" left=24",
+    "box a \"Light offline draft Locked Dec\" left=24",
+    "box a \"Light four-day week HaircutRev\" left=24"
+   ],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "toast-offline": {
+   "toast": [
+    108,
+    797,
+    215,
+    63
+   ],
+   "hits": [
+    "li.entry. \"Move to the apartment on Bloor Street Ha\" overlap 215x8",
+    "a. \"Move to the apartment on Bloor Street Ha\" overlap 215x7",
+    "li.entry. \"Light offline draft Locked Dec 20, 2026R\" overlap 215x55",
+    "a. \"Light offline draft Locked Dec 20, 2026R\" overlap 215x55"
+   ]
+  },
+  "offline-draft": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 378x79 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    24,
+    25.5
+   ]
+  },
+  "console_errors": []
+ },
+ "dark-1280": {
+  "log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "draft-step1": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-capture": {
+   "toast": [
+    400,
+    685,
+    480,
+    43
+   ],
+   "hits": [
+    "p.written \"A note that came from the long-title tes\" overlap 480x25",
+    "p#saved-state.saved-state \"Saved\" overlap 480x8"
+   ]
+  },
+  "toast-capture-scrolled": {
+   "toast": [
+    400,
+    685,
+    480,
+    43
+   ],
+   "hits": [
+    "button.link-btn \"Add option\" overlap 58x3"
+   ]
+  },
+  "draft-step2": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "draft-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "draft-private-step3": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "lock-sheet": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "focus-after-sheet-escape": "lock-btn",
+  "locked": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-locked": {
+   "toast": [
+    597,
+    685,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "review-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "review-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "completed-audit": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "completed-reflect": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "completed-original": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "ask-list": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-ask": {
+   "toast": [
+    579,
+    685,
+    123,
+    43
+   ],
+   "hits": []
+  },
+  "ask-thread": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "ask-thread-long": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-composer": {
+   "toast": [
+    456,
+    685,
+    368,
+    43
+   ],
+   "hits": [
+    "button#delete-chat.btn.btn-danger \"Delete this chat\" overlap 85x16"
+   ]
+  },
+  "wisdom": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "settings": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "settings-test-gemini": {
+   "overflow": null,
+   "small": [
+    "(visual) input#ai-enabled \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "offline-log": {
+   "overflow": null,
+   "small": [],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "toast-offline": {
+   "toast": [
+    470,
+    685,
+    340,
+    43
+   ],
+   "hits": [
+    "li.entry. \"Move to the apartment on Bloor Street Ha\" overlap 340x43",
+    "a. \"Move to the apartment on Bloor Street Ha\" overlap 340x43"
+   ]
+  },
+  "offline-draft": {
+   "overflow": null,
+   "small": [
+    "(visual) input#private-toggle \"on\" box 22x22 inside 544x56 label"
+   ],
+   "smallFont": [],
+   "marginCross": [],
+   "marginX": [
+    52,
+    53.5
+   ]
+  },
+  "console_errors": []
+ }
+}

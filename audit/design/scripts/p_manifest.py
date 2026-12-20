@@ -1,0 +1,10 @@
+ctx = b.new_context(viewport={"width": 390, "height": 844})
+page = ctx.new_page()
+page.goto(BASE + "/"); page.wait_for_timeout(1500)
+cdp = ctx.new_cdp_session(page)
+print(json.dumps(cdp.send("Page.getInstallabilityErrors"), indent=0))
+m = cdp.send("Page.getAppManifest")
+print(m.get("errors"), m.get("url"))
+try:
+    print(json.dumps(cdp.send("Page.getAppId")))
+except Exception as e: print("appid", e)

@@ -1,0 +1,19 @@
+{
+  "offline_messages": {
+    "delete": [
+      "ERR: You're offline. Delete it when you're back online."
+    ],
+    "import_": [
+      "ERR: Restore stopped: You're offline, or the server can't be reached."
+    ],
+    "chat_lost_reply": [
+      "ERR: You're offline, or the server can't be reached."
+    ],
+    "chat_box": "lost reply question",
+    "bubbles": [
+      "Here's a way to think about it. Name the stop rule.\n\ngemini-3.8-flash",
+      "lost reply question"
+    ],
+    "status_exists": 200
+  }
+}

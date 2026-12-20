@@ -1,0 +1,36 @@
+event: delta
+data: {"text":"Part 1. "}
+
+event: delta
+data: {"text":"Part 2. "}
+
+event: delta
+data: {"text":"Part 3. "}
+
+event: delta
+data: {"text":"Part 4. "}
+
+event: delta
+data: {"text":"Part 5. "}
+
+event: delta
+data: {"text":"Part 6. "}
+
+event: delta
+data: {"text":"Part 7. "}
+
+event: delta
+data: {"text":"Part 8. "}
+
+event: delta
+data: {"text":"Part 9. "}
+
+event: error
+data: {"error":"The reply was interrupted.","message_id":"d4f4fab6-7c6a-459d-9787-97639d0996d3"}
+
+
+[HTTP 200 45.022463s]
+
+real	0m45.031s
+user	0m0.001s
+sys	0m0.010s

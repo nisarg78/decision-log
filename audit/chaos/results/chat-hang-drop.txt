@@ -1,0 +1,26 @@
+== stream hang before headers
+data: {"error":"Gemini took too long to answer. Try again.","message_id":null}
+
+
+[HTTP 200 45.017787s]
+== stream hang after first piece
+
+event: error
+data: {"error":"The reply was interrupted.","message_id":"e19b37e8-bfd7-4385-b422-e6fe4c04521a"}
+
+
+[HTTP 200 45.020481s]
+[('user', 'hang test'), ('user', 'hang test 2'), ('model', 'Started, then silence. \n\n_(reply interrupted)_')]
+== stream 429 retry-after 30
+data: {"error":"Gemini is busy (rate limit). Try again in about 30 seconds.","message_id":null}
+
+
+[HTTP 200 0.014212s]
+== stream drop mid-way
+
+event: error
+data: {"error":"The reply was interrupted.","message_id":"813bf67f-40ea-441c-9ca4-72c0a779a048"}
+
+
+[HTTP 200 0.621432s]
+[('user', 'hang test'), ('user', 'hang test 2'), ('model', 'Started, then silence. \n\n_(reply interrupted)_'), ('user', '429 test'), ('user', 'drop test'), ('model', 'First half of the answer, then the connection \n\n_(reply interrupted)_')]

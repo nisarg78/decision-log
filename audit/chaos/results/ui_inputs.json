@@ -1,0 +1,53 @@
+{
+  "draft_50kb": {
+    "saved_state": "Not saved to the server: reasoning_and_evidence is too long (max 5000 characters).",
+    "lock_toast": [
+      "ERR: Your latest changes aren't on the server yet. Try again in a moment."
+    ],
+    "lock_again_after_waiting": [
+      "ERR: Your latest changes aren't on the server yet. Try again in a moment."
+    ],
+    "lock_button": "Lock decision",
+    "screenshot": "audit/chaos/shots/draft-50kb-lock.png",
+    "server_len": 17
+  },
+  "reasoning_5001_ascii": {
+    "saved_state": "Not saved to the server: reasoning_and_evidence is too long (max 5000 characters)."
+  },
+  "reasoning_5000_emoji": {
+    "saved_state": "Saved"
+  },
+  "reasoning_2501_emoji": {
+    "saved_state": "Saved"
+  },
+  "option_maxlength_emoji": {
+    "kept_code_points": 2500
+  },
+  "reflection_50kb": {
+    "toasts": [
+      "ERR: actual_outcome is too long (max 5000 characters)."
+    ],
+    "url": "http://127.0.0.1:8704/#/d/9575ac08-a0c1-4ed3-9aa4-55b04889c606/reflect",
+    "screenshot": "audit/chaos/shots/reflection-50kb.png"
+  },
+  "chat_9000": {
+    "toasts": [
+      "ERR: Messages are limited to 8000 characters."
+    ],
+    "bubbles_on_screen": 1,
+    "url": "http://127.0.0.1:8704/#/ask/4faae83d-bcf0-488f-a019-fefb05adbb53",
+    "threads_named_new_chat": 1
+  },
+  "odd_titles": {
+    "screenshot": "audit/chaos/shots/odd-titles-log.png"
+  },
+  "markdown_hostile": {
+    "nested_lists": "10 ms, 88899 chars",
+    "stars": "1 ms, 100007 chars",
+    "unclosed_bold": "1 ms, 262507 chars",
+    "underscores": "0 ms, 100007 chars",
+    "links": "1672 ms, 240007 chars",
+    "backticks": "11 ms, 375007 chars",
+    "fences": "6 ms, 240000 chars"
+  }
+}

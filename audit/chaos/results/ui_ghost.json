@@ -1,0 +1,71 @@
+{
+  "double_tap_complete": {
+    "button_box": {
+      "x": 36,
+      "y": 768.421875,
+      "width": 338,
+      "height": 44
+    },
+    "status": "COMPLETED",
+    "url": "http://127.0.0.1:8704/#/d/5cb25e7b-029b-477c-b195-3f98547006cc/audit",
+    "toasts": [],
+    "screenshot": "audit/chaos/shots/ghost-complete-done.png"
+  },
+  "double_tap_lock_at_bottom": {
+    "button_box": {
+      "x": 36,
+      "y": 757.359375,
+      "width": 338,
+      "height": 44
+    },
+    "status": "LOCKED",
+    "sheet_open": 0,
+    "screen": "Locked"
+  },
+  "double_tap_lock_it_private_False": {
+    "lock_btn": {
+      "x": 36,
+      "y": 405.359375,
+      "width": 338,
+      "height": 44
+    },
+    "ok_button": {
+      "x": 20,
+      "y": 744.682373046875,
+      "width": 350,
+      "height": 44
+    },
+    "private_before": false,
+    "private_after": true,
+    "status": "LOCKED",
+    "has_embedding": false,
+    "toasts": [
+      "Private. The coach won't see this decision.",
+      "Locked."
+    ],
+    "screenshot": "audit/chaos/shots/ghost-lockit-private-False.png"
+  },
+  "double_tap_lock_it_private_True": {
+    "lock_btn": {
+      "x": 36,
+      "y": 514.359375,
+      "width": 338,
+      "height": 44
+    },
+    "ok_button": {
+      "x": 20,
+      "y": 752,
+      "width": 350,
+      "height": 44
+    },
+    "private_before": true,
+    "private_after": false,
+    "status": "LOCKED",
+    "has_embedding": true,
+    "toasts": [
+      "No longer private.",
+      "Locked."
+    ],
+    "screenshot": "audit/chaos/shots/ghost-lockit-private-True.png"
+  }
+}

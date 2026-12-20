@@ -1,0 +1,158 @@
+{
+ "light-375": {
+  "locked_toast": {
+   "toast": [
+    145,
+    552,
+    86,
+    43
+   ],
+   "hits": [
+    "li.chosen \"Join (chosen)\" overlap 86x26",
+    "li. \"Keep running alone\" overlap 86x14"
+   ]
+  },
+  "focus_after_lock": "BODY",
+  "toast_after_back": "Locked."
+ },
+ "light-390": {
+  "locked_toast": {
+   "toast": [
+    152,
+    729,
+    86,
+    43
+   ],
+   "hits": [
+    "li. \"The landlord will return the deposit wit\" overlap 86x43"
+   ]
+  },
+  "focus_after_lock": "BODY",
+  "toast_after_back": "Locked.",
+  "quickdump_toast": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "button.link-btn \"Add option\" overlap 12x40"
+   ]
+  }
+ },
+ "light-430": {
+  "locked_toast": {
+   "toast": [
+    172,
+    817,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "focus_after_lock": "BODY",
+  "toast_after_back": "Locked."
+ },
+ "light-1280": {
+  "locked_toast": {
+   "toast": [
+    597,
+    685,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "focus_after_lock": "BODY",
+  "toast_after_back": "Locked."
+ },
+ "dark-375": {
+  "locked_toast": {
+   "toast": [
+    145,
+    552,
+    86,
+    43
+   ],
+   "hits": [
+    "li.chosen \"Join (chosen)\" overlap 86x26",
+    "li. \"Keep running alone\" overlap 86x14"
+   ]
+  },
+  "focus_after_lock": "BODY",
+  "toast_after_back": "Locked."
+ },
+ "dark-390": {
+  "locked_toast": {
+   "toast": [
+    152,
+    729,
+    86,
+    43
+   ],
+   "hits": [
+    "li. \"The landlord will return the deposit wit\" overlap 86x43"
+   ]
+  },
+  "focus_after_lock": "BODY",
+  "toast_after_back": "Locked.",
+  "quickdump_toast": {
+   "toast": [
+    98,
+    689,
+    195,
+    83
+   ],
+   "hits": [
+    "button.link-btn \"Add option\" overlap 12x40"
+   ]
+  }
+ },
+ "dark-430": {
+  "locked_toast": {
+   "toast": [
+    172,
+    817,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "focus_after_lock": "BODY",
+  "toast_after_back": "Locked."
+ },
+ "dark-1280": {
+  "locked_toast": {
+   "toast": [
+    597,
+    685,
+    86,
+    43
+   ],
+   "hits": []
+  },
+  "focus_after_lock": "BODY",
+  "toast_after_back": "Locked."
+ },
+ "reduced_motion": {
+  "sheetAnim": "0.001s",
+  "btnTransition": "0.001s",
+  "mq": true
+ },
+ "normal_motion": {
+  "sheetAnim": "0.22s",
+  "backdrop": "none",
+  "btnTransition": "0.12s, 0.12s"
+ },
+ "placeholder": "rgb(117, 117, 117)",
+ "summary_display": [
+  "flex",
+  "normal"
+ ],
+ "select_bg": [
+  "none",
+  "none"
+ ],
+ "placeholder_dark": "rgb(117, 117, 117)"
+}

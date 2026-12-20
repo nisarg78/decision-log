@@ -1,0 +1,92 @@
+{
+  "sw": {
+    "controlled": true
+  },
+  "offline_reload_and_attempts": {
+    "reflect_after_reload": "REFLECTION typed offline before reload",
+    "draft_after_reload": "DRAFT typed offline before reload",
+    "attempts": {
+      "lock": "Locking needs a connection",
+      "delete": [],
+      "new": "You're offline. Starting a new decision needs a connection; drafts you've already started still work.",
+      "ask_composer_disabled": true,
+      "import": [],
+      "complete": "Completing needs a connection"
+    },
+    "server_statement_after_reconnect": "DRAFT typed offline before reload",
+    "drafts_named_offline_new": 0,
+    "reflection_still_local": "REFLECTION typed offline before reload"
+  },
+  "chat_drop_then_resend": {
+    "toasts": [],
+    "box_after_failure": "question sent as the train enters a tunnel",
+    "messages": [
+      [
+        "user",
+        "first question"
+      ],
+      [
+        "model",
+        "Here's a way to think about it. Name the stop"
+      ],
+      [
+        "user",
+        "question sent as the train enters a tunnel"
+      ],
+      [
+        "model",
+        "Here's a way to think about it. Name the stop"
+      ],
+      [
+        "user",
+        "question sent as the train enters a tunnel"
+      ],
+      [
+        "model",
+        "Here's a way to think about it. Name the stop"
+      ]
+    ],
+    "screenshot": "audit/chaos/shots/chat-drop-resend.png"
+  },
+  "chat_upstream_ui": {
+    "drop": {
+      "last_bubble": "First half of the answer, then the connection\n\nThe reply was interrupted.",
+      "box": "",
+      "send_enabled": true,
+      "spinners": 0
+    },
+    "429-long": {
+      "last_bubble": "Gemini is busy (rate limit). Try again in about 30 seconds.",
+      "box": "",
+      "send_enabled": true,
+      "spinners": 0
+    },
+    "500": {
+      "last_bubble": "Gemini error (HTTP 500): internal upstream failure",
+      "box": "",
+      "send_enabled": true,
+      "spinners": 0
+    }
+  },
+  "sign_out_offline": {
+    "warning": "The copy of your decisions kept on this phone is removed. Everything on the server stays. 1 draft change hasn't synced yet and will be lost.",
+    "showed_sign_in": true,
+    "signed_in_again_after_reload_online": true,
+    "session": {
+      "authenticated": true
+    },
+    "screenshot": "audit/chaos/shots/signout-offline-reload.png"
+  },
+  "session_expiry_mid_edit": {
+    "d1": "\"duration\": 0\n    }\n  }\n]\n\u001b[33m▲ \u001b[43;33m[\u001b[43;30mWARNING\u001b[43;33m]\u001b[0m \u001b[1mProxy environment variables detected. We'll use your proxy for fetch requests.\u001b[0m\n\n\n",
+    "showed_sign_in": true,
+    "local_copy": "typed after the session expired",
+    "log_entry_after_relogin": "session expiry\nDraft\n7 of 7 done\nNot synced yet",
+    "server_after_relogin": "Whether to trial a four-day week.",
+    "editor_shows": "typed after the session expired",
+    "server_after_open_and_leave": "Whether to trial a four-day week."
+  },
+  "page_errors": {
+    "errors": []
+  }
+}

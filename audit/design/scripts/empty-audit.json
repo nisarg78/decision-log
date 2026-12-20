@@ -1,0 +1,514 @@
+{
+ "light-375-signin": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-390-signin": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-430-signin": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-1280-signin": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "dark-375-signin": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-390-signin": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-430-signin": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-1280-signin": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "light-375-log-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-375-wisdom-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-375-ask-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-375-new-dump": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 323x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-375-new-write": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 323x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-390-log-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-390-wisdom-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-390-ask-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-390-new-dump": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 338x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-390-new-write": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 338x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-430-log-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-430-wisdom-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-430-ask-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-430-new-dump": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 378x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-430-new-write": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 378x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "light-1280-log-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "light-1280-wisdom-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "light-1280-ask-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "light-1280-new-dump": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 544x56 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "light-1280-new-write": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 544x56 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "dark-375-log-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-375-wisdom-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-375-ask-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-375-new-dump": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 323x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-375-new-write": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 323x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-390-log-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-390-wisdom-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-390-ask-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-390-new-dump": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 338x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-390-new-write": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 338x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-430-log-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-430-wisdom-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-430-ask-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-430-new-dump": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 378x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-430-new-write": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 378x79 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   24,
+   25.5
+  ]
+ },
+ "dark-1280-log-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "dark-1280-wisdom-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "dark-1280-ask-empty": {
+  "overflow": null,
+  "small": [],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "dark-1280-new-dump": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 544x56 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ },
+ "dark-1280-new-write": {
+  "overflow": null,
+  "small": [
+   "(visual) input#private \"on\" box 22x22 inside 544x56 label"
+  ],
+  "smallFont": [],
+  "marginCross": [],
+  "marginX": [
+   52,
+   53.5
+  ]
+ }
+}
