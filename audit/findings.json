@@ -838,9 +838,9 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
+   "fix_commit": "09d74f8",
    "regression_test": null
   },
   {
@@ -855,9 +855,9 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
+   "fix_commit": "09d74f8",
    "regression_test": null
   },
   {
@@ -940,9 +940,9 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
+   "fix_commit": "09d74f8",
    "regression_test": null
   },
   {
@@ -974,10 +974,10 @@
    "agent": "real-user-ux",
    "original_severity": "P2",
    "duplicate_of": "DES-1",
-   "status": "duplicate",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "UX-13",
@@ -1231,10 +1231,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-2",
@@ -1265,10 +1265,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-4",
@@ -1282,9 +1282,9 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
+   "fix_commit": "09d74f8",
    "regression_test": null
   },
   {
@@ -1299,10 +1299,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-6",
@@ -1316,10 +1316,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-7",
@@ -1333,9 +1333,9 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
+   "fix_commit": "09d74f8",
    "regression_test": null
   },
   {
@@ -1350,10 +1350,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-9",
@@ -1367,10 +1367,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-10",
@@ -1384,10 +1384,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-11",
@@ -1401,10 +1401,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-12",
@@ -1450,10 +1450,10 @@
    "agent": "design-polish-a11y",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "09d74f8",
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
   },
   {
    "id": "DES-15",
