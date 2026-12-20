@@ -74,6 +74,8 @@ body {
 }
 
 :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+/* <main> takes focus after each navigation only so screen readers start there; no ring around the page. */
+#main:focus, #main:focus-visible { outline: none; }
 
 /* ---------- top bar & layout ---------- */
 
@@ -409,6 +411,8 @@ dialog.sheet {
 dialog.sheet[open] { animation: sheet-in 220ms var(--ease); }
 @keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 dialog.sheet::backdrop { background: rgba(10, 12, 18, 0.45); }
+/* A double tap on a sheet must not select its words (and its buttons ignore that tap anyway). */
+dialog.sheet { -webkit-user-select: none; user-select: none; }
 dialog.sheet h2 { margin-top: 0; font-size: var(--step-1); }
 .sheet-actions { display: flex; flex-direction: column-reverse; gap: 0.5rem; margin-top: 1rem; }
 /* Toasts sit just under the top bar, full readable width, and never take taps, so they can't

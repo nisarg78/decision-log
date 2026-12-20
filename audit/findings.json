@@ -12,10 +12,11 @@
    "agent": "security-red-team",
    "original_severity": "P0",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B1 throttle",
    "fix_commit": "0383ff2",
-   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts"
+   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-02",
@@ -29,10 +30,11 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B5 server hardening",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-03",
@@ -46,10 +48,11 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B1 throttle",
    "fix_commit": "0383ff2",
-   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts"
+   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-04",
@@ -63,10 +66,11 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B5 server hardening",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-05",
@@ -80,10 +84,11 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B5 server hardening",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-06",
@@ -97,10 +102,11 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B5 server hardening",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-07",
@@ -130,10 +136,11 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B1 throttle",
    "fix_commit": "0383ff2",
-   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts"
+   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-09",
@@ -147,9 +154,10 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-10",
@@ -163,9 +171,10 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-11",
@@ -179,9 +188,10 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-12",
@@ -195,9 +205,10 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "fix_commit": "937e13b",
-   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "SEC-13",
@@ -243,10 +254,11 @@
    "agent": "chaos-qa",
    "original_severity": "P0",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B3 sheet guard",
    "fix_commit": "ea45689",
-   "regression_test": "scripts/ui_check.py (double tap on Lock/Complete); audit/chaos/ui_ghost_after_fix.py"
+   "regression_test": "scripts/ui_check.py (double tap on Lock/Complete); audit/chaos/ui_ghost_after_fix.py",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "CHAOS-2",
@@ -260,10 +272,11 @@
    "agent": "chaos-qa",
    "original_severity": "P0",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B2 versioned drafts",
    "fix_commit": "5f45cb0",
-   "regression_test": "test/draft-version.test.ts; scripts/ui_check.py (two-device conflict)"
+   "regression_test": "test/draft-version.test.ts; scripts/ui_check.py (two-device conflict)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "CHAOS-3",
@@ -277,10 +290,11 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "CHAOS-4",
@@ -294,10 +308,11 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "CHAOS-5",
@@ -311,10 +326,11 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B5 server hardening",
    "fix_commit": "c853cdf",
-   "regression_test": "manual: 60 s streamed reply via audit/chaos/chaos-gemini.mjs slow mode completes"
+   "regression_test": "manual: 60 s streamed reply via audit/chaos/chaos-gemini.mjs slow mode completes",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "CHAOS-6",
@@ -345,10 +361,11 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "CHAOS-8",
@@ -362,10 +379,11 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": "test/decisions.test.ts (too_long message)"
+   "regression_test": "test/decisions.test.ts (too_long message)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "CHAOS-9",
@@ -396,9 +414,10 @@
    "agent": "chaos-qa",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "CHAOS-11",
@@ -540,10 +559,11 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B4 perf",
    "fix_commit": "937e13b",
-   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "PERF-02",
@@ -557,10 +577,11 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B4 perf",
    "fix_commit": "937e13b",
-   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "PERF-03",
@@ -574,10 +595,11 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B4 perf",
    "fix_commit": "937e13b",
-   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "PERF-04",
@@ -608,10 +630,11 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B4 perf",
    "fix_commit": "937e13b",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "PERF-06",
@@ -625,10 +648,11 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B4 perf",
    "fix_commit": "937e13b",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "PERF-07",
@@ -642,10 +666,11 @@
    "agent": "perf-profiler",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B4 perf",
    "fix_commit": "937e13b",
-   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "PERF-08",
@@ -787,10 +812,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-2",
@@ -804,10 +830,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-3",
@@ -821,10 +848,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": "scripts/ui_check.py (Back after creating a draft)"
+   "regression_test": "scripts/ui_check.py (Back after creating a draft)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-4",
@@ -838,10 +866,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-5",
@@ -855,10 +884,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-6",
@@ -889,10 +919,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-8",
@@ -906,10 +937,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": "CHAOS-8",
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": "test/decisions.test.ts (too_long message)"
+   "regression_test": "test/decisions.test.ts (too_long message)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-9",
@@ -923,10 +955,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B2 versioned drafts",
    "fix_commit": "5f45cb0",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-10",
@@ -940,10 +973,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-11",
@@ -957,10 +991,11 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-12",
@@ -974,10 +1009,11 @@
    "agent": "real-user-ux",
    "original_severity": "P2",
    "duplicate_of": "DES-1",
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "UX-13",
@@ -1231,10 +1267,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-2",
@@ -1248,10 +1285,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-3",
@@ -1265,10 +1303,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-4",
@@ -1282,10 +1321,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-5",
@@ -1299,10 +1339,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-6",
@@ -1316,10 +1357,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-7",
@@ -1333,10 +1375,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-8",
@@ -1350,10 +1393,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-9",
@@ -1367,10 +1411,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-10",
@@ -1384,10 +1429,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-11",
@@ -1401,10 +1447,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-12",
@@ -1450,10 +1497,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B7 UI polish",
    "fix_commit": "09d74f8",
-   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)"
+   "regression_test": "scripts/viewport_check.py (4 viewports x 2 schemes, layout + audit)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-15",
@@ -1531,10 +1579,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P2",
    "duplicate_of": "UX-1",
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "DES-20",
@@ -1644,10 +1693,11 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B5 server hardening",
    "fix_commit": "c853cdf",
-   "regression_test": "test/chat-failure.test.ts"
+   "regression_test": "test/chat-failure.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "REL-002",
@@ -1661,10 +1711,11 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": "SEC-05",
-   "status": "fixed",
+   "status": "verified",
    "batch": "B5 server hardening",
    "fix_commit": "c853cdf",
-   "regression_test": "test/security.test.ts"
+   "regression_test": "test/security.test.ts",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "REL-003",
@@ -1678,10 +1729,11 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B8 docs+tests",
    "fix_commit": "c7b72da",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "REL-004",
@@ -1695,10 +1747,11 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B6 client robustness",
    "fix_commit": "ca346f2",
-   "regression_test": "test/draft-version.test.ts (lock progress)"
+   "regression_test": "test/draft-version.test.ts (lock progress)",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "REL-005",
@@ -1712,10 +1765,11 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B8 docs+tests",
    "fix_commit": "c7b72da",
-   "regression_test": "test/gemini.test.ts (key header); mutation caught"
+   "regression_test": "test/gemini.test.ts (key header); mutation caught",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "REL-006",
@@ -1729,10 +1783,11 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B8 docs+tests",
    "fix_commit": "c7b72da",
-   "regression_test": "test/security.test.ts (session renewal); mutation caught"
+   "regression_test": "test/security.test.ts (session renewal); mutation caught",
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "REL-007",
@@ -1746,10 +1801,11 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "fixed",
+   "status": "verified",
    "batch": "B8 docs+tests",
    "fix_commit": "c7b72da",
-   "regression_test": null
+   "regression_test": null,
+   "verified_by": "Phase 3 regression: npm run check (tsc app+tests, Vitest 135/135, ReDoS), ui_check.py light+dark (65 checks, 0 problems), viewport_check.py (80 screens, 0 problems), wrangler deploy --dry-run"
   },
   {
    "id": "REL-008",

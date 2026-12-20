@@ -193,6 +193,8 @@ function renderDraft(d) {
       ],
     });
     resolving = false;
+    const t = document.getElementById("toast");
+    if (t && /choose a version/.test(t.textContent)) t.hidden = true; // answered: drop the stale hint
     if (choice === "mine") {
       base = server.version;
       dirty = true;
