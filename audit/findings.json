@@ -542,10 +542,12 @@
    "evidence": "shots/odd-titles-log.png: \"Review due since Mar 19, 2027\" on 2026-12-19.",
    "agent": "chaos-qa",
    "original_severity": "P2",
-   "duplicate_of": null,
-   "status": "deferred",
+   "duplicate_of": "UX-11",
+   "status": "verified",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Same bug as UX-11, fixed in batch 6 ('Reviewing early' wording).",
+   "verified_by": "Phase 3 regression: ui_check.py light+dark 0 problems, viewport_check.py 80 screens 0 problems, npm run check"
   },
   {
    "id": "PERF-01",
@@ -1531,9 +1533,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "verified",
+   "fix_commit": "c893638",
+   "regression_test": null,
+   "note": "Accessible name now starts with the visible word.",
+   "verified_by": "Phase 3 regression: ui_check.py light+dark 0 problems, viewport_check.py 80 screens 0 problems, npm run check"
   },
   {
    "id": "DES-17",
@@ -1547,9 +1551,11 @@
    "agent": "design-polish-a11y",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "verified",
+   "fix_commit": "c893638",
+   "regression_test": null,
+   "note": "Sign-in wrapped in <main>.",
+   "verified_by": "Phase 3 regression: ui_check.py light+dark 0 problems, viewport_check.py 80 screens 0 problems, npm run check"
   },
   {
    "id": "DES-18",
@@ -1835,9 +1841,11 @@
    "agent": "release-verifier",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
+   "status": "verified",
    "fix_commit": null,
-   "regression_test": null
+   "regression_test": null,
+   "note": "Fixed in batch 4/Phase 3: `npm run check` type-checks the tests and Vitest is scoped to test/.",
+   "verified_by": "Phase 3 regression: ui_check.py light+dark 0 problems, viewport_check.py 80 screens 0 problems, npm run check"
   },
   {
    "id": "REL-010",
@@ -1851,9 +1859,11 @@
    "agent": "release-verifier",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "verified",
+   "fix_commit": "c893638",
+   "regression_test": null,
+   "note": "README: fix the build token's D1 permission instead of hand-running SQL; warns that hand-run SQL means every future migration by hand. Became P1-relevant once migrations 0002/0003 were added.",
+   "verified_by": "Phase 3 regression: ui_check.py light+dark 0 problems, viewport_check.py 80 screens 0 problems, npm run check"
   },
   {
    "id": "REL-011",
@@ -1899,9 +1909,11 @@
    "agent": "release-verifier",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "verified",
+   "fix_commit": "c893638",
+   "regression_test": null,
+   "note": "Stray .pyc untracked; .gitignore covers __pycache__/ and *.pyc.",
+   "verified_by": "Phase 3 regression: ui_check.py light+dark 0 problems, viewport_check.py 80 screens 0 problems, npm run check"
   },
   {
    "id": "REL-014",
