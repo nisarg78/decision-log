@@ -49,6 +49,10 @@ describe("requests", () => {
     expect(fake.calls).toHaveLength(1);
     expect(fake.calls[0]!.model).toBe("gemini-3.5-flash-lite");
     expect(fake.calls[0]!.body.generationConfig).toMatchObject({ responseMimeType: "application/json", responseSchema: schema });
+    // The key travels in a header, never in the URL (REL-005).
+    expect(fake.calls[0]!.headers.get("x-goog-api-key")).toBe("test-key");
+    expect(fake.calls[0]!.url).not.toContain("test-key");
+    expect(fake.calls[0]!.url).not.toMatch(/[?&]key=/);
   });
 
   it("retries a 429 exactly once, honouring Retry-After", async () => {

@@ -8,6 +8,7 @@ export interface GeminiCall {
   kind: "generate" | "stream" | "embed" | "models";
   model: string;
   body: any;
+  headers: Headers;
 }
 
 type Reply = Response | (() => Response);
@@ -89,7 +90,7 @@ export function installFakeGemini(opts: FakeOptions = {}) {
           ? "generate"
           : "models";
     const model = /\/models\/([^:?]+)/.exec(url)?.[1] ?? "";
-    calls.push({ url, kind, model, body });
+    calls.push({ url, kind, model, body, headers: new Headers(init?.headers) });
     const queued = queue.shift();
     if (queued) return typeof queued === "function" ? queued() : queued;
     if (kind === "generate") {

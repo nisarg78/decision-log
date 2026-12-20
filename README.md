@@ -16,7 +16,7 @@ You need:
 
 - **A Cloudflare account** (free): https://dash.cloudflare.com/sign-up
 - **A Gemini API key** from Google AI Studio: https://aistudio.google.com/apikey
-- **For Option A:** a GitHub account. **For Option B:** a Windows PC with Node.js 20 or newer (https://nodejs.org).
+- **For Option A:** a GitHub account. **For Option B:** a Windows PC with Node.js 22.19 or newer (the current LTS, https://nodejs.org). Cloudflare's `wrangler` tool refuses older versions.
 
 ### Privacy: turn on Cloud Billing for your Gemini key
 
@@ -43,7 +43,7 @@ The app has two more privacy controls:
 
 No installs. About 15 minutes.
 
-1. **Put the code on GitHub.** Create a new **private** repository. Unzip `decision-log-v2.zip` on your computer, then in the repository choose **Add file → Upload files** and drag in everything from inside the `decision-log` folder (keep the folder structure). Commit.
+1. **Put the code on GitHub.** Create a new **private** repository. Unzip `decision-log-v2.zip` on your computer, then in the repository choose **Add file → Upload files** and drag in everything from inside the `decision-log` folder (keep the folder structure). Commit. Check that `.npmrc` appears in the repository's file list: the build needs it. If it's missing, use **Add file → Create new file**, name it `.npmrc`, and paste in the contents from the zip.
 
 2. **Create the database.** Cloudflare dashboard → **Storage & databases → D1 → Create database**. Name it `decision-log`. Copy its **Database ID**.
 
@@ -124,7 +124,9 @@ All of it fits Cloudflare's free plan for one person: 100,000 requests a day, an
 
 ## Security notes
 
-- The passphrase is checked in constant time. Wrong guesses are slowed per network and across the whole app.
+- The passphrase is checked in constant time. Every sign-in attempt is counted before it's checked, so parallel guesses can't slip past the limits. A network gets 10 attempts per 15 minutes. After 100 failures in an hour, networks that have already failed are paused, but a network on its first attempt (your phone, usually) can still sign in.
+- The example passphrases in this README and in `.dev.vars.example` are refused, even if you set one as the secret.
+- **Changing the passphrase signs out every device.** Do this if a phone is lost: set a new `APP_PASSPHRASE` secret. (After updating to this version, you'll be asked to sign in once more for the same reason.)
 - Your session lives in an `HttpOnly`, `Secure`, `SameSite=Strict` cookie. Nothing secret ever goes in a URL.
 - The pages use a strict Content Security Policy: no inline scripts, nothing loaded from other sites.
 - Locked decisions are protected by database triggers. Even someone with your passphrase can't change a locked record or delete it.
@@ -132,7 +134,8 @@ All of it fits Cloudflare's free plan for one person: 100,000 requests a day, an
 
 ## Troubleshooting
 
-- **"The server's APP_PASSPHRASE secret is missing or shorter than 16 characters" on sign-in.** Add or replace that secret (step 5 in Option A, or `npx wrangler secret put APP_PASSPHRASE`).
+- **"The server's APP_PASSPHRASE secret is missing or shorter than 16 characters" on sign-in.** Add or replace that secret (step 5 in Option A, or `npx wrangler secret put APP_PASSPHRASE`). The same fix applies if it says the passphrase is an example from the README.
+- **"This draft changed somewhere else".** You edited the same draft on two devices (or in two tabs) while one was offline. Choose which version to keep; nothing is overwritten without asking.
 - **"Too many wrong passphrases".** Wait 15 minutes.
 - **Coach errors.** Use **Test Gemini & list models**. "Not offered to your key" means the model name changed; pick a current one. A rate-limit message means wait a minute. Messages about billing mean the paid tier isn't active on the key's project.
 - **Nothing happens after an update on the phone.** Close the app fully and reopen it. It always checks for the newest version when it's online.
@@ -143,14 +146,16 @@ All of it fits Cloudflare's free plan for one person: 100,000 requests a day, an
 
 ```bash
 npm install
-npm run check                 # TypeScript + Vitest (Workers runtime, local D1, fake Gemini)
-./scripts/dev-fresh.sh        # empty local DB + fake Gemini on :8788 + wrangler dev on :8787
-python3 scripts/ui_check.py   # Playwright at 390x844, light + dark, full flow + offline
-npx wrangler deploy --dry-run # bundle check
+npm run check                       # TypeScript (app + tests) + Vitest (Workers runtime, local D1, fake Gemini) + ReDoS check
+./scripts/dev-fresh.sh              # empty local DB + fake Gemini on :8788 + wrangler dev on :8787
+python3 scripts/ui_check.py         # Playwright at 390x844, light + dark: full flow, offline, conflicts, double taps
+python3 scripts/viewport_check.py   # every screen at 375, 390, 430 and 1280 px wide, light + dark (run after ui_check)
+npx wrangler deploy --dry-run       # bundle check
 ```
 
 - `src/`: the Worker. `router.ts` handles routes and auth. The other files cover decisions, coach (prompts, `PROMPT_VERSION`), chat (streaming, saved with `waitUntil`), Gemini (the single gate that blocks private, AI-off and no-key requests), export/import, settings, and check-gemini.
 - `migrations/`: the D1 schema and the triggers that make a locked Phase 1 immutable.
 - `public/`: the web app. Plain ES modules, no build step, plus a service worker for offline use.
 - `tasks.json` and `PROGRESS.md`: how this was built, task by task, with evidence.
-- For local development, copy `.dev.vars.example` to `.dev.vars`.
+- For local development, copy `.dev.vars.example` to `.dev.vars` and set your own passphrase. The local test rig (`dev-fresh.sh`, `ui_check.py`) uses its own test passphrase instead (`LOCAL_PASSPHRASE`).
+- `audit/` (not in the zip): the QA, red-team, performance and design audit, with every finding's status in `audit/findings.json`.

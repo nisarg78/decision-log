@@ -315,3 +315,24 @@ describe("request bodies (CHAOS-10)", () => {
     }
   });
 });
+
+describe("session renewal (REL-006)", () => {
+  it("a session used after a day away is extended to a full 180 days again", async () => {
+    const cookie = await signIn("100.64.9.2");
+    const token = cookie.split("=")[1]!;
+    const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)))]
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    const day = 86_400_000;
+    await env.DB.prepare("UPDATE sessions SET last_seen = ?2, expires_at = ?3 WHERE token_hash = ?1")
+      .bind(hash, Date.now() - 2 * day, Date.now() + day)
+      .run();
+    expect((await call("/api/decisions", { cookie })).status).toBe(200);
+    const row = (await env.DB.prepare("SELECT last_seen, expires_at FROM sessions WHERE token_hash = ?1").bind(hash).first<{
+      last_seen: number;
+      expires_at: number;
+    }>())!;
+    expect(row.last_seen).toBeGreaterThan(Date.now() - 60_000);
+    expect(row.expires_at).toBeGreaterThan(Date.now() + 179 * day);
+  });
+});
