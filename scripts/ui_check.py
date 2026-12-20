@@ -370,6 +370,10 @@ def flow(browser, base, passphrase, run, first):
     page.click("a[aria-label='Settings']")
     page.locator("#save-settings").wait_for()
     page.locator("details.fold summary", has_text="Models").click()
+    page.click("#check-gemini")
+    page.locator("#check-result .note").wait_for(timeout=20000)
+    result = page.locator("#check-result").inner_text()
+    run.check("Settings: Test Gemini & list models", "Gemini works with these models" in result and page.locator("#check-result [data-copy]").count() >= 1, result[:200])
     snap(page, run, "settings")
 
     # --- offline draft: edit offline, reload, banner, lock blocked, sync on reconnect ---

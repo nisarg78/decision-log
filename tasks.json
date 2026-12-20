@@ -189,9 +189,9 @@
       ],
       "gate": "D",
       "acceptance": "Full regression (tsc, Vitest, ui_check.py, wrangler deploy --dry-run) green; decision-log-v2.zip built",
-      "status": "todo",
-      "attempts": 0,
-      "evidence": null
+      "status": "passing",
+      "attempts": 1,
+      "evidence": "POST /api/settings/check-gemini (src/check.ts): lists models, marks each active id listed/unlisted, one tiny generate + one embed, no user data, respects AI off, needs session; 5 Vitest tests, mutation-tested (forcing listed=true fails a test). Settings 'Test Gemini & list models' button with tap-to-copy model list (ui_check passes in light+dark). scripts/check-gemini.mjs: OK against fake, flags a bad id, exits 2 with no key. README: Option A (GitHub + dashboard) and Option B (PowerShell + Node), random Worker name, 16+ char passphrase, Cloud Billing for privacy, 2-minute iPhone checklist."
     }
   ]
 }

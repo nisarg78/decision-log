@@ -63,6 +63,7 @@ const MODEL_ROWS = [
 export async function renderSettings() {
   const view = frame({ title: "Settings", tab: "wisdom", left: backLink("#/wisdom", "Back to Wisdom") });
   const s = app.online ? await app.refreshSettings() : app.settings;
+  if (!s.models) s.models = {};
   const overrides = s.model_overrides ?? {};
   view.innerHTML = `
     ${app.online ? "" : `<p class="muted">Settings can be changed when you're online.</p>`}
@@ -87,7 +88,9 @@ export async function renderSettings() {
           <p class="hint">${use}. Now: ${esc(s.models?.[k] ?? "")}</p>
           <input type="text" id="m-${k}" data-model="${k}" value="${esc(overrides[k] ?? "")}" placeholder="${esc(s.model_defaults?.[k] ?? "")}" autocapitalize="off" autocorrect="off" spellcheck="false">
         </div>`).join("")}
-        <div id="gemini-check-slot"></div>
+        <button type="button" class="btn btn-outline" id="check-gemini" ${app.aiReady() ? "" : "disabled"}>Test Gemini &amp; list models</button>
+        ${app.aiReady() ? "" : `<p class="small muted">${esc(s.ai_enabled ? (s.gemini_key_configured ? "Connect to the internet to test." : "Add the Gemini API key first.") : "Turn on Use Gemini and save first.")}</p>`}
+        <div id="check-result" aria-live="polite"></div>
       </details>
       <p class="hint" id="settings-error" role="alert"></p>
       <button type="button" class="btn" id="save-settings">Save coach settings</button>
@@ -155,7 +158,36 @@ export async function renderSettings() {
     window.dispatchEvent(new CustomEvent("signed-out"));
   });
 
-  renderSettings.after?.(view, s);
+  $("#check-gemini").addEventListener("click", async (e) => {
+    const done = busy(e.currentTarget, "Testing…");
+    const out = $("#check-result");
+    try {
+      const r = await api.post("/api/settings/check-gemini");
+      const row = (label, ok, text) => `<li><b>${ok ? "✓" : "✗"} ${esc(label)}</b> ${esc(text)}</li>`;
+      out.innerHTML = `
+        <div class="note ${r.ok ? "" : "note-warn"}">
+          <p><b>${r.ok ? "Gemini works with these models." : "Something needs fixing."}</b></p>
+          <ul class="problems">
+            ${MODEL_ROWS.map(([k, label]) => {
+              const a = r.active[k];
+              return row(label, a.listed !== false, a.listed === null ? `${a.id} (couldn't check the list)` : a.listed ? a.id : `${a.id} isn't offered to your key. Pick one from the list below.`);
+            }).join("")}
+            ${row("Test call", r.generate.ok, r.generate.ok ? `${r.generate.ms} ms` : r.generate.error)}
+            ${row("Test embedding", r.embed.ok, r.embed.ok ? `${r.embed.ms} ms` : r.embed.error)}
+          </ul>
+          ${r.list_error ? `<p class="small">Couldn't list models: ${esc(r.list_error)}</p>` : ""}
+        </div>
+        ${r.available.length ? `<p class="small muted">Models your key can use. Tap one to copy its name.</p>
+        <ul class="model-list">${r.available.map((m) => `<li><button type="button" class="link-btn" data-copy="${esc(m.id)}">${esc(m.id)}</button></li>`).join("")}</ul>` : ""}`;
+      $$("[data-copy]", out).forEach((b) => b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); toast(`Copied ${b.dataset.copy}`); }
+        catch { toast(b.dataset.copy); }
+      }));
+    } catch (ex) {
+      out.innerHTML = `<div class="note note-warn"><p>${esc(ex.message)}</p></div>`;
+    }
+    done();
+  });
 }
 
 async function importFile(input) {

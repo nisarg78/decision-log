@@ -3,6 +3,7 @@
 
 import { checkSameOrigin, hasValidSession, login, logout } from "./auth";
 import { chatRoutes } from "./chat";
+import { checkRoutes } from "./check";
 import { auditAfterComplete, coachRoutes, embedAfterLock } from "./coach";
 import { decisionRoutes, setDecisionHooks } from "./decisions";
 import { exportRoutes } from "./export";
@@ -41,7 +42,7 @@ const coreRoutes: Route[] = [
   },
 ];
 
-const routes: Route[] = [...coreRoutes, ...decisionRoutes, ...coachRoutes, ...chatRoutes, ...exportRoutes, ...settingsRoutes];
+const routes: Route[] = [...coreRoutes, ...decisionRoutes, ...coachRoutes, ...chatRoutes, ...exportRoutes, ...settingsRoutes, ...checkRoutes];
 
 // The AI audit after completing a review, and the embedding stored after locking.
 setDecisionHooks({ afterComplete: auditAfterComplete, afterLock: embedAfterLock });

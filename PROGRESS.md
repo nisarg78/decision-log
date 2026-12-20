@@ -68,3 +68,16 @@ Reviewed every key screen (login, empty log, capture, coach, lock sheet, locked,
 - P2 fixed: spacing under the Unlock button.
 - P2 left as is: a "Locked." toast repeats the on-screen confirmation; the native checkbox for "Keep private" could be a styled switch.
 - Rerun of `scripts/ui_check.py` (light + dark, empty database): PASS, 0 problems.
+
+## Task 14: Gemini check, README (passing)
+- `POST /api/settings/check-gemini`: list models → mark active ids → one tiny generate + one tiny embed. Sends nothing from your log; refuses with no call when AI is off; needs a session. 5 tests, and a mutation (always "listed") makes one fail.
+- Settings → Models → **Test Gemini & list models** shows ✓/✗ per tier and the models your key can use (tap to copy).
+- `scripts/check-gemini.mjs` checks the same from a terminal and reads model ids from `wrangler.jsonc`.
+- README: browser-only (Option A) and PowerShell (Option B) setup, random Worker name, passphrase rules, Cloud Billing for the paid-tier privacy terms, 2-minute iPhone checklist, troubleshooting that matches the app's real messages.
+- Added `.npmrc` (`legacy-peer-deps=true`) so installs, including Workers Builds, don't trip on the test plugin's peer range.
+
+## Gate D: green (full regression)
+- tsc (src + tests): PASS. Vitest: 91/91 across 9 files.
+- `scripts/ui_check.py`, light + dark, empty database: PASS, 0 problems (49 checks, including the new Test Gemini button).
+- `wrangler deploy --dry-run`: 82.91 KiB (gzip 23.43 KiB); bindings DB, ASSETS and the 5 model vars.
+- Not verifiable here: a live deploy, a real Gemini call, and the on-iPhone checks. See the README checklist.
