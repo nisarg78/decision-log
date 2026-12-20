@@ -195,9 +195,9 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "fixed",
+   "fix_commit": "937e13b",
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
   },
   {
    "id": "SEC-13",
@@ -540,10 +540,10 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B4 perf",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "937e13b",
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
   },
   {
    "id": "PERF-02",
@@ -557,10 +557,10 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B4 perf",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "937e13b",
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
   },
   {
    "id": "PERF-03",
@@ -574,10 +574,10 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B4 perf",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "937e13b",
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
   },
   {
    "id": "PERF-04",
@@ -608,9 +608,9 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B4 perf",
-   "fix_commit": null,
+   "fix_commit": "937e13b",
    "regression_test": null
   },
   {
@@ -625,9 +625,9 @@
    "agent": "perf-profiler",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B4 perf",
-   "fix_commit": null,
+   "fix_commit": "937e13b",
    "regression_test": null
   },
   {
@@ -642,10 +642,10 @@
    "agent": "perf-profiler",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B4 perf",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "937e13b",
+   "regression_test": "test/perf.test.ts; test/export-pages.test.ts; scripts/redos-check.mjs; scripts/ui_check.py (paged downloads); audit/perf/cpu-after.mjs"
   },
   {
    "id": "PERF-08",
