@@ -84,7 +84,7 @@ readable message), and the export round-trip fixture (a complete audit, as the a
 - `scripts/ui_check.py` light + dark from an empty database: **65 checks, 0 problems** (0 console
   errors, 0 failed requests, 0 CSP violations, 0 overflow, 0 targets under 44x44, 0 contrast failures).
 - `scripts/viewport_check.py`: **80 screens** (375x667, 390x844, 430x932, 1280x800, light + dark), 0 problems.
-- `wrangler deploy --dry-run`: 94.83 KiB, 26.81 KiB gzip.
+- `wrangler deploy --dry-run`: 95.00 KiB, 26.86 KiB gzip.
 - Screenshot review found three small issues from the fixes themselves (a focus ring around the page after
   navigating, a double tap selecting the sheet's title, a stale conflict hint); one targeted fix, re-verified.
 
@@ -98,7 +98,7 @@ readable message), and the export round-trip fixture (a complete audit, as the a
 | Markdown renderer on 100,000 `[` | 4,098 ms (old regex, plain V8) | 0.7 ms |
 | Gemini JSON fence strip, 32,000 newlines | 476 ms in Node (workerd's linear fallback already hid it) | linear |
 | D1 queries per request | at most 8, no N+1 (profiler) | unchanged except login 4, related lessons 2 |
-| Worker bundle | 82.9 KiB / 23.4 KiB gzip | 94.8 KiB / 26.8 KiB gzip |
+| Worker bundle | 82.9 KiB / 23.4 KiB gzip | 95.0 KiB / 26.9 KiB gzip |
 | Front end (HTML + CSS + JS) | — | 124.6 KiB / 41.2 KiB gzip |
 
 ## Deferred (P2), one line each

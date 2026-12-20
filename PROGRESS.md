@@ -87,5 +87,5 @@ Six independent auditors (security, chaos, performance, real user, design/a11y, 
 3 P0, 47 P1, 67 P2. All P0s and every P1 not demoted are fixed in small commits, each P0 and security/chaos
 fix with a permanent regression test. Full detail in `audit/SUMMARY.md` and `audit/findings.json` (not in the zip).
 Final checks: `npm run check` (tsc app + tests, Vitest 135/135, ReDoS), `scripts/ui_check.py` light + dark 0 problems,
-`scripts/viewport_check.py` 80 screens 0 problems, `wrangler deploy --dry-run` 94.83 KiB.
+`scripts/viewport_check.py` 80 screens 0 problems, `wrangler deploy --dry-run` 95.00 KiB.
 New migrations: `0002_draft_version.sql` (versioned drafts), `0003_session_passphrase.sql` (passphrase change signs out).
