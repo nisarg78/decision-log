@@ -22,6 +22,8 @@ export default defineConfig(async () => {
     ],
     test: {
       setupFiles: ["./test/apply-migrations.ts"],
+      // Only the real suite. audit/ holds the auditors' scratch tests, which pin pre-fix behaviour.
+      include: ["test/**/*.test.ts"],
     },
   };
 });

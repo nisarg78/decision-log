@@ -336,3 +336,13 @@ describe("session renewal (REL-006)", () => {
     expect(row.expires_at).toBeGreaterThan(Date.now() + 179 * day);
   });
 });
+
+describe("import limits (CHAOS-8)", () => {
+  it("a decision whose context is over the edit limit is skipped, so it can't become an unsaveable draft", async () => {
+    const cookie = await signIn("100.64.9.3");
+    const d = exported({ status: "DRAFT", description: "d".repeat(20_000) });
+    const res = await (await call("/api/import", { body: importBody([d]), cookie })).json<{ imported: { decisions: number }; skipped: { reason: string }[] }>();
+    expect(res.imported.decisions).toBe(0);
+    expect(res.skipped[0]?.reason).toContain("longer than");
+  });
+});

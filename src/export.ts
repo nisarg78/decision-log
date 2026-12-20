@@ -10,7 +10,7 @@
 //   * Embeddings are not exported (they're large and can be rebuilt).
 
 import { parseAudit, parseChallenge, parseTriage } from "./coach";
-import { cleanPhase1, cleanPhase2, MAX_TITLE } from "./decisions";
+import { cleanPhase1, cleanPhase2, MAX_TEXT, MAX_TITLE } from "./decisions";
 import { type DecisionRow, nowIso, toDecision } from "./db";
 import { ApiError, json, readJson, SECURITY_HEADERS } from "./http";
 import type { Route } from "./router";
@@ -298,6 +298,10 @@ function validateDecision(raw: unknown): { ok: true; d: ExportedDecision } | { o
   const status = d.status as Status;
   if (!STATUSES.includes(status)) return { ok: false, reason: "unknown status" };
   if (!str(d.created_at)) return { ok: false, reason: "missing created_at" };
+  // Same limit as editing: a draft restored with a longer context could never be saved again (CHAOS-8).
+  if (typeof d.description === "string" && [...d.description.trim()].length > MAX_TEXT) {
+    return { ok: false, reason: `context is longer than ${MAX_TEXT} characters` };
+  }
   let phase1;
   let phase2 = null;
   try {
