@@ -260,10 +260,10 @@
    "agent": "chaos-qa",
    "original_severity": "P0",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B2 versioned drafts",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "5f45cb0",
+   "regression_test": "test/draft-version.test.ts; scripts/ui_check.py (two-device conflict)"
   },
   {
    "id": "CHAOS-3",
@@ -923,9 +923,9 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B2 versioned drafts",
-   "fix_commit": null,
+   "fix_commit": "5f45cb0",
    "regression_test": null
   },
   {
