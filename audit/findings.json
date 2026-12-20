@@ -29,10 +29,10 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B5 server hardening",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "SEC-03",
@@ -63,10 +63,10 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B5 server hardening",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "SEC-05",
@@ -80,10 +80,10 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B5 server hardening",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "SEC-06",
@@ -97,10 +97,10 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B5 server hardening",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "SEC-07",
@@ -147,9 +147,9 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "fixed",
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "SEC-10",
@@ -163,9 +163,9 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "fixed",
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "SEC-11",
@@ -179,9 +179,9 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "fixed",
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "SEC-12",
@@ -311,10 +311,10 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B5 server hardening",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c853cdf",
+   "regression_test": "manual: 60 s streamed reply via audit/chaos/chaos-gemini.mjs slow mode completes"
   },
   {
    "id": "CHAOS-6",
@@ -396,9 +396,9 @@
    "agent": "chaos-qa",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "deferred",
-   "fix_commit": null,
-   "regression_test": null
+   "status": "fixed",
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "CHAOS-11",
@@ -1644,10 +1644,10 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B5 server hardening",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c853cdf",
+   "regression_test": "test/chat-failure.test.ts"
   },
   {
    "id": "REL-002",
@@ -1661,10 +1661,10 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": "SEC-05",
-   "status": "duplicate",
+   "status": "fixed",
    "batch": "B5 server hardening",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c853cdf",
+   "regression_test": "test/security.test.ts"
   },
   {
    "id": "REL-003",
