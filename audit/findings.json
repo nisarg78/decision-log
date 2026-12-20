@@ -12,10 +12,10 @@
    "agent": "security-red-team",
    "original_severity": "P0",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B1 throttle",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "0383ff2",
+   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts"
   },
   {
    "id": "SEC-02",
@@ -46,10 +46,10 @@
    "agent": "security-red-team",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B1 throttle",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "0383ff2",
+   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts"
   },
   {
    "id": "SEC-04",
@@ -130,10 +130,10 @@
    "agent": "security-red-team",
    "original_severity": "P2",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B1 throttle",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "0383ff2",
+   "regression_test": "test/security.test.ts (throttling), test/auth-global.test.ts"
   },
   {
    "id": "SEC-09",
