@@ -37,11 +37,16 @@ export function errorResponse(err: unknown): Response {
   return json({ error: "Something went wrong on the server.", code: "internal" }, 500);
 }
 
-/** Parse a JSON body, turning bad input into a 400 instead of a crash. */
+/** Parse a JSON object body, turning bad input (including `null`, arrays and numbers) into a 400. */
 export async function readJson<T>(request: Request): Promise<T> {
+  let body: unknown;
   try {
-    return (await request.json()) as T;
+    body = await request.json();
   } catch {
     throw new ApiError(400, "bad_request", "The request body must be JSON.");
   }
+  if (body === null || typeof body !== "object" || Array.isArray(body)) {
+    throw new ApiError(400, "bad_request", "The request body must be a JSON object.");
+  }
+  return body as T;
 }

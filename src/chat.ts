@@ -196,21 +196,30 @@ async function sendMessage(request: Request, env: Env, ctx: ExecutionContext, id
       failure = e instanceof ApiError ? e.message : "The reply was interrupted.";
     }
     let messageId: string | null = null;
-    if (reply.trim()) {
-      messageId = crypto.randomUUID();
-      const saved = failure ? `${reply}\n\n_(reply interrupted)_` : reply;
-      await env.DB.batch([
-        env.DB.prepare(
-          "INSERT INTO chat_messages (id, thread_id, role, content, model, created_at) VALUES (?1, ?2, 'model', ?3, ?4, ?5)",
-        ).bind(messageId, id, saved, model, nowIso()),
-        env.DB.prepare("UPDATE chat_threads SET updated_at = ?2 WHERE id = ?1").bind(id, nowIso()),
-      ]);
-    }
-    await send(failure ? sse("error", { error: failure, message_id: messageId }) : sse("done", { message_id: messageId, model }));
     try {
-      await writer.close();
-    } catch {
-      /* client already gone */
+      if (reply.trim()) {
+        const saved = failure ? `${reply}\n\n_(reply interrupted)_` : reply;
+        const newId = crypto.randomUUID();
+        await env.DB.batch([
+          env.DB.prepare(
+            "INSERT INTO chat_messages (id, thread_id, role, content, model, created_at) VALUES (?1, ?2, 'model', ?3, ?4, ?5)",
+          ).bind(newId, id, saved, model, nowIso()),
+          env.DB.prepare("UPDATE chat_threads SET updated_at = ?2 WHERE id = ?1").bind(id, nowIso()),
+        ]);
+        messageId = newId;
+      }
+    } catch (e) {
+      // The reply was shown but couldn't be stored (e.g. the thread was deleted meanwhile).
+      // Say so, and still finish the stream (REL-001).
+      console.error("chat reply not saved", e);
+      failure = failure ?? "The reply couldn't be saved, so it won't be in this chat later.";
+    } finally {
+      await send(failure ? sse("error", { error: failure, message_id: messageId }) : sse("done", { message_id: messageId, model }));
+      try {
+        await writer.close();
+      } catch {
+        /* client already gone */
+      }
     }
   })();
   ctx.waitUntil(job);

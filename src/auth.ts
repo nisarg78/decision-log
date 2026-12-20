@@ -23,6 +23,8 @@ export const GLOBAL_MAX = 100;
 export const GLOBAL_WINDOW_MS = 60 * 60_000;
 export const GLOBAL_COOLDOWN_MS = 15 * 60_000;
 export const MIN_PASSPHRASE_LENGTH = 16;
+/** Passphrases printed in this project's docs and examples: never accepted as the real one (SEC-02). */
+const PUBLISHED_EXAMPLES = new Set(["use-a-long-random-passphrase-here", "copper-lantern-brisk-oatmeal-harbor"]);
 
 const encoder = new TextEncoder();
 
@@ -37,6 +39,11 @@ function hex(buf: ArrayBuffer): string {
 function randomToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Short fingerprint of the current passphrase, stored with each session (SEC-06). */
+async function passphraseFingerprint(secret: string): Promise<string> {
+  return hex(await sha256(`decision-log-session-v1:${secret}`)).slice(0, 32);
 }
 
 export async function passphraseMatches(candidate: string, secret: string): Promise<boolean> {
@@ -112,6 +119,13 @@ export async function login(request: Request, env: Env): Promise<Response> {
       `The server's APP_PASSPHRASE secret is missing or shorter than ${MIN_PASSPHRASE_LENGTH} characters.`,
     );
   }
+  if (PUBLISHED_EXAMPLES.has(secret.trim().toLowerCase())) {
+    throw new ApiError(
+      503,
+      "not_configured",
+      "The server's APP_PASSPHRASE is an example from the README. Set your own passphrase as the secret.",
+    );
+  }
   const now = Date.now();
   const ipBucket = `ip:${clientIp(request)}`;
   // Forget throttle rows whose window and cooldown are both over, so the table can't grow
@@ -149,11 +163,9 @@ export async function login(request: Request, env: Env): Promise<Response> {
     // The reserved attempt wasn't a failure after all.
     env.DB.prepare("UPDATE login_attempts SET failures = MAX(failures - 1, 0) WHERE bucket = 'global'"),
     env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?1").bind(now),
-    env.DB.prepare("INSERT INTO sessions (token_hash, created_at, expires_at, last_seen) VALUES (?1, ?2, ?3, ?2)").bind(
-      hex(await sha256(token)),
-      now,
-      expires,
-    ),
+    env.DB.prepare(
+      "INSERT INTO sessions (token_hash, created_at, expires_at, last_seen, passphrase_fp) VALUES (?1, ?2, ?3, ?2, ?4)",
+    ).bind(hex(await sha256(token)), now, expires, await passphraseFingerprint(secret)),
   ]);
   return json({ ok: true }, 200, { "Set-Cookie": cookieHeader(token, SESSION_DAYS * 86_400) });
 }
@@ -164,10 +176,15 @@ export async function hasValidSession(request: Request, env: Env): Promise<boole
   if (!token) return false;
   const now = Date.now();
   const hash = hex(await sha256(token));
-  const row = await env.DB.prepare("SELECT expires_at, last_seen FROM sessions WHERE token_hash = ?1")
+  const row = await env.DB.prepare("SELECT expires_at, last_seen, passphrase_fp FROM sessions WHERE token_hash = ?1")
     .bind(hash)
-    .first<{ expires_at: number; last_seen: number }>();
+    .first<{ expires_at: number; last_seen: number; passphrase_fp: string | null }>();
   if (!row || row.expires_at <= now) return false;
+  // Signed in under a different passphrase: changing the secret signs every device out (SEC-06).
+  if (row.passphrase_fp !== (await passphraseFingerprint(env.APP_PASSPHRASE ?? ""))) {
+    await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?1").bind(hash).run();
+    return false;
+  }
   // Keep active sessions alive, writing at most once a day.
   if (now - row.last_seen > DAY_MS) {
     await env.DB.prepare("UPDATE sessions SET last_seen = ?2, expires_at = ?3 WHERE token_hash = ?1")
@@ -189,7 +206,8 @@ export async function logout(request: Request, env: Env): Promise<Response> {
 export function checkSameOrigin(request: Request): void {
   if (request.method === "GET" || request.method === "HEAD") return;
   const origin = request.headers.get("Origin");
-  if (origin !== null && origin !== new URL(request.url).origin) {
+  const fetchSite = request.headers.get("Sec-Fetch-Site");
+  if ((origin !== null && origin !== new URL(request.url).origin) || (origin === null && fetchSite === "cross-site")) {
     throw new ApiError(403, "cross_origin", "Requests from other websites aren't allowed.");
   }
 }

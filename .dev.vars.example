@@ -1,3 +1,4 @@
-# Local development secrets. Copy to .dev.vars (never commit .dev.vars).
-APP_PASSPHRASE=use-a-long-random-passphrase-here
+# Local development secrets. Copy to .dev.vars and fill in (never commit .dev.vars).
+# APP_PASSPHRASE: your own, at least 16 characters. The README's examples are refused on purpose.
+APP_PASSPHRASE=
 GEMINI_API_KEY=

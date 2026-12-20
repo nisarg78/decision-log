@@ -9,12 +9,13 @@
 //     50-queries-per-invocation limit). The app sends large files in several requests.
 //   * Embeddings are not exported (they're large and can be rebuilt).
 
+import { parseAudit, parseChallenge, parseTriage } from "./coach";
 import { cleanPhase1, cleanPhase2, MAX_TITLE } from "./decisions";
 import { type DecisionRow, nowIso, toDecision } from "./db";
 import { ApiError, json, readJson, SECURITY_HEADERS } from "./http";
 import type { Route } from "./router";
 import type { Decision, Status } from "./types";
-import { STATUSES } from "./types";
+import { normalizeCategory, STATUSES } from "./types";
 
 export const EXPORT_FORMAT = "decision-log-export";
 export const EXPORT_VERSION = 1;
@@ -269,10 +270,29 @@ function str(v: unknown): string | null {
   return typeof v === "string" && v.trim() !== "" ? v : null;
 }
 
+const KNOWN_SETTINGS = new Set(["ai_enabled", "default_tier", "model_overrides"]);
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
+const ONE_DAY_MS = 86_400_000;
+
+/** An AI result from a backup goes through the same checks as a fresh Gemini answer (SEC-05). */
+function aiField<T extends { prompt_version: string }>(raw: unknown, parse: (v: unknown) => T): T | null {
+  if (raw === null || raw === undefined) return null;
+  try {
+    const parsed = parse(raw);
+    const version = (raw as { prompt_version?: unknown }).prompt_version;
+    return typeof version === "string" ? { ...parsed, prompt_version: version.slice(0, 40) } : parsed;
+  } catch {
+    return null;
+  }
+}
+
+const optionalText = (v: unknown, max = 600) => (typeof v === "string" && v.trim() ? v.slice(0, max) : null);
+
 function validateDecision(raw: unknown): { ok: true; d: ExportedDecision } | { ok: false; reason: string } {
   const d = (raw ?? {}) as Record<string, unknown>;
-  const id = str(d.id);
-  if (!id || !/^[0-9a-fA-F-]{36}$/.test(id)) return { ok: false, reason: "missing or invalid id" };
+  // Ids are compared in lower case, so a case-variant of an existing id is the same decision (SEC-10).
+  const id = str(d.id)?.toLowerCase();
+  if (!id || !/^[0-9a-f-]{36}$/.test(id)) return { ok: false, reason: "missing or invalid id" };
   const title = str(d.title);
   if (!title || title.length > MAX_TITLE) return { ok: false, reason: "missing or too-long title" };
   const status = d.status as Status;
@@ -290,6 +310,18 @@ function validateDecision(raw: unknown): { ok: true; d: ExportedDecision } | { o
     return { ok: false, reason: "locked decision without locked_at or review_date" };
   }
   if (status === "COMPLETED" && !str(d.completed_at)) return { ok: false, reason: "completed decision without completed_at" };
+  // The lock time is the record's proof of "written before the outcome": it must be a real time,
+  // not in the future, and before the review date (SEC-04).
+  if (status !== "DRAFT") {
+    const lockedAt = String(d.locked_at);
+    if (!ISO_TIME.test(lockedAt) || Number.isNaN(Date.parse(lockedAt))) return { ok: false, reason: "invalid locked_at" };
+    if (Date.parse(lockedAt) > Date.now() + ONE_DAY_MS) return { ok: false, reason: "locked_at is in the future" };
+    if (lockedAt.slice(0, 10) > phase1.review_date!) return { ok: false, reason: "locked_at is after the review date" };
+    if (status === "COMPLETED") {
+      const completedAt = String(d.completed_at);
+      if (!ISO_TIME.test(completedAt) || completedAt < lockedAt) return { ok: false, reason: "invalid completed_at" };
+    }
+  }
   return {
     ok: true,
     d: {
@@ -301,6 +333,13 @@ function validateDecision(raw: unknown): { ok: true; d: ExportedDecision } | { o
       phase2,
       is_private: d.is_private === true,
       description: typeof d.description === "string" ? d.description : "",
+      category: typeof d.category === "string" ? normalizeCategory(d.category) : null,
+      impact_type: ["hat", "haircut", "tattoo"].includes(d.impact_type as string) ? (d.impact_type as ExportedDecision["impact_type"]) : null,
+      triage: aiField(d.triage, parseTriage),
+      challenge: aiField(d.challenge, parseChallenge),
+      audit: status === "COMPLETED" ? aiField(d.audit, parseAudit) : null,
+      wisdom_rule: status === "COMPLETED" ? optionalText(d.wisdom_rule) : null,
+      wisdom_category: typeof d.wisdom_category === "string" ? normalizeCategory(d.wisdom_category) : null,
     },
   };
 }
@@ -475,8 +514,9 @@ export async function importData(db: D1Database, raw: unknown): Promise<ImportRe
   for (let i = 0; i < msgStmts.length; i += MESSAGES_PER_BATCH) batches.push(msgStmts.slice(i, i + MESSAGES_PER_BATCH));
 
   // Settings: existing values on this server win.
+  // Only settings this app knows; their values are re-checked when read (SEC-11).
   const settingStmts = settings
-    .filter((s) => !!str(s?.key) && typeof s.value === "string")
+    .filter((s) => KNOWN_SETTINGS.has(String(s?.key)) && typeof s.value === "string" && s.value.length <= 2000)
     .map(
       (s): Item => ({
         kind: "setting",

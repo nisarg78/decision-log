@@ -10,6 +10,10 @@ import { activeModels, loadSettings, type Models, type Tier } from "./settings";
 
 export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 export const TIMEOUT_MS = 45_000;
+/** A streamed reply may take as long as it needs, but not go silent for longer than this (CHAOS-5). */
+export const STREAM_IDLE_MS = 30_000;
+/** ...and never run longer than this in total. */
+export const STREAM_MAX_MS = 5 * 60_000;
 export const MAX_RETRY_WAIT_MS = 8_000;
 
 export interface AiTarget {
@@ -92,28 +96,54 @@ export class Gemini {
     contents: { role: "user" | "model"; text: string }[],
   ): AsyncGenerator<string> {
     const model = this.models[tier];
-    const res = await this.request(`${this.base}/models/${model}:streamGenerateContent?alt=sse`, {
-      systemInstruction: { parts: [{ text: system }] },
-      contents: contents.map((c) => ({ role: c.role, parts: [{ text: c.text }] })),
-      generationConfig: { temperature: 0.7 },
-    });
-    if (!res.body) throw new ApiError(502, "ai_error", "Gemini sent an empty stream.");
-    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-    let buffer = "";
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += value;
-      let cut: number;
-      while ((cut = buffer.indexOf("\n\n")) >= 0) {
-        const event = buffer.slice(0, cut);
-        buffer = buffer.slice(cut + 2);
-        const piece = sseText(event);
-        if (piece) yield piece;
+    // The 45 s limit covers waiting for the reply to start. After that, the stream only has to
+    // keep moving: a long answer isn't cut off, a stalled one is (CHAOS-5).
+    const controller = new AbortController();
+    let stalled = false;
+    let timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const deadline = setTimeout(() => controller.abort(), STREAM_MAX_MS);
+    try {
+      const res = await this.request(
+        `${this.base}/models/${model}:streamGenerateContent?alt=sse`,
+        {
+          systemInstruction: { parts: [{ text: system }] },
+          contents: contents.map((c) => ({ role: c.role, parts: [{ text: c.text }] })),
+          generationConfig: { temperature: 0.7 },
+        },
+        controller.signal,
+      );
+      if (!res.body) throw new ApiError(502, "ai_error", "Gemini sent an empty stream.");
+      const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = "";
+      for (;;) {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          stalled = true;
+          controller.abort();
+        }, STREAM_IDLE_MS);
+        let chunk: ReadableStreamReadResult<string>;
+        try {
+          chunk = await reader.read();
+        } catch {
+          throw new ApiError(504, "ai_timeout", stalled ? "Gemini stopped sending for 30 seconds." : "The reply took too long.");
+        }
+        const { value, done } = chunk;
+        if (done) break;
+        buffer += value;
+        let cut: number;
+        while ((cut = buffer.indexOf("\n\n")) >= 0) {
+          const event = buffer.slice(0, cut);
+          buffer = buffer.slice(cut + 2);
+          const piece = sseText(event);
+          if (piece) yield piece;
+        }
       }
+      const tail = sseText(buffer);
+      if (tail) yield tail;
+    } finally {
+      clearTimeout(timer);
+      clearTimeout(deadline);
     }
-    const tail = sseText(buffer);
-    if (tail) yield tail;
   }
 
   /** Models this key can use (for the "Test Gemini" button). */

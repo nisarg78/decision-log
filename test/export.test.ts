@@ -51,7 +51,20 @@ beforeAll(async () => {
     completed: await make("Reviewed one", "COMPLETED"),
     private: await make("Private one", "LOCKED", true),
   };
-  const audit = { quadrant: "bad_break", wisdom_rule: "Ask about runway first.", wisdom_category: "career" };
+  // A complete audit, as runAudit stores it (import re-validates audits like a Gemini answer).
+  const audit = {
+    process_quality: "sound",
+    outcome_quality: "bad",
+    quadrant: "bad_break",
+    process_assessment: "Checked the team and the role.",
+    luck_assessment: "The lead left unexpectedly.",
+    resulting_flag: "none",
+    resulting_explanation: "",
+    key_lessons: ["Ask about runway."],
+    wisdom_rule: "Ask about runway first.",
+    wisdom_category: "career",
+    prompt_version: "2026-12-19.v2",
+  };
   await env.DB.prepare("UPDATE decisions SET ai_audit_json = ?2, wisdom_rule = ?3, wisdom_category = 'career' WHERE id = ?1")
     .bind(ids.completed, JSON.stringify(audit), audit.wisdom_rule)
     .run();

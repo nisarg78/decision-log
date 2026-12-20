@@ -7,11 +7,13 @@
 #   ./scripts/dev-fresh.sh stop                         # stop the copy on DEV_PORT
 #
 # Each copy keeps its database in /tmp/dl-state-$DEV_PORT and only ever stops its own processes.
+# It signs in with $LOCAL_PASSPHRASE (default below), which is for this local test rig only.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export WRANGLER_SEND_METRICS=false
 DEV_PORT="${DEV_PORT:-8787}"
 FAKE_PORT="${FAKE_PORT:-8788}"
+LOCAL_PASSPHRASE="${LOCAL_PASSPHRASE:-local ui check passphrase, not for production}"
 STATE="/tmp/dl-state-$DEV_PORT"
 PIDS="/tmp/dl-dev-$DEV_PORT.pids"
 
@@ -34,6 +36,7 @@ echo $! > "$PIDS"
 setsid npx wrangler dev --port "$DEV_PORT" --ip 127.0.0.1 --inspector-port "$((DEV_PORT + 1000))" \
   --persist-to "$STATE" \
   --var "GEMINI_BASE_URL:http://127.0.0.1:$FAKE_PORT/v1beta" --var GEMINI_API_KEY:fake-local-key \
+  --var "APP_PASSPHRASE:$LOCAL_PASSPHRASE" \
   >"/tmp/wrangler-dev-$DEV_PORT.log" 2>&1 &
 echo $! >> "$PIDS"
 for _ in $(seq 1 60); do

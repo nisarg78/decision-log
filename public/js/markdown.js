@@ -13,7 +13,7 @@ function inline(text) {
   };
   let s = esc(text)
     .replace(/`([^`\n]+)`/g, (_m, c) => hold(`<code>${c}</code>`))
-    .replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()\[\]]+)\)/g, (_m, label, url) =>
+    .replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()\[\]\u0000]+)\)/g, (_m, label, url) =>
       hold(`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`));
   s = s
     .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")

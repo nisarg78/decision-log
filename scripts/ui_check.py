@@ -534,11 +534,8 @@ def main():
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    passphrase = os.environ.get("APP_PASSPHRASE")
-    if not passphrase:
-        for line in (ROOT / ".dev.vars").read_text().splitlines():
-            if line.startswith("APP_PASSPHRASE="):
-                passphrase = line.split("=", 1)[1].strip().strip('"')
+    # The local test rig (scripts/dev-fresh.sh) signs in with this unless LOCAL_PASSPHRASE is set.
+    passphrase = os.environ.get("LOCAL_PASSPHRASE", "local ui check passphrase, not for production")
     report = {}
     all_ok = True
     with sync_playwright() as p:
