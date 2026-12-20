@@ -1,0 +1,2 @@
+# Type declarations used only by tests; not part of the app.
+*.d.ts

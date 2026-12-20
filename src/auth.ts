@@ -5,9 +5,10 @@
 // a long random passphrase a slow password hash adds nothing. A successful sign-in creates a
 // random session token sent as an HttpOnly cookie; only its SHA-256 hash is stored in D1.
 //
-// Throttling: each client IP (CF-Connecting-IP) gets PER_IP_MAX failures per window, then is
-// cooled down (the cooldown slides while it keeps trying). A separate, much higher global cap
-// protects against attacks spread across many IPs.
+// Throttling: each client IP (CF-Connecting-IP) gets PER_IP_MAX attempts per window, counted
+// atomically before the passphrase is checked; after that it's cooled down (the cooldown slides
+// while it keeps trying). A separate, much higher global cap pauses networks that have already
+// failed, which limits attacks spread across many IPs without locking out the owner.
 
 import { ApiError, json, readJson } from "./http";
 
@@ -47,40 +48,45 @@ function clientIp(request: Request): string {
   return request.headers.get("CF-Connecting-IP") ?? "unknown";
 }
 
-interface AttemptRow {
+interface Reservation {
   failures: number;
-  window_start: number;
   locked_until: number;
 }
 
-async function readBucket(db: D1Database, bucket: string): Promise<AttemptRow | null> {
-  return db
-    .prepare("SELECT failures, window_start, locked_until FROM login_attempts WHERE bucket = ?1")
-    .bind(bucket)
-    .first<AttemptRow>();
-}
-
-/** Record a failed attempt; starts a cooldown once the bucket reaches `max` in its window. */
-async function recordFailure(
+/**
+ * Count this attempt *before* the passphrase is checked, in one atomic statement, so parallel
+ * requests can't all read the same count (SEC-01). Returns the bucket after counting.
+ *
+ * - A bucket whose cooldown has ended, or whose window has passed, starts fresh at 1 (SEC-03:
+ *   one wrong guess after a cooldown doesn't re-lock it for another 15 minutes).
+ * - Going over `max` starts a cooldown; trying again during a cooldown slides it forward.
+ * SQLite evaluates every SET expression against the row as it was before the update.
+ */
+async function reserveAttempt(
   db: D1Database,
   bucket: string,
   max: number,
   windowMs: number,
   cooldownMs: number,
   now: number,
-): Promise<void> {
-  const row = await readBucket(db, bucket);
-  const inWindow = row !== null && now - row.window_start < windowMs;
-  const failures = inWindow ? row.failures + 1 : 1;
-  const windowStart = inWindow ? row.window_start : now;
-  const lockedUntil = failures >= max ? now + cooldownMs : (row?.locked_until ?? 0);
-  await db
+): Promise<Reservation> {
+  const fresh = "((locked_until > 0 AND locked_until <= ?2) OR (locked_until = 0 AND ?2 - window_start >= ?3))";
+  const row = await db
     .prepare(
-      `INSERT INTO login_attempts (bucket, failures, window_start, locked_until) VALUES (?1, ?2, ?3, ?4)
-       ON CONFLICT (bucket) DO UPDATE SET failures = ?2, window_start = ?3, locked_until = ?4`,
+      `INSERT INTO login_attempts (bucket, failures, window_start, locked_until) VALUES (?1, 1, ?2, 0)
+       ON CONFLICT (bucket) DO UPDATE SET
+         failures = CASE WHEN ${fresh} THEN 1 ELSE failures + 1 END,
+         window_start = CASE WHEN ${fresh} THEN ?2 ELSE window_start END,
+         locked_until = CASE
+           WHEN locked_until > ?2 THEN ?2 + ?5
+           WHEN ${fresh} THEN 0
+           WHEN failures + 1 > ?4 THEN ?2 + ?5
+           ELSE 0 END
+       RETURNING failures, locked_until`,
     )
-    .bind(bucket, failures, windowStart, lockedUntil)
-    .run();
+    .bind(bucket, now, windowMs, max, cooldownMs)
+    .first<Reservation>();
+  return row ?? { failures: 1, locked_until: 0 };
 }
 
 function cookieHeader(token: string, maxAgeSeconds: number): string {
@@ -108,24 +114,31 @@ export async function login(request: Request, env: Env): Promise<Response> {
   }
   const now = Date.now();
   const ipBucket = `ip:${clientIp(request)}`;
-  const [ipRow, globalRow] = await Promise.all([readBucket(env.DB, ipBucket), readBucket(env.DB, "global")]);
+  // Forget throttle rows whose window and cooldown are both over, so the table can't grow
+  // with every address an attacker uses (SEC-08). The global row is kept.
+  await env.DB.prepare(
+    "DELETE FROM login_attempts WHERE bucket != 'global' AND locked_until <= ?1 AND window_start <= ?2",
+  )
+    .bind(now, now - PER_IP_WINDOW_MS)
+    .run();
 
-  if (ipRow && ipRow.locked_until > now) {
-    // Sliding cooldown: a client that keeps trying keeps itself locked out.
-    await env.DB.prepare("UPDATE login_attempts SET locked_until = ?2 WHERE bucket = ?1")
-      .bind(ipBucket, now + PER_IP_COOLDOWN_MS)
-      .run();
+  const ip = await reserveAttempt(env.DB, ipBucket, PER_IP_MAX, PER_IP_WINDOW_MS, PER_IP_COOLDOWN_MS, now);
+  if (ip.failures > PER_IP_MAX || ip.locked_until > now) {
     throw new ApiError(429, "too_many_attempts", "Too many wrong passphrases from this network. Try again in 15 minutes.");
   }
-  if (globalRow && globalRow.locked_until > now) {
+  const global = await reserveAttempt(env.DB, "global", GLOBAL_MAX, GLOBAL_WINDOW_MS, GLOBAL_COOLDOWN_MS, now);
+  // A global pause stops networks that have already guessed wrong, but a network on its first
+  // attempt (the owner's phone, usually) still gets checked, so an attack spread over many
+  // addresses can't lock the owner out (SEC-03). With a 16+ character passphrase, one guess per
+  // new address is no real help to an attacker.
+  if ((global.failures > GLOBAL_MAX || global.locked_until > now) && ip.failures > 1) {
     throw new ApiError(429, "too_many_attempts", "Sign-in is paused for a few minutes after many failed attempts.");
   }
 
   const body = await readJson<{ passphrase?: unknown }>(request);
   const candidate = typeof body.passphrase === "string" ? body.passphrase : "";
   if (!(await passphraseMatches(candidate, secret))) {
-    await recordFailure(env.DB, ipBucket, PER_IP_MAX, PER_IP_WINDOW_MS, PER_IP_COOLDOWN_MS, now);
-    await recordFailure(env.DB, "global", GLOBAL_MAX, GLOBAL_WINDOW_MS, GLOBAL_COOLDOWN_MS, now);
+    // Already counted above.
     throw new ApiError(401, "wrong_passphrase", "That passphrase isn't right.");
   }
 
@@ -133,6 +146,8 @@ export async function login(request: Request, env: Env): Promise<Response> {
   const expires = now + SESSION_DAYS * DAY_MS;
   await env.DB.batch([
     env.DB.prepare("DELETE FROM login_attempts WHERE bucket = ?1").bind(ipBucket),
+    // The reserved attempt wasn't a failure after all.
+    env.DB.prepare("UPDATE login_attempts SET failures = MAX(failures - 1, 0) WHERE bucket = 'global'"),
     env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?1").bind(now),
     env.DB.prepare("INSERT INTO sessions (token_hash, created_at, expires_at, last_seen) VALUES (?1, ?2, ?3, ?2)").bind(
       hex(await sha256(token)),
