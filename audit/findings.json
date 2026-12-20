@@ -243,10 +243,10 @@
    "agent": "chaos-qa",
    "original_severity": "P0",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B3 sheet guard",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "ea45689",
+   "regression_test": "scripts/ui_check.py (double tap on Lock/Complete); audit/chaos/ui_ghost_after_fix.py"
   },
   {
    "id": "CHAOS-2",
