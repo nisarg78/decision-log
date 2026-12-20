@@ -1678,9 +1678,9 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B8 docs+tests",
-   "fix_commit": null,
+   "fix_commit": "c7b72da",
    "regression_test": null
   },
   {
@@ -1712,10 +1712,10 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B8 docs+tests",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c7b72da",
+   "regression_test": "test/gemini.test.ts (key header); mutation caught"
   },
   {
    "id": "REL-006",
@@ -1729,10 +1729,10 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B8 docs+tests",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "c7b72da",
+   "regression_test": "test/security.test.ts (session renewal); mutation caught"
   },
   {
    "id": "REL-007",
@@ -1746,9 +1746,9 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B8 docs+tests",
-   "fix_commit": null,
+   "fix_commit": "c7b72da",
    "regression_test": null
   },
   {
