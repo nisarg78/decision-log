@@ -158,7 +158,11 @@ export function extractText(response: unknown): string {
 }
 
 export function parseJsonText(text: string): unknown {
-  const trimmed = text.trim().replace(/^```(?:json)?\s*/, "").replace(/\s*```$/, "");
+  // Strip a ``` fence without a backtracking regex: `\s*```$` was quadratic on long runs of
+  // whitespace in a model reply (PERF-03).
+  let trimmed = text.trim();
+  if (trimmed.startsWith("```")) trimmed = trimmed.replace(/^```(?:json)?/, "").trimStart();
+  if (trimmed.endsWith("```")) trimmed = trimmed.slice(0, -3).trimEnd();
   try {
     return JSON.parse(trimmed);
   } catch {

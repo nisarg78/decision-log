@@ -239,7 +239,11 @@ export function decisionBlock(d: Decision, includePhase2: boolean): string {
 }
 
 export function documentText(d: Decision): string {
-  return `title: ${d.title} | text: ${d.phase1.decision_statement} Chosen: ${d.phase1.chosen_option}. Options: ${d.phase1.options_considered.join("; ")}.`;
+  return documentTextOf(d.title, d.phase1.decision_statement, d.phase1.chosen_option, d.phase1.options_considered);
+}
+
+function documentTextOf(title: string, statement: string, chosen: string, options: string[]): string {
+  return `title: ${title} | text: ${statement} Chosen: ${chosen}. Options: ${options.join("; ")}.`;
 }
 
 export function queryText(d: Decision): string {
@@ -249,7 +253,7 @@ export function queryText(d: Decision): string {
 
 // ---------- similarity ----------
 
-export function cosine(a: number[], b: number[]): number {
+export function cosine(a: ArrayLike<number>, b: ArrayLike<number>): number {
   if (!a.length || a.length !== b.length) return 0;
   let dot = 0;
   let na = 0;
@@ -277,9 +281,9 @@ function keywords(text: string): Set<string> {
   return out;
 }
 
-export function keywordSimilarity(a: string, b: string): number {
-  const ka = keywords(a);
-  const kb = keywords(b);
+export function keywordSimilarity(a: string | Set<string>, b: string | Set<string>): number {
+  const ka = typeof a === "string" ? keywords(a) : a;
+  const kb = typeof b === "string" ? keywords(b) : b;
   if (!ka.size || !kb.size) return 0;
   let shared = 0;
   for (const w of ka) if (kb.has(w)) shared++;
@@ -305,18 +309,44 @@ export interface RelatedLesson {
  * made by a different embedding model than the active one is skipped (keyword match instead).
  * Never calls Gemini for a private decision.
  */
+interface RelatedRow {
+  id: string;
+  title: string;
+  statement: string | null;
+  chosen: string | null;
+  options: string | null;
+  wisdom_rule: string | null;
+  again: number | null;
+  improvements: string | null;
+  has_vector: number;
+}
+
+/**
+ * Lessons from reviewed decisions like this one. Kept well inside the Workers Free 10 ms CPU
+ * budget at the 200-row cap (PERF-01): SQLite pulls out only the fields used (json_extract
+ * runs in D1, not in the Worker), stored vectors are fetched and decoded only when there is a
+ * query vector to compare them with, and they're stored compactly (see encodeVector).
+ */
 export async function findRelated(env: Env, d: Decision, limit = 3): Promise<{ lessons: RelatedLesson[]; method: string }> {
   const { results } = await env.DB.prepare(
-    "SELECT * FROM decisions WHERE status = 'COMPLETED' AND id <> ?1 ORDER BY completed_at DESC LIMIT 200",
+    `SELECT id, title,
+            json_extract(phase_1_json, '$.decision_statement') AS statement,
+            json_extract(phase_1_json, '$.chosen_option') AS chosen,
+            json_extract(phase_1_json, '$.options_considered') AS options,
+            wisdom_rule,
+            json_extract(phase_2_json, '$.would_decide_again') AS again,
+            json_extract(phase_2_json, '$.process_improvements') AS improvements,
+            embedding IS NOT NULL AS has_vector
+       FROM decisions WHERE status = 'COMPLETED' AND id <> ?1 ORDER BY completed_at DESC LIMIT 200`,
   )
     .bind(d.id)
-    .all<db.DecisionRow>();
+    .all<RelatedRow>();
   if (!results.length) return { lessons: [], method: "none yet: complete a few reviews first" };
 
   let query: { vector: number[]; model: string } | null = null;
   let why = "";
   if (d.is_private) why = "this decision is private";
-  else if (!results.some((r) => r.embedding)) why = "no stored embeddings yet";
+  else if (!results.some((r) => r.has_vector)) why = "no stored embeddings yet";
   else {
     try {
       query = await (await openAi(env)).embed(queryText(d));
@@ -324,32 +354,44 @@ export async function findRelated(env: Env, d: Decision, limit = 3): Promise<{ l
       why = e instanceof Error ? e.message : "embedding failed";
     }
   }
-  const words = `${d.title} ${d.description} ${d.phase1.decision_statement}`;
-  const lessons: RelatedLesson[] = [];
-  for (const row of results) {
-    const past = db.toDecision(row);
-    let score = 0;
-    let by: RelatedLesson["matched_by"] = "keyword";
-    const vector = row.embedding ? (JSON.parse(row.embedding) as number[]) : null;
-    if (query && vector && row.embedding_model === query.model && vector.length === query.vector.length) {
-      score = cosine(query.vector, vector);
-      by = "embedding";
-    } else {
-      score = keywordSimilarity(words, documentText(past));
-    }
-    if (score >= (by === "embedding" ? MIN_COSINE : MIN_KEYWORD)) {
-      lessons.push({
-        decision_id: past.id,
-        title: past.title,
-        chosen_option: past.phase1.chosen_option,
-        wisdom_rule: past.wisdom_rule,
-        would_decide_again: past.phase2?.would_decide_again ?? null,
-        process_improvements: past.phase2?.process_improvements ?? null,
-        similarity: Math.round(score * 1000) / 1000,
-        matched_by: by,
-      });
+  const vectors = new Map<string, ArrayLike<number>>();
+  if (query) {
+    const stored = await env.DB.prepare(
+      `SELECT id, embedding FROM decisions
+        WHERE status = 'COMPLETED' AND id <> ?1 AND embedding IS NOT NULL AND embedding_model = ?2
+        ORDER BY completed_at DESC LIMIT 200`,
+    )
+      .bind(d.id, query.model)
+      .all<{ id: string; embedding: string }>();
+    for (const row of stored.results) {
+      const v = db.decodeVector(row.embedding);
+      if (v && v.length === query.vector.length) vectors.set(row.id, v);
     }
   }
+  const words = keywords(`${d.title} ${d.description} ${d.phase1.decision_statement}`);
+  const scored: { row: RelatedRow; score: number; by: RelatedLesson["matched_by"] }[] = [];
+  for (const row of results) {
+    const vector = vectors.get(row.id);
+    const by: RelatedLesson["matched_by"] = query && vector ? "embedding" : "keyword";
+    let score: number;
+    if (query && vector) score = cosine(query.vector, vector);
+    else {
+      let options: string[] = [];
+      try { options = row.options ? (JSON.parse(row.options) as string[]) : []; } catch { /* malformed: skip options */ }
+      score = keywordSimilarity(words, documentTextOf(row.title, row.statement ?? "", row.chosen ?? "", options));
+    }
+    if (score >= (by === "embedding" ? MIN_COSINE : MIN_KEYWORD)) scored.push({ row, score, by });
+  }
+  const lessons: RelatedLesson[] = scored.map(({ row, score, by }) => ({
+    decision_id: row.id,
+    title: row.title,
+    chosen_option: row.chosen ?? "",
+    wisdom_rule: row.wisdom_rule,
+    would_decide_again: row.again === null ? null : Boolean(row.again),
+    process_improvements: row.improvements,
+    similarity: Math.round(score * 1000) / 1000,
+    matched_by: by,
+  }));
   lessons.sort((a, b) => b.similarity - a.similarity);
   return { lessons: lessons.slice(0, limit), method: query ? "embedding" : `keyword (${why})` };
 }

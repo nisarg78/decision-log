@@ -153,19 +153,25 @@ async function boot() {
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(() => { /* the app still works without it */ });
   }
-  if (app.online) {
+  // Only ask the server about the session when this phone doesn't think it's signed in. When it
+  // does, the first API call answers 401 if the session has gone, which shows the sign-in screen.
+  if (app.online && !store.signedIn) {
     try {
-      const s = await api.get("/api/auth/session");
-      store.signedIn = s.authenticated;
-      if (s.authenticated) {
-        await app.refreshSettings();
-        await syncDrafts();
-      }
+      store.signedIn = (await api.get("/api/auth/session")).authenticated;
     } catch (e) {
       if (e.offline) app.online = false;
     }
   }
   route();
+  if (app.online && store.signedIn) {
+    // In parallel with the first screen, not before it (PERF-05).
+    app.refreshSettings();
+    syncDrafts().then(({ sent, conflicts }) => {
+      const onLog = (location.hash || "#/") === "#/";
+      if ((sent || conflicts) && onLog) route();
+      if (conflicts) toast("A draft also changed somewhere else; open it to choose a version.", true);
+    }).catch(() => { /* retried on the next reconnect */ });
+  }
 }
 
 boot();

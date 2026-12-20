@@ -223,12 +223,39 @@ export async function setAudit(db: D1Database, id: string, a: Audit) {
   );
 }
 
+/**
+ * Embeddings are stored as "f32:" + base64 of little-endian Float32 values: about 4 KB for 768
+ * dimensions instead of ~10 KB of JSON, and decoding is far cheaper than JSON.parse (PERF-01).
+ * Older rows stored as a JSON array still decode.
+ */
+export function encodeVector(vector: number[]): string {
+  const bytes = new Uint8Array(new Float32Array(vector).buffer);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return `f32:${btoa(binary)}`;
+}
+
+export function decodeVector(stored: string): ArrayLike<number> | null {
+  try {
+    if (stored.startsWith("f32:")) {
+      const binary = atob(stored.slice(4));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new Float32Array(bytes.buffer);
+    }
+    const parsed: unknown = JSON.parse(stored);
+    return Array.isArray(parsed) ? (parsed as number[]) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function setEmbedding(db: D1Database, id: string, vector: number[], model: string) {
   // Only non-private rows; the trigger also refuses private ones.
   await guard(
     db
       .prepare("UPDATE decisions SET embedding = ?2, embedding_model = ?3 WHERE id = ?1 AND is_private = 0")
-      .bind(id, JSON.stringify(vector), model)
+      .bind(id, encodeVector(vector), model)
       .run(),
   );
 }

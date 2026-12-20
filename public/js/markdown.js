@@ -4,18 +4,23 @@
 import { esc } from "./util.js";
 
 function inline(text) {
-  const codes = [];
-  let s = esc(text).replace(/`([^`\n]+)`/g, (_m, c) => {
-    codes.push(c);
-    return `\u0000${codes.length - 1}\u0000`;
-  });
+  // Code spans and links are set aside first, so bold/italic markers can't reach into them
+  // (SEC-12: no formatting inside a URL). The link pattern can't backtrack on runs of "[" (PERF-07).
+  const held = [];
+  const hold = (html) => {
+    held.push(html);
+    return `\u0000${held.length - 1}\u0000`;
+  };
+  let s = esc(text)
+    .replace(/`([^`\n]+)`/g, (_m, c) => hold(`<code>${c}</code>`))
+    .replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()\[\]]+)\)/g, (_m, label, url) =>
+      hold(`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`));
   s = s
-    .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
     .replace(/__([^_\n]+)__/g, "<strong>$1</strong>")
     .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, "$1<em>$2</em>")
     .replace(/(^|[^_\w])_([^_\n]+)_(?!\w)/g, "$1<em>$2</em>");
-  return s.replace(/\u0000(\d+)\u0000/g, (_m, i) => `<code>${codes[Number(i)]}</code>`);
+  return s.replace(/\u0000(\d+)\u0000/g, (_m, i) => held[Number(i)]);
 }
 
 export function renderMarkdown(source) {

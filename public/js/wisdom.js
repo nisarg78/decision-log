@@ -2,7 +2,7 @@
 import { api, request } from "./api.js";
 import { store } from "./store.js";
 import { app, frame, backLink } from "./main.js";
-import { $, $$, esc, fmtDay, ICONS, QUADRANTS, toast, sheet, confirmSheet, busy } from "./util.js";
+import { $, $$, esc, fmtDay, localToday, ICONS, QUADRANTS, toast, sheet, confirmSheet, busy } from "./util.js";
 
 const CATEGORY_LABEL = {
   career: "Career", finance: "Money", product: "Product", personal: "Personal",
@@ -100,8 +100,8 @@ export async function renderSettings() {
       <h2 id="data-h">Your data</h2>
       <p class="small muted">A backup includes every decision, chat and setting. Keep it somewhere safe; it isn't encrypted.</p>
       <div class="actions">
-        <a class="btn btn-outline" href="/api/export?format=json" download>Download backup (JSON)</a>
-        <a class="btn btn-outline" href="/api/export?format=md" download>Download as text (Markdown)</a>
+        <button type="button" class="btn btn-outline" data-export="json">Download backup (JSON)</button>
+        <button type="button" class="btn btn-outline" data-export="md">Download as text (Markdown)</button>
       </div>
       <button type="button" class="btn btn-outline" id="import-btn">Restore from a backup…</button>
       <input type="file" id="import-file" accept="application/json,.json" hidden>
@@ -140,6 +140,16 @@ export async function renderSettings() {
     }
   });
 
+  $$("[data-export]", view).forEach((b) => b.addEventListener("click", async () => {
+    if (!app.online) { toast("You're offline. Download a backup when you're back online.", true); return; }
+    const done = busy(b, "Preparing…");
+    try {
+      await downloadExport(b.dataset.export);
+    } catch (ex) {
+      toast(`Download stopped: ${ex.message}`, true);
+    }
+    done();
+  }));
   $("#import-btn").addEventListener("click", () => $("#import-file").click());
   $("#import-file").addEventListener("change", (e) => importFile(e.target));
 
@@ -188,6 +198,55 @@ export async function renderSettings() {
     }
     done();
   });
+}
+
+/** Every page of one kind of export, following the server's cursors. */
+async function allPages(kind, format, take) {
+  let after = "";
+  for (;;) {
+    const page = await api.get(`/api/export/page?kind=${kind}&format=${format}${after ? `&after=${encodeURIComponent(after)}` : ""}`);
+    take(page);
+    if (!page.next) return;
+    after = page.next;
+  }
+}
+
+/** Build the backup a page at a time (each request stays small for the server) and save it. */
+async function downloadExport(format) {
+  let body;
+  let type;
+  if (format === "md") {
+    const parts = [];
+    await allPages("decisions", "md", (p) => parts.push(p.text));
+    await allPages("messages", "md", (p) => parts.push(p.text));
+    body = parts.join("");
+    type = "text/markdown";
+  } else {
+    const meta = await api.get("/api/export/page?kind=meta");
+    const decisions = [];
+    const messages = [];
+    await allPages("decisions", "json", (p) => decisions.push(...p.items));
+    await allPages("messages", "json", (p) => messages.push(...p.items));
+    body = JSON.stringify({
+      format: meta.format,
+      version: meta.version,
+      exported_at: meta.exported_at,
+      decisions,
+      chat_threads: meta.chat_threads,
+      chat_messages: messages,
+      settings: meta.settings,
+    }, null, 1);
+    type = "application/json";
+  }
+  const url = URL.createObjectURL(new Blob([body], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `decision-log-${localToday()}.${format === "md" ? "md" : "json"}`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  toast(format === "md" ? "Text copy downloaded." : "Backup downloaded.");
 }
 
 async function importFile(input) {

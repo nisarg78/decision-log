@@ -8,7 +8,7 @@
     "dev": "wrangler dev",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run typecheck && npm test",
+    "check": "npm run typecheck && tsc --noEmit -p test && npm test && node scripts/redos-check.mjs",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy"
   },

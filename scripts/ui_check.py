@@ -412,6 +412,17 @@ def flow(browser, base, passphrase, run, first):
     result = page.locator("#check-result").inner_text()
     run.check("Settings: Test Gemini & list models", "Gemini works with these models" in result and page.locator("#check-result [data-copy]").count() >= 1, result[:200])
     snap(page, run, "settings")
+    # PERF-02: the backup is assembled from pages on the phone; it must be complete and valid.
+    with page.expect_download() as dl:
+        page.click("[data-export=json]")
+    backup = json.loads(open(dl.value.path()).read())
+    run.check("paged backup download is complete",
+              backup["format"] == "decision-log-export" and len(backup["decisions"]) >= 1 and len(backup["chat_messages"]) >= 2
+              and dl.value.suggested_filename.startswith("decision-log-"), dl.value.suggested_filename)
+    with page.expect_download() as dl:
+        page.click("[data-export=md]")
+    md = open(dl.value.path()).read()
+    run.check("paged Markdown download is complete", md.startswith("# Decision Log") and "# Ask Gemini chats" in md, md[:80])
 
     # --- offline draft: edit offline, reload, banner, lock blocked, sync on reconnect ---
     page.goto(base + "/#/new")

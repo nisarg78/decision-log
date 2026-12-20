@@ -93,9 +93,30 @@ function section(title: string, body: string | null | undefined): string {
   return body && body.trim() ? `**${title}**\n\n${mdEscape(body.trim())}\n\n` : "";
 }
 
+function mdHeader(exportedAt: string, count: number): string {
+  return `# Decision Log\n\nExported ${exportedAt}. ${count} decisions.\n`;
+}
+
+const MD_CHATS_HEADER = `\n---\n\n# Ask Gemini chats\n`;
+const mdThreadHeader = (title: string) => `\n## ${mdEscape(title)}\n\n`;
+const mdMessage = (m: MessageRow) => `**${m.role === "user" ? "You" : "Gemini"}:** ${mdEscape(m.content)}\n\n`;
+
 export function toMarkdown(file: ExportFile): string {
-  const out: string[] = [`# Decision Log\n\nExported ${file.exported_at}. ${file.decisions.length} decisions.\n`];
-  for (const d of file.decisions) {
+  const out: string[] = [mdHeader(file.exported_at, file.decisions.length)];
+  for (const d of file.decisions) out.push(mdDecision(d));
+  if (file.chat_threads.length) {
+    out.push(MD_CHATS_HEADER);
+    for (const t of file.chat_threads) {
+      out.push(mdThreadHeader(t.title));
+      for (const m of file.chat_messages.filter((x) => x.thread_id === t.id)) out.push(mdMessage(m));
+    }
+  }
+  return out.join("");
+}
+
+function mdDecision(d: ExportedDecision): string {
+  const out: string[] = [];
+  {
     const p = d.phase1;
     out.push(`\n---\n\n## ${mdEscape(d.title)}\n`);
     const meta = [`Status: ${d.status}`];
@@ -146,16 +167,95 @@ export function toMarkdown(file: ExportFile): string {
       out.push(section("Luck", d.audit.luck_assessment));
     }
   }
-  if (file.chat_threads.length) {
-    out.push(`\n---\n\n# Ask Gemini chats\n`);
-    for (const t of file.chat_threads) {
-      out.push(`\n## ${mdEscape(t.title)}\n\n`);
-      for (const m of file.chat_messages.filter((x) => x.thread_id === t.id)) {
-        out.push(`**${m.role === "user" ? "You" : "Gemini"}:** ${mdEscape(m.content)}\n\n`);
-      }
-    }
-  }
   return out.join("");
+}
+
+// ---------- paged export ----------
+// The app downloads a backup a page at a time and joins the pages on the phone, so each request
+// stays a few milliseconds of Worker CPU however big the log grows (PERF-02). Pages are keyset
+// cursors ("after"), so a page never repeats or skips a row.
+
+export const EXPORT_PAGE_DECISIONS = 50;
+export const EXPORT_PAGE_MESSAGES = 300;
+
+function pageLimit(raw: string | null, max: number): number {
+  const n = raw === null ? max : Number(raw);
+  if (!Number.isInteger(n) || n < 1) throw new ApiError(400, "bad_request", "limit must be a positive whole number.");
+  return Math.min(n, max);
+}
+
+function cursor(raw: string | null, parts: number): string[] | null {
+  if (!raw) return null;
+  const p = raw.split("|");
+  if (p.length !== parts || p.some((x) => !x)) throw new ApiError(400, "bad_request", "That export cursor isn't valid.");
+  return p;
+}
+
+export async function exportPage(db: D1Database, url: URL): Promise<Record<string, unknown>> {
+  const kind = url.searchParams.get("kind");
+  const md = (url.searchParams.get("format") ?? "json") === "md";
+  if (kind === "meta") {
+    const [t, s] = await db.batch([
+      db.prepare("SELECT * FROM chat_threads ORDER BY created_at, id"),
+      db.prepare("SELECT * FROM settings ORDER BY key"),
+    ]);
+    return { format: EXPORT_FORMAT, version: EXPORT_VERSION, exported_at: nowIso(), chat_threads: t!.results, settings: s!.results };
+  }
+  if (kind === "decisions") {
+    const limit = pageLimit(url.searchParams.get("limit"), EXPORT_PAGE_DECISIONS);
+    const after = cursor(url.searchParams.get("after"), 2);
+    const { results } = await db
+      .prepare(
+        `SELECT * FROM decisions WHERE ?1 IS NULL OR (created_at, id) > (?1, ?2) ORDER BY created_at, id LIMIT ?3`,
+      )
+      .bind(after?.[0] ?? null, after?.[1] ?? null, limit)
+      .all<DecisionRow>();
+    const items = results.map((row) => {
+      const { has_embedding: _drop, version: _v, ...rest } = toDecision(row);
+      return rest;
+    });
+    const last = results.at(-1);
+    const next = results.length === limit && last ? `${last.created_at}|${last.id}` : null;
+    if (!md) return { items, next };
+    let text = items.map(mdDecision).join("");
+    if (!after) {
+      const count = await db.prepare("SELECT count(*) AS n FROM decisions").first<{ n: number }>();
+      text = mdHeader(nowIso(), count?.n ?? items.length) + text;
+    }
+    return { text, next };
+  }
+  if (kind === "messages") {
+    const limit = pageLimit(url.searchParams.get("limit"), EXPORT_PAGE_MESSAGES);
+    const after = cursor(url.searchParams.get("after"), 3);
+    const { results } = await db
+      .prepare(
+        `SELECT * FROM chat_messages WHERE ?1 IS NULL OR (thread_id, created_at, id) > (?1, ?2, ?3)
+         ORDER BY thread_id, created_at, id LIMIT ?4`,
+      )
+      .bind(after?.[0] ?? null, after?.[1] ?? null, after?.[2] ?? null, limit)
+      .all<MessageRow>();
+    const last = results.at(-1);
+    const next = results.length === limit && last ? `${last.thread_id}|${last.created_at}|${last.id}` : null;
+    if (!md) return { items: results, next };
+    // Markdown: a heading whenever the thread changes. (Threads with no messages have nothing to show.)
+    const ids = [...new Set(results.map((m) => m.thread_id))];
+    const { results: threads } = await db
+      .prepare("SELECT id, title FROM chat_threads WHERE id IN (SELECT value FROM json_each(?1))")
+      .bind(JSON.stringify(ids))
+      .all<{ id: string; title: string }>();
+    const titles = new Map(threads.map((t) => [t.id, t.title]));
+    let current = after?.[0] ?? null;
+    let text = !after && results.length ? MD_CHATS_HEADER : "";
+    for (const m of results) {
+      if (m.thread_id !== current) {
+        text += mdThreadHeader(titles.get(m.thread_id) ?? "Chat");
+        current = m.thread_id;
+      }
+      text += mdMessage(m);
+    }
+    return { text, next };
+  }
+  throw new ApiError(400, "bad_request", "kind must be meta, decisions or messages.");
 }
 
 // ---------- Import ----------
@@ -427,5 +527,6 @@ async function importHandler(request: Request, env: Env): Promise<Response> {
 
 export const exportRoutes: Route[] = [
   { method: "GET", pattern: /^\/api\/export$/, handler: (r, e) => exportHandler(r, e) },
+  { method: "GET", pattern: /^\/api\/export\/page$/, handler: async (r, e) => json(await exportPage(e.DB, new URL(r.url))) },
   { method: "POST", pattern: /^\/api\/import$/, handler: (r, e) => importHandler(r, e) },
 ];
