@@ -246,7 +246,8 @@ function renderDraft(d) {
     $$("[data-step]", view).forEach((b) => {
       const i = Number(b.dataset.step);
       b.querySelector(".tick").textContent = stepDone(i) ? "✓" : "";
-      b.setAttribute("aria-label", `Step ${i + 1}: ${STEPS[i].name}${stepDone(i) ? ", done" : ""}`);
+      // The accessible name starts with the visible word, so voice control ("tap Judging") works (DES-16).
+      b.setAttribute("aria-label", `${STEPS[i].short}, step ${i + 1}: ${STEPS[i].name}${stepDone(i) ? ", done" : ""}`);
     });
     const missing = Object.entries(c).filter(([, ok]) => !ok).map(([k]) => MISSING[k]);
     const lockArea = $("#lock-area");

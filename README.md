@@ -57,7 +57,7 @@ No installs. About 15 minutes.
    - **Deploy command:** `npm run deploy`. This sets up the database tables, then deploys.
    - Leave the build command empty. Save and deploy.
 
-   If the deploy log shows an authorization error on the `d1 migrations apply` step, do this once instead: open **D1 → decision-log → Console**, paste the contents of `migrations/0001_init.sql`, run it, then change the deploy command to `npx wrangler deploy` and deploy again.
+   If the deploy log shows an authorization error on the `d1 migrations apply` step, the build's API token isn't allowed to change D1. Fix the token rather than skipping migrations: in **Workers & Pages → your Worker → Settings → Build**, edit the build's API token and add the **D1: Edit** permission, then retry the deploy. (Running the SQL by hand in the D1 Console instead would also work once, but then every future update's migration files, such as `0002_…` and `0003_…`, would have to be pasted by hand too, in order, or the app breaks.)
 
 5. **Add the two secrets.** Your Worker → **Settings → Variables and Secrets → Add**, type **Secret**:
    - `APP_PASSPHRASE`: your passphrase.

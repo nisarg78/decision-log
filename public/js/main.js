@@ -83,7 +83,7 @@ document.addEventListener("click", (e) => {
 
 function renderSignIn() {
   root.innerHTML = `
-    <div class="signin">
+    <main class="signin">
       <form id="signin" novalidate>
         <h1>Decision Log</h1>
         <p class="lede">Write down why you decided, before you know how it turns out.</p>
@@ -95,7 +95,7 @@ function renderSignIn() {
         <button class="btn btn-block" type="submit">Unlock</button>
         <p class="small muted">This phone stays signed in for 180 days.</p>
       </form>
-    </div>`;
+    </main>`;
   const form = $("#signin");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
