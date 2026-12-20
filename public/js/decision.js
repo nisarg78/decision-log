@@ -456,6 +456,17 @@ function renderDraft(d) {
 
   async function privacy(e) {
     const on = e.target.checked;
+    if (!on) {
+      // Making a decision visible to the coach is the risky direction: confirm it (CHAOS-1).
+      e.target.checked = true;
+      const ok = await confirmSheet({
+        title: "Let the coach see this decision?",
+        body: "Turning off Keep private lets Gemini read it, for coaching, the audit and finding similar decisions.",
+        ok: "Turn off Keep private",
+      });
+      if (!ok) return;
+      e.target.checked = false;
+    }
     try {
       const fresh = await api.put(`/api/decisions/${d.id}/privacy`, { is_private: on });
       Object.assign(d, fresh);

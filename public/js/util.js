@@ -81,12 +81,38 @@ export function sheet({ title, body = "", html = "", actions = [{ label: "OK", v
     <div class="sheet-actions">
       ${actions.map((a) => `<button class="${cls[a.style ?? "primary"]} btn-block" value="${esc(a.value)}">${esc(a.label)}</button>`).join("")}
     </div></form>`;
+  // Ghost-tap guard (CHAOS-1): the second tap of a double tap must not confirm a sheet that
+  // has just appeared under the finger, nor hit whatever is under a sheet that just closed.
+  const openedAt = performance.now();
+  const app = document.getElementById("app");
+  const shield = () => {
+    // Set synchronously: the second click of a double tap arrives before the dialog's close event.
+    app.inert = true;
+    setTimeout(() => { app.inert = false; }, GHOST_TAP_MS);
+  };
+  const onClick = (e) => {
+    if (!e.target.closest("button")) return;
+    if (performance.now() - openedAt < GHOST_TAP_MS) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    shield();
+  };
+  dlg.addEventListener("click", onClick, true);
   return new Promise((resolve) => {
     dlg.returnValue = "";
-    dlg.addEventListener("close", () => resolve(dlg.returnValue || null), { once: true });
+    dlg.addEventListener("close", () => {
+      dlg.removeEventListener("click", onClick, true);
+      if (!app.inert) shield(); // closed with Escape
+      resolve(dlg.returnValue || null);
+    }, { once: true });
     dlg.showModal();
   });
 }
+
+/** How long a sheet ignores taps after it opens, and the page after it closes. */
+export const GHOST_TAP_MS = 400;
 
 export async function confirmSheet({ title, body, ok, style = "primary" }) {
   const v = await sheet({ title, body, actions: [{ label: "Cancel", value: "cancel", style: "quiet" }, { label: ok, value: "ok", style }] });

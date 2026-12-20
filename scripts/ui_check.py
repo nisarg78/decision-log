@@ -211,8 +211,11 @@ def snap(page, run, name):
 def sheet_choose(page, value):
     dlg = page.locator("dialog#sheet[open]")
     dlg.wait_for()
+    # Sheets ignore taps for 400 ms after opening (ghost-tap guard, CHAOS-1); a person reads first.
+    page.wait_for_timeout(500)
     dlg.locator(f"button[value={value}]").click()
     page.locator("dialog#sheet[open]").wait_for(state="detached")
+    page.wait_for_timeout(450)  # ...and the page ignores taps for 400 ms after a sheet closes
 
 
 def server_get(page, path):
@@ -314,8 +317,12 @@ def flow(browser, base, passphrase, run, first):
     snap(page, run, "capture-coach")
 
     # --- lock ---
-    page.click("#lock-btn")
+    # CHAOS-1 regression: a double tap on Lock must stop at the confirmation sheet.
+    page.dblclick("#lock-btn")
     page.locator("dialog#sheet[open]").wait_for()
+    page.wait_for_timeout(800)
+    run.check("double tap on Lock stops at the confirmation sheet",
+              page.locator("dialog#sheet[open]").count() == 1 and page.locator("#step-h").count() == 1)
     snap(page, run, "lock-sheet")
     sheet_choose(page, "ok")
     page.locator(".topbar h1", has_text="Locked").wait_for(timeout=15000)
@@ -358,7 +365,12 @@ def flow(browser, base, passphrase, run, first):
     page.locator("#reflect-form").wait_for()
     kept = page.locator("#r-process").input_value()
     run.check("switching tabs keeps the reflection", kept.startswith("Set the baseline"), kept)
-    page.click("#complete-btn")
+    # CHAOS-1 regression: a double tap on Complete must stop at the confirmation sheet.
+    page.dblclick("#complete-btn")
+    page.locator("dialog#sheet[open]").wait_for()
+    page.wait_for_timeout(800)
+    run.check("double tap on Complete stops at the confirmation sheet",
+              page.locator("dialog#sheet[open]").count() == 1 and server_get(page, f"/api/decisions/{did}")["status"] == "PENDING_REVIEW")
     sheet_choose(page, "ok")
     page.locator(".quadrant").wait_for(timeout=20000)
     here = page.locator(".cell.is-here").inner_text().strip()
