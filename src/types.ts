@@ -102,6 +102,8 @@ export interface Decision {
   wisdom_rule: string | null;
   wisdom_category: string | null;
   has_embedding: boolean;
+  /** Bumped by every saved draft edit; drafts are saved against the version they started from. */
+  version: number;
 }
 
 export function emptyPhase1(statement = ""): Phase1 {

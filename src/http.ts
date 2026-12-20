@@ -22,6 +22,8 @@ export class ApiError extends Error {
     readonly status: number,
     readonly code: string,
     message: string,
+    /** Extra fields for the JSON error body (e.g. the current copy on a conflict). */
+    readonly extra: Record<string, unknown> = {},
   ) {
     super(message);
   }
@@ -29,7 +31,7 @@ export class ApiError extends Error {
 
 export function errorResponse(err: unknown): Response {
   if (err instanceof ApiError) {
-    return json({ error: err.message, code: err.code }, err.status);
+    return json({ ...err.extra, error: err.message, code: err.code }, err.status);
   }
   console.error("unhandled error", err);
   return json({ error: "Something went wrong on the server.", code: "internal" }, 500);

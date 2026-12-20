@@ -186,12 +186,22 @@ async function get(request: Request, env: Env, id: string): Promise<Response> {
 async function updateDraft(request: Request, env: Env, id: string): Promise<Response> {
   const d = await db.requireDecision(env.DB, id);
   requireStatus(d, "DRAFT", "edit");
-  const body = await readJson<{ title?: unknown; description?: unknown; phase1?: unknown }>(request);
+  const body = await readJson<{ title?: unknown; description?: unknown; phase1?: unknown; base_version?: unknown }>(request);
   const title = body.title === undefined ? d.title : text("title", body.title, MAX_TITLE);
   if (!title) throw new ApiError(422, "validation", "The title can't be empty.");
   const description = body.description === undefined ? d.description : text("description", body.description);
   const phase1 = cleanPhase1(body.phase1);
-  await db.updateDraft(env.DB, id, title, description, phase1);
+  if (body.base_version !== undefined && body.base_version !== null && !Number.isInteger(body.base_version)) {
+    throw new ApiError(400, "bad_request", "base_version must be a whole number.");
+  }
+  const base = typeof body.base_version === "number" ? body.base_version : null;
+  if (!(await db.updateDraft(env.DB, id, title, description, phase1, base))) {
+    const current = await db.requireDecision(env.DB, id);
+    requireStatus(current, "DRAFT", "edit");
+    throw new ApiError(409, "stale", "This draft was changed somewhere else after this copy was made.", {
+      decision: withProgress(current),
+    });
+  }
   return json(withProgress(await db.requireDecision(env.DB, id)));
 }
 

@@ -25,7 +25,7 @@ const DECISIONS_PER_BATCH = 20;
 const MESSAGES_PER_BATCH = 200;
 const IDS_PER_LOOKUP = 90; // D1 allows 100 bound parameters per statement.
 
-type ExportedDecision = Omit<Decision, "has_embedding">;
+type ExportedDecision = Omit<Decision, "has_embedding" | "version">;
 
 interface ThreadRow {
   id: string;
@@ -69,7 +69,7 @@ export async function buildExport(db: D1Database): Promise<ExportFile> {
     db.prepare("SELECT * FROM settings ORDER BY key"),
   ]);
   const decisions = (d!.results as DecisionRow[]).map((row) => {
-    const { has_embedding: _drop, ...rest } = toDecision(row);
+    const { has_embedding: _drop, version: _v, ...rest } = toDecision(row);
     return rest;
   });
   return {

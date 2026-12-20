@@ -45,6 +45,7 @@ export interface DecisionRow {
   wisdom_category: string | null;
   embedding: string | null;
   embedding_model: string | null;
+  version: number;
 }
 
 function parse<T>(raw: string | null): T | null {
@@ -78,6 +79,7 @@ export function toDecision(row: DecisionRow): Decision {
     wisdom_rule: row.wisdom_rule,
     wisdom_category: row.wisdom_category,
     has_embedding: row.embedding !== null,
+    version: row.version ?? 0,
   };
 }
 
@@ -128,13 +130,28 @@ export async function insertDraft(
   return id;
 }
 
-export async function updateDraft(db: D1Database, id: string, title: string, description: string, phase1: Phase1) {
-  await guard(
+/**
+ * Save a draft edit. With `baseVersion`, the save only happens if nobody else saved in between
+ * (optimistic locking); returns false when the draft has moved on.
+ */
+export async function updateDraft(
+  db: D1Database,
+  id: string,
+  title: string,
+  description: string,
+  phase1: Phase1,
+  baseVersion: number | null = null,
+): Promise<boolean> {
+  const result = await guard(
     db
-      .prepare("UPDATE decisions SET title = ?2, description = ?3, phase_1_json = ?4, updated_at = ?5 WHERE id = ?1")
-      .bind(id, title, description, JSON.stringify(phase1), nowIso())
+      .prepare(
+        `UPDATE decisions SET title = ?2, description = ?3, phase_1_json = ?4, updated_at = ?5, version = version + 1
+         WHERE id = ?1 AND (?6 IS NULL OR version = ?6)`,
+      )
+      .bind(id, title, description, JSON.stringify(phase1), nowIso(), baseVersion)
       .run(),
   );
+  return (result.meta.changes ?? 0) > 0;
 }
 
 export async function setPrivacy(db: D1Database, id: string, isPrivate: boolean) {
