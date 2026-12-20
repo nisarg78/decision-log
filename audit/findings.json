@@ -277,9 +277,9 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -294,9 +294,9 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -345,9 +345,9 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -362,10 +362,10 @@
    "agent": "chaos-qa",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "ca346f2",
+   "regression_test": "test/decisions.test.ts (too_long message)"
   },
   {
    "id": "CHAOS-9",
@@ -787,9 +787,9 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -804,9 +804,9 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -821,10 +821,10 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "ca346f2",
+   "regression_test": "scripts/ui_check.py (Back after creating a draft)"
   },
   {
    "id": "UX-4",
@@ -889,9 +889,9 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -906,10 +906,10 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": "CHAOS-8",
-   "status": "duplicate",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "ca346f2",
+   "regression_test": "test/decisions.test.ts (too_long message)"
   },
   {
    "id": "UX-9",
@@ -957,9 +957,9 @@
    "agent": "real-user-ux",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -1248,9 +1248,9 @@
    "agent": "design-polish-a11y",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B7 UI polish",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -1531,9 +1531,9 @@
    "agent": "design-polish-a11y",
    "original_severity": "P2",
    "duplicate_of": "UX-1",
-   "status": "duplicate",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
+   "fix_commit": "ca346f2",
    "regression_test": null
   },
   {
@@ -1695,10 +1695,10 @@
    "agent": "release-verifier",
    "original_severity": "P1",
    "duplicate_of": null,
-   "status": "open",
+   "status": "fixed",
    "batch": "B6 client robustness",
-   "fix_commit": null,
-   "regression_test": null
+   "fix_commit": "ca346f2",
+   "regression_test": "test/draft-version.test.ts (lock progress)"
   },
   {
    "id": "REL-005",
