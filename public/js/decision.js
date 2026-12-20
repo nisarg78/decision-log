@@ -120,6 +120,9 @@ function renderDraft(d) {
   let saveTimer = null;
   let saving = Promise.resolve();
   let dirty = !!local;
+  // The server version these edits are based on (CHAOS-2: never overwrite newer edits).
+  let base = local?.base_version ?? d.version ?? 0;
+  let resolving = false;
 
   const view = frame({ title: "Draft", tabs: false, left: backLink("#/", "Back to the log") });
 
@@ -127,6 +130,7 @@ function renderDraft(d) {
     title: state.title.trim() || d.title,
     description: state.description,
     phase1: { ...p, options_considered: clean(p.options_considered), assumptions: clean(p.assumptions) },
+    base_version: base,
   });
 
   function setSaved(text) {
@@ -134,24 +138,75 @@ function renderDraft(d) {
     if (el) el.textContent = text;
   }
 
-  async function pushToServer() {
+  async function pushToServer({ leaving = false } = {}) {
     clearTimeout(saveTimer);
     saveTimer = null;
-    if (!dirty) return;
+    if (!dirty || resolving) return;
     if (!app.online) { setSaved("Saved on this phone only. It syncs when you're back online."); return; }
     const snapshot = store.draft(d.id);
     setSaved("Saving…");
     try {
       const fresh = await api.put(`/api/decisions/${d.id}/draft`, payload());
+      base = fresh.version;
       if (store.draft(d.id)?.saved_at === snapshot?.saved_at) {
         store.clearDraft(d.id);
         dirty = false;
+      } else {
+        // More was typed while saving: keep it, now based on the version just saved.
+        store.saveDraft(d.id, payload());
       }
       Object.assign(d, fresh);
       store.saveDecision(fresh);
-      setSaved("Saved");
+      setSaved(dirty ? "Saving…" : "Saved");
     } catch (e) {
-      setSaved(e.offline ? "Saved on this phone only. It syncs when you're back online." : `Not saved to the server: ${e.message}`);
+      if (e.code === "stale") {
+        store.markConflict(d.id);
+        if (!leaving) await resolveConflict(e.data?.decision);
+      } else if (e.offline && navigator.onLine && !leaving) {
+        // A blip while online (UX-9): keep the copy on the phone and try again shortly.
+        setSaved("Couldn't reach the server. Trying again in a few seconds…");
+        saveTimer = setTimeout(() => { saving = pushToServer(); }, 8000);
+      } else {
+        setSaved(e.offline ? "Saved on this phone only. It syncs when you're back online." : `Not saved to the server: ${e.message}`);
+      }
+    }
+  }
+
+  /** The draft also changed on another device or tab: let the user pick which version to keep. */
+  async function resolveConflict(server) {
+    if (!server || resolving) return;
+    resolving = true;
+    const choice = await sheet({
+      title: "This draft changed somewhere else",
+      body: `Another device or tab saved a different version (“${server.title}”, ${fmtTime(server.updated_at)}). Which one do you want to keep? The other is discarded.`,
+      actions: [
+        { label: "Use the other version", value: "theirs", style: "outline" },
+        { label: "Keep this phone's version", value: "mine" },
+      ],
+    });
+    resolving = false;
+    if (choice === "mine") {
+      base = server.version;
+      dirty = true;
+      store.saveDraft(d.id, payload());
+      saving = pushToServer();
+      await saving;
+    } else if (choice === "theirs") {
+      store.clearDraft(d.id);
+      dirty = false;
+      Object.assign(d, server);
+      store.saveDecision(server);
+      base = server.version;
+      state.title = server.title;
+      state.description = server.description;
+      for (const k of Object.keys(p)) delete p[k];
+      Object.assign(p, structuredClone(server.phase1));
+      if (p.options_considered.length < 2) p.options_considered.push(...Array(2 - p.options_considered.length).fill(""));
+      if (!p.assumptions.length) p.assumptions.push("");
+      draw();
+      setSaved("Showing the other version.");
+    } else {
+      setSaved("Not saved: this draft also changed somewhere else. Open it again to choose a version.");
     }
   }
 
@@ -165,7 +220,7 @@ function renderDraft(d) {
   }
 
   app.leave = () => {
-    if (saveTimer) { clearTimeout(saveTimer); pushToServer(); }
+    if (saveTimer) { clearTimeout(saveTimer); pushToServer({ leaving: true }); }
   };
 
   function stepDone(i) {
@@ -464,6 +519,8 @@ function renderDraft(d) {
   }
 
   draw();
+  // A background sync found that this draft changed elsewhere: ask now, with the server copy at hand.
+  if (local?.conflict && app.online) resolveConflict(d);
 }
 
 // ---------- locked, waiting for the review date ----------

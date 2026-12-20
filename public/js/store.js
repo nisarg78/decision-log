@@ -49,10 +49,18 @@ export const store = {
     store.saveList(store.list().filter((d) => d.id !== id));
   },
 
-  /** Draft edits not yet on the server: { title, description, phase1, saved_at } */
+  /**
+   * Draft edits not yet on the server: { title, description, phase1, base_version, saved_at }.
+   * base_version is the server version the edits started from; a draft marked `conflict` lost
+   * a race with an edit made somewhere else and waits for the user to choose a version.
+   */
   draft: (id) => read(`draft:${id}`),
   saveDraft: (id, draft) => write(`draft:${id}`, { ...draft, saved_at: new Date().toISOString() }),
   clearDraft: (id) => remove(`draft:${id}`),
+  markConflict(id) {
+    const draft = read(`draft:${id}`);
+    if (draft) write(`draft:${id}`, { ...draft, conflict: true });
+  },
   unsyncedDraftIds() {
     const ids = [];
     try {
@@ -81,23 +89,41 @@ export const store = {
   },
 };
 
-/** Send every unsynced draft to the server. Returns how many were sent. */
+/**
+ * Send every unsynced draft to the server. Returns { sent, conflicts }. A draft that changed on
+ * the server since this phone's copy was made is never overwritten: it's marked as a conflict
+ * and the draft screen asks which version to keep.
+ */
 export async function syncDrafts() {
   let sent = 0;
+  let conflicts = 0;
   for (const id of store.unsyncedDraftIds()) {
     const draft = store.draft(id);
-    if (!draft) continue;
+    if (!draft || draft.conflict) {
+      if (draft?.conflict) conflicts++;
+      continue;
+    }
     try {
-      const d = await api.put(`/api/decisions/${id}/draft`, { title: draft.title, description: draft.description, phase1: draft.phase1 });
+      const d = await api.put(`/api/decisions/${id}/draft`, {
+        title: draft.title,
+        description: draft.description,
+        phase1: draft.phase1,
+        base_version: draft.base_version ?? null,
+      });
       // Only clear it if nothing new was typed while the request was in flight.
       if (store.draft(id)?.saved_at === draft.saved_at) store.clearDraft(id);
       store.saveDecision(d);
       sent++;
     } catch (e) {
       if (e.offline) break;
-      // The server refused it for good (locked elsewhere, deleted): don't retry forever.
-      if (e.status === 404 || e.status === 409) store.clearDraft(id);
+      if (e.code === "stale") {
+        store.markConflict(id);
+        conflicts++;
+      } else if (e.status === 404 || e.status === 409) {
+        // The server refused it for good (locked elsewhere, deleted): don't retry forever.
+        store.clearDraft(id);
+      }
     }
   }
-  return sent;
+  return { sent, conflicts };
 }

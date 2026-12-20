@@ -3,11 +3,13 @@
 import { localToday } from "./util.js";
 
 export class ApiError extends Error {
-  constructor(status, code, message) {
+  constructor(status, code, message, data = null) {
     super(message);
     this.status = status;
     this.code = code;
     this.offline = code === "offline";
+    /** The full error body, e.g. the newer copy that came with a "stale" conflict. */
+    this.data = data;
   }
 }
 
@@ -30,7 +32,7 @@ export async function request(method, path, body, { raw = false } = {}) {
   let data = null;
   try { data = await res.json(); } catch { /* not JSON */ }
   if (!res.ok) {
-    const err = new ApiError(res.status, data?.code ?? "error", data?.error ?? `The server answered ${res.status}.`);
+    const err = new ApiError(res.status, data?.code ?? "error", data?.error ?? `The server answered ${res.status}.`, data);
     if (res.status === 401 && data?.code === "signed_out") window.dispatchEvent(new CustomEvent("signed-out"));
     throw err;
   }

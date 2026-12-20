@@ -220,6 +220,31 @@ def server_get(page, path):
     return page.evaluate("async (p) => (await fetch(p, { credentials: 'same-origin' })).json()", path)
 
 
+def other_device_edit(browser, base, passphrase, decision_id, run):
+    """Sign in from a second browser and save a draft edit there, as a laptop would."""
+    ctx2 = browser.new_context(viewport={"width": 1280, "height": 800})
+    page2 = ctx2.new_page()
+    page2.goto(base + "/")
+    page2.locator("#passphrase").wait_for()
+    page2.fill("#passphrase", passphrase)
+    page2.click("button[type=submit]")
+    page2.locator(".topbar h1", has_text="Decision Log").wait_for()
+    status = page2.evaluate(
+        """async (id) => {
+          const d = await (await fetch(`/api/decisions/${id}`)).json();
+          const res = await fetch(`/api/decisions/${id}/draft`, {
+            method: "PUT", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title: d.title.replace("offline draft", "edited on the laptop"), description: d.description,
+                                   phase1: d.phase1, base_version: d.version }),
+          });
+          return res.status;
+        }""",
+        decision_id,
+    )
+    run.check("second device saved its edit", status == 200, str(status))
+    ctx2.close()
+
+
 def set_offline(ctx, run, offline):
     run.offline = offline
     ctx.set_offline(offline)
@@ -415,8 +440,20 @@ def flow(browser, base, passphrase, run, first):
     sheet_choose(page, "ok")
     run.check("still a draft after offline lock attempt", page.locator("#step-h").count() == 1)
 
+    # CHAOS-2 regression: while this phone is offline, another device edits the same draft.
+    other_device_edit(browser, base, passphrase, draft_id, run)
+    run.expected_status.add((f"/api/decisions/{draft_id}/draft", 409))  # the stale save, refused on purpose
     set_offline(ctx, run, False)
-    page.wait_for_timeout(2500)
+    dlg = page.locator("dialog#sheet[open]")
+    dlg.wait_for(timeout=15000)
+    run.check("reconnecting with a stale draft asks which version to keep (no silent overwrite)",
+              "changed somewhere else" in dlg.inner_text(), dlg.inner_text()[:120])
+    untouched = server_get(page, f"/api/decisions/{draft_id}")
+    run.check("the other device's edit is still on the server before choosing",
+              untouched["title"] == f"{tag} edited on the laptop", untouched["title"])
+    snap(page, run, "draft-conflict")
+    sheet_choose(page, "mine")
+    page.locator("#saved-state", has_text="Saved").wait_for(timeout=15000)
     server = server_get(page, f"/api/decisions/{draft_id}")
     run.check("offline edit synced when back online", server["phase1"]["downside_or_regret_check"].startswith("Typed offline"),
               server["phase1"]["downside_or_regret_check"])

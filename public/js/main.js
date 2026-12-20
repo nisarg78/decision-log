@@ -136,8 +136,9 @@ function setOnline(online) {
   if (app.online === online) return;
   app.online = online;
   if (online) {
-    syncDrafts().then((n) => {
-      if (n) toast(n === 1 ? "Back online. Your draft is synced." : `Back online. ${n} drafts synced.`);
+    syncDrafts().then(({ sent: n, conflicts }) => {
+      if (conflicts) toast(conflicts === 1 ? "Back online. One draft also changed somewhere else; open it to choose a version." : `Back online. ${conflicts} drafts also changed somewhere else; open them to choose.`, true);
+      else if (n) toast(n === 1 ? "Back online. Your draft is synced." : `Back online. ${n} drafts synced.`);
       route();
     });
   } else {
