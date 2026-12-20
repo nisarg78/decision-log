@@ -172,7 +172,10 @@ describe("privacy toggle", () => {
 describe("bad input", () => {
   it("rejects empty or oversized titles, bad dates, unknown ids and statuses", async () => {
     expect((await api("/api/decisions", { body: { title: "   " } })).status).toBe(422);
-    expect((await api("/api/decisions", { body: { title: "x".repeat(201) } })).status).toBe(400);
+    const long = await api("/api/decisions", { body: { title: "x".repeat(201) } });
+    expect(long.status).toBe(422);
+    // The message names the field the way the app does, not its internal key (CHAOS-8).
+    expect(long.body).toMatchObject({ code: "too_long", error: "The title is too long: at most 200 characters." });
     expect((await api("/api/decisions", { body: { title: 42 } })).status).toBe(400);
     const { body: d } = await api("/api/decisions", { body: { title: "ok" } });
     const bad = await api(`/api/decisions/${d.id}/draft`, {

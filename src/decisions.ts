@@ -30,18 +30,41 @@ export function localToday(request: Request): string {
   return diffDays <= 1 ? claimed : utc;
 }
 
+/** The names people see for each field, used in error messages (CHAOS-8). */
+const FIELD_LABELS: Record<string, string> = {
+  title: "The title",
+  description: "The context",
+  decision_statement: "\u201cWhat are you deciding?\u201d",
+  chosen_option: "The chosen option",
+  reasoning_and_evidence: "\u201cWhy this option?\u201d",
+  success_criteria: "\u201cWhat does success look like?\u201d",
+  downside_or_regret_check: "The downside check",
+  review_date: "The review date",
+  actual_outcome: "\u201cWhat actually happened?\u201d",
+  blind_spots: "\u201cWhat did you miss?\u201d",
+  process_improvements: "\u201cWhat would you change?\u201d",
+  would_decide_again_note: "The note on deciding again",
+  assumption: "An assumption",
+  note: "A note",
+  option: "An option",
+};
+
 function text(field: string, value: unknown, max = MAX_TEXT): string {
   if (value === undefined || value === null) return "";
-  if (typeof value !== "string") throw new ApiError(400, "bad_request", `${field} must be text.`);
+  const label = FIELD_LABELS[field] ?? field;
+  if (typeof value !== "string") throw new ApiError(400, "bad_request", `${label} must be text.`);
   const trimmed = value.trim();
-  if ([...trimmed].length > max) throw new ApiError(400, "bad_request", `${field} is too long (max ${max} characters).`);
+  if ([...trimmed].length > max) {
+    throw new ApiError(422, "too_long", `${label} is too long: at most ${max.toLocaleString("en")} characters.`);
+  }
   return trimmed;
 }
 
 function list(field: string, value: unknown): string[] {
   if (value === undefined || value === null) return [];
   if (!Array.isArray(value)) throw new ApiError(400, "bad_request", `${field} must be a list.`);
-  const items = value.map((v, i) => text(`${field} item ${i + 1}`, v)).filter((v) => v !== "");
+  const name = (i: number) => (field === "options_considered" ? `Option ${i + 1}` : field === "assumptions" ? `Assumption ${i + 1}` : `${field} item ${i + 1}`);
+  const items = value.map((v, i) => text(name(i), v)).filter((v) => v !== "");
   if (items.length > MAX_ITEMS) throw new ApiError(400, "bad_request", `${field} is limited to ${MAX_ITEMS} items.`);
   return items;
 }
@@ -60,9 +83,10 @@ export function cleanPhase1(raw: unknown): Phase1 {
     })
     .filter((q) => q.question !== "");
   if (custom.length > MAX_ITEMS) throw new ApiError(400, "bad_request", `At most ${MAX_ITEMS} custom questions.`);
-  const reviewRaw = text("review_date", p.review_date, 10);
+  // A date is checked as a date, not as text with a length limit.
+  const reviewRaw = text("review_date", p.review_date, 100);
   if (reviewRaw && !isValidDay(reviewRaw)) {
-    throw new ApiError(400, "bad_request", "review_date must look like 2027-06-30.");
+    throw new ApiError(400, "bad_request", "The review date must be a real date, like 2027-06-30.");
   }
   return {
     decision_statement: text("decision_statement", p.decision_statement),
@@ -93,16 +117,19 @@ export function lockProblems(p: Phase1, today: string): string[] {
   return problems;
 }
 
-/** How many of the 7 required Phase 1 pieces are filled (for the "X of 7 done" indicator). */
-export function lockProgress(p: Phase1): { done: number; total: number } {
+/**
+ * How many of the 7 required Phase 1 pieces pass lockProblems' rules (for "X of 7 done").
+ * The app's public/js/util.js lockChecks() applies the same 7 rules (REL-004).
+ */
+export function lockProgress(p: Phase1, today = new Date().toISOString().slice(0, 10)): { done: number; total: number } {
   const checks = [
     p.decision_statement !== "",
-    p.options_considered.length >= 2 && p.chosen_option !== "",
+    p.options_considered.length >= 2 && p.chosen_option !== "" && p.options_considered.includes(p.chosen_option),
     p.reasoning_and_evidence !== "",
     p.assumptions.length > 0,
     p.success_criteria !== "",
     p.downside_or_regret_check !== "",
-    p.review_date !== null,
+    p.review_date !== null && p.review_date > today,
   ];
   return { done: checks.filter(Boolean).length, total: checks.length };
 }

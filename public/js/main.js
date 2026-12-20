@@ -14,9 +14,19 @@ export const app = {
   online: navigator.onLine,
   /** Cleanup for the current screen (timers, pending saves). */
   leave: null,
-  go(hash) {
-    if (location.hash === hash) route();
-    else location.hash = hash;
+  /** Bumped on every route change; a view that finishes loading after the user moved on checks it (CHAOS-4). */
+  seq: 0,
+  /** How many in-app screens are behind this one in the browser history. */
+  depth: 0,
+  /** Go to a screen. `replace` swaps the current history entry instead of adding one (UX-3). */
+  go(hash, { replace = false } = {}) {
+    if (location.hash === hash) return route();
+    if (replace) {
+      replacing = true;
+      location.replace(hash);
+    } else {
+      location.hash = hash;
+    }
   },
   async refreshSettings() {
     try {
@@ -57,8 +67,18 @@ export function frame({ title, tab = null, left = "", right = "", tabs = true })
   return $("#view");
 }
 
+/** Back arrow: goes back in history when the previous screen is in the app, else to `href`. */
 export const backLink = (href = "#/", label = "Back") =>
-  `<a class="icon-btn" href="${href}" aria-label="${esc(label)}">${ICONS.back}</a>`;
+  `<a class="icon-btn" href="${href}" data-back aria-label="${esc(label)}">${ICONS.back}</a>`;
+
+let replacing = false;
+document.addEventListener("click", (e) => {
+  const back = e.target.closest?.("a[data-back]");
+  if (back && app.depth > 0) {
+    e.preventDefault();
+    history.back();
+  }
+});
 
 function renderSignIn() {
   root.innerHTML = `
@@ -105,6 +125,7 @@ const ROUTES = [
 ];
 
 async function route() {
+  app.seq++;
   if (app.leave) {
     try { app.leave(); } catch { /* ignore */ }
     app.leave = null;
@@ -126,7 +147,15 @@ async function route() {
   app.go("#/");
 }
 
-window.addEventListener("hashchange", route);
+if (history.state?.depth === undefined) history.replaceState({ depth: 0 }, "");
+app.depth = history.state.depth;
+window.addEventListener("hashchange", () => {
+  // New entries get depth + 1; replaced ones keep it; entries we return to remember theirs.
+  if (history.state?.depth === undefined) history.replaceState({ depth: replacing ? app.depth : app.depth + 1 }, "");
+  replacing = false;
+  app.depth = history.state.depth;
+  route();
+});
 window.addEventListener("signed-out", () => {
   store.signedIn = false;
   renderSignIn();

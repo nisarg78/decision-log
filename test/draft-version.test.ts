@@ -88,3 +88,17 @@ describe("versioned draft saves", () => {
     expect(r.status).toBe(400);
   });
 });
+
+describe("lock progress (REL-004)", () => {
+  it("counts the same 7 rules as locking: a past review date or an unlisted choice isn't done", async () => {
+    const d = await newDraft();
+    const ok = await api(`/api/decisions/${d.id}/draft`, { method: "PUT", body: { phase1: fullPhase1("ready"), base_version: 0 } });
+    expect((ok.body as { lock_progress: { done: number } }).lock_progress.done).toBe(7);
+    const past = { ...fullPhase1("ready"), review_date: "2020-01-01" };
+    const r1 = await api(`/api/decisions/${d.id}/draft`, { method: "PUT", body: { phase1: past, base_version: 1 } });
+    expect((r1.body as { lock_progress: { done: number } }).lock_progress.done).toBe(6);
+    const unlisted = { ...fullPhase1("ready"), chosen_option: "Something else" };
+    const r2 = await api(`/api/decisions/${d.id}/draft`, { method: "PUT", body: { phase1: unlisted, base_version: 2 } });
+    expect((r2.body as { lock_progress: { done: number } }).lock_progress.done).toBeLessThan(7);
+  });
+});

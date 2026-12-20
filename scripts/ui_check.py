@@ -405,7 +405,7 @@ def flow(browser, base, passphrase, run, first):
     page.locator(".wisdom-list blockquote").first.wait_for()
     snap(page, run, "wisdom")
     page.click("a[aria-label='Settings']")
-    page.locator("#save-settings").wait_for()
+    page.locator("#sign-out").wait_for()
     page.locator("details.fold summary", has_text="Models").click()
     page.click("#check-gemini")
     page.locator("#check-result .note").wait_for(timeout=20000)
@@ -484,6 +484,18 @@ def flow(browser, base, passphrase, run, first):
     page.click("#lock-btn")
     sheet_choose(page, "ok")
     page.locator(".topbar h1", has_text="Locked").wait_for(timeout=15000)
+
+    # UX-3 regression: Back after creating a draft returns to the Log, not to an empty New form.
+    page.goto(base + "/#/")
+    page.locator(".entries").first.wait_for()
+    page.click("a[aria-label='New decision']")
+    page.locator("[data-mode=write]").click()
+    page.fill("#title", f"{tag} back-button test")
+    page.click("button[type=submit]")
+    page.locator("#step-h").wait_for()
+    page.click("a[data-back]")
+    page.locator(".topbar h1", has_text="Decision Log").wait_for()
+    run.check("Back after creating a draft goes to the Log", page.url.endswith("#/"), page.url)
 
     page.goto(base + "/#/")
     page.locator(".entries").first.wait_for()

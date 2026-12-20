@@ -17,7 +17,9 @@ export async function renderAsk(threadId) {
         `<div class="note"><p>Chats aren't saved on this phone. Open this one when you're back online.</p></div>`;
       return;
     }
+    const seq = app.seq;
     const t = await api.get(`/api/chat/threads/${threadId}`);
+    if (seq !== app.seq) return; // the user moved on while it loaded (CHAOS-4)
     messages = t.messages;
     thread = t;
   }
@@ -46,7 +48,7 @@ export async function renderAsk(threadId) {
     <div class="messages" id="messages" aria-live="polite">${messages.map(bubble).join("")}</div>
     ${!thread ? `<div id="threads"></div>` : ""}
     <form class="composer" id="composer">
-      <textarea id="question" rows="1" aria-label="Ask anything" placeholder="Ask anything" ${ready ? "" : "disabled"}></textarea>
+      <textarea id="question" rows="1" maxlength="8000" aria-label="Ask anything" placeholder="Ask anything" ${ready ? "" : "disabled"}></textarea>
       <button type="submit" class="icon-btn filled" aria-label="Send" ${ready ? "" : "disabled"}>${ICONS.send}</button>
     </form>
     ${thread ? `<div class="actions"><button type="button" class="btn btn-danger" id="delete-chat">Delete this chat</button></div>` : ""}`;

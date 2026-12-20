@@ -33,6 +33,26 @@ const dayFmt = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeri
 const timeFmt = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
 
 export const fmtDay = (isoDay) => (isoDay ? dayFmt.format(dayDate(isoDay)) : "");
+/** The phone's own calendar day for a server timestamp (UTC), e.g. a lock time (UX-1). */
+export const fmtDateOf = (iso) => (iso ? dayFmt.format(new Date(iso)) : "");
+
+/**
+ * The 7 parts a draft needs before it can be locked: the same rules as the server's
+ * lockProblems()/lockProgress() in src/decisions.ts (REL-004). Returns { key: done }.
+ */
+export function lockChecks(p, today = localToday()) {
+  const options = p.options_considered.map((x) => x.trim()).filter(Boolean);
+  return {
+    statement: !!p.decision_statement.trim(),
+    options: options.length >= 2 && !!p.chosen_option && options.includes(p.chosen_option),
+    reasoning: !!p.reasoning_and_evidence.trim(),
+    assumptions: p.assumptions.some((x) => x.trim()),
+    success: !!p.success_criteria.trim(),
+    downside: !!p.downside_or_regret_check.trim(),
+    review: !!p.review_date && p.review_date > today,
+  };
+}
+export const lockDone = (p) => Object.values(lockChecks(p)).filter(Boolean).length;
 export const fmtTime = (iso) => (iso ? timeFmt.format(new Date(iso)) : "");
 
 export function daysUntil(isoDay) {

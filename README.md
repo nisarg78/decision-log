@@ -99,7 +99,7 @@ To update later: `npm run deploy` again.
 
 1. Open your Worker's address in **Safari** and unlock it with your passphrase.
 2. Tap **Share → Add to Home Screen**. From now on, open it from the icon: it runs full-screen and stays signed in for 180 days.
-3. **Wisdom → ⚙ Settings → Models → Test Gemini & list models.** Every row should show ✓. If a model has ✗, copy a name from the list into that box and tap **Save coach settings**.
+3. **Wisdom → ⚙ Settings → Models → Test Gemini & list models.** Every row should show ✓. If a model has ✗, copy a name from the list into that box and tap **Save models**.
 4. **Log → + → Quick Dump.** Type a real decision you're making in a sentence or two (the keyboard's microphone works for dictation) and tap **Turn into a draft**. Check the three steps; the coach's suggestions are only a starting point.
 5. Test offline: turn on **Airplane Mode**, open the app from the Home Screen, change a word in the draft. You should see "saved on this phone only". Turn Airplane Mode off and the change syncs.
 6. When the draft says **7 of 7 done**, lock it. Or, if it was only a test, tap **Delete draft**. Only drafts can be deleted; locked decisions are permanent.

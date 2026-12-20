@@ -2,7 +2,7 @@
 import { api, request } from "./api.js";
 import { store } from "./store.js";
 import { app, frame, backLink } from "./main.js";
-import { $, $$, esc, fmtDay, localToday, ICONS, QUADRANTS, toast, sheet, confirmSheet, busy } from "./util.js";
+import { $, $$, esc, fmtDay, fmtDateOf, localToday, ICONS, QUADRANTS, toast, sheet, confirmSheet, busy } from "./util.js";
 
 const CATEGORY_LABEL = {
   career: "Career", finance: "Money", product: "Product", personal: "Personal",
@@ -19,6 +19,7 @@ export async function renderWisdom() {
   if (app.online) {
     view.innerHTML = `<p class="loading">Gathering your rules…</p>`;
     try { rules = await api.get("/api/wisdom"); } catch (e) { if (!e.offline) throw e; }
+    if (!view.isConnected) return; // the user moved on while it loaded (CHAOS-4)
   }
   if (!app.online) {
     rules = store.list().filter((d) => d.status === "COMPLETED" && d.wisdom_rule).map((d) => ({
@@ -43,7 +44,7 @@ export async function renderWisdom() {
         </div>
         <ul class="wisdom-list">${shown.map((r) => `<li>
           <blockquote>${esc(r.rule)}</blockquote>
-          <a href="#/d/${esc(r.decision_id)}/audit">From “${esc(r.title)}”, ${esc(fmtDay(r.completed_at?.slice(0, 10)))}</a>
+          <a href="#/d/${esc(r.decision_id)}/audit">From “${esc(r.title)}”, ${esc(fmtDateOf(r.completed_at))}</a>
         </li>`).join("")}</ul>`
       : `<div class="empty"><p>No rules yet.</p><p class="muted">Each time you complete a review, the coach turns what you learned into one short rule and keeps it here.</p></div>`}`;
     $$("[data-cat]", view).forEach((b) => b.addEventListener("click", () => { filter = b.dataset.cat; draw(); }));
@@ -63,6 +64,7 @@ const MODEL_ROWS = [
 export async function renderSettings() {
   const view = frame({ title: "Settings", tab: "wisdom", left: backLink("#/wisdom", "Back to Wisdom") });
   const s = app.online ? await app.refreshSettings() : app.settings;
+  if (!view.isConnected) return; // the user moved on while it loaded (CHAOS-4)
   if (!s.models) s.models = {};
   const overrides = s.model_overrides ?? {};
   view.innerHTML = `
@@ -91,9 +93,9 @@ export async function renderSettings() {
         <button type="button" class="btn btn-outline" id="check-gemini" ${app.aiReady() ? "" : "disabled"}>Test Gemini &amp; list models</button>
         ${app.aiReady() ? "" : `<p class="small muted">${esc(s.ai_enabled ? (s.gemini_key_configured ? "Connect to the internet to test." : "Add the Gemini API key first.") : "Turn on Use Gemini and save first.")}</p>`}
         <div id="check-result" aria-live="polite"></div>
+        <button type="button" class="btn" id="save-settings">Save models</button>
       </details>
       <p class="hint" id="settings-error" role="alert"></p>
-      <button type="button" class="btn" id="save-settings">Save coach settings</button>
     </section>
 
     <section aria-labelledby="data-h">
@@ -119,25 +121,45 @@ export async function renderSettings() {
   };
   lockWhenOffline();
 
-  $("#save-settings").addEventListener("click", async (e) => {
+  // Switches apply the moment they change (UX-2): "Use Gemini" off must never wait for a Save.
+  async function saveSettings(patch, okMessage) {
     const err = $("#settings-error");
     err.textContent = "";
+    app.settings = await api.put("/api/settings", patch);
+    store.saveSettings(app.settings);
+    toast(okMessage);
+  }
+  $("#ai-enabled").addEventListener("change", async (e) => {
+    const on = e.target.checked;
+    try {
+      await saveSettings({ ai_enabled: on }, on ? "Gemini is on." : "Gemini is off. Nothing is sent to Google.");
+    } catch (ex) {
+      e.target.checked = !on;
+      $("#settings-error").textContent = ex.message;
+    }
+  });
+  $("#default-tier").addEventListener("change", async (e) => {
+    try {
+      await saveSettings({ default_tier: e.target.value }, "Default model for new chats saved.");
+    } catch (ex) {
+      $("#settings-error").textContent = ex.message;
+    }
+  });
+  $("#save-settings").addEventListener("click", async (e) => {
     const model_overrides = {};
     $$("[data-model]", view).forEach((i) => { model_overrides[i.dataset.model] = i.value.trim(); });
     const done = busy(e.currentTarget, "Saving…");
     try {
-      app.settings = await api.put("/api/settings", {
-        ai_enabled: $("#ai-enabled").checked,
-        default_tier: $("#default-tier").value,
-        model_overrides,
+      await saveSettings({ model_overrides }, "Models saved.");
+      // Update the "Now:" lines in place, so the screen doesn't jump or fold up (UX-7).
+      MODEL_ROWS.forEach(([k]) => {
+        const hint = $(`#m-${k}`)?.previousElementSibling;
+        if (hint) hint.textContent = hint.textContent.replace(/Now: .*$/, `Now: ${app.settings.models?.[k] ?? ""}`);
       });
-      store.saveSettings(app.settings);
-      toast("Coach settings saved.");
-      renderSettings();
     } catch (ex) {
-      err.textContent = ex.message;
-      done();
+      $("#settings-error").textContent = ex.message;
     }
+    done();
   });
 
   $$("[data-export]", view).forEach((b) => b.addEventListener("click", async () => {
@@ -154,6 +176,15 @@ export async function renderSettings() {
   $("#import-file").addEventListener("change", (e) => importFile(e.target));
 
   $("#sign-out").addEventListener("click", async () => {
+    if (!app.online) {
+      // Signing out has to end the session on the server too, or this phone stays signed in (CHAOS-7).
+      await sheet({
+        title: "Signing out needs a connection",
+        body: "The server has to end this phone's session. Sign out when you're back online.",
+        actions: [{ label: "OK", value: "ok" }],
+      });
+      return;
+    }
     const unsynced = store.unsyncedDraftIds().length;
     const ok = await confirmSheet({
       title: "Sign out of this phone?",
@@ -162,7 +193,12 @@ export async function renderSettings() {
       style: "danger",
     });
     if (!ok) return;
-    try { await api.post("/api/auth/logout"); } catch { /* signing out locally still works */ }
+    try {
+      await api.post("/api/auth/logout");
+    } catch (ex) {
+      toast(`Couldn't sign out: ${ex.message}`, true);
+      return;
+    }
     store.clearAll();
     location.hash = "#/";
     window.dispatchEvent(new CustomEvent("signed-out"));

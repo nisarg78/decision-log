@@ -2,21 +2,11 @@
 import { api } from "./api.js";
 import { store } from "./store.js";
 import { app, frame, backLink } from "./main.js";
-import { $, $$, esc, fmtDay, daysUntil, relDays, impactChip, miniGrid, ICONS, busy, toast } from "./util.js";
+import { $, $$, esc, fmtDay, fmtDateOf, daysUntil, relDays, impactChip, miniGrid, ICONS, busy, toast, lockDone, localToday } from "./util.js";
 
 function progressOf(d) {
   const local = store.draft(d.id);
-  const p = local ? local.phase1 : d.phase1;
-  const checks = [
-    !!p.decision_statement,
-    p.options_considered.filter(Boolean).length >= 2 && !!p.chosen_option,
-    !!p.reasoning_and_evidence,
-    p.assumptions.filter(Boolean).length > 0,
-    !!p.success_criteria,
-    !!p.downside_or_regret_check,
-    !!p.review_date,
-  ];
-  return checks.filter(Boolean).length;
+  return lockDone(local ? local.phase1 : d.phase1);
 }
 
 function entry(d) {
@@ -30,12 +20,15 @@ function entry(d) {
     cls = "is-draft";
     meta = `<span>Draft</span><span class="nums">${progressOf(d)} of 7 done</span>${local ? "<span>Not synced yet</span>" : ""}`;
   } else if (d.status === "LOCKED") {
-    meta = `<span>Locked ${esc(fmtDay(d.locked_at?.slice(0, 10)))}</span><span>Review ${esc(relDays(daysUntil(d.review_date)))}</span>`;
+    meta = `<span>Locked ${esc(fmtDateOf(d.locked_at))}</span><span>Review ${esc(relDays(daysUntil(d.review_date)))}</span>`;
   } else if (d.status === "PENDING_REVIEW") {
     cls = "is-due";
-    meta = `<span>Review due since ${esc(fmtDay(d.review_date))}</span>`;
+    // A review started before its date isn't "due since" a future day (UX-11).
+    meta = d.review_date > localToday()
+      ? `<span>Reviewing early (planned for ${esc(fmtDay(d.review_date))})</span>`
+      : `<span>Review due since ${esc(fmtDay(d.review_date))}</span>`;
   } else {
-    meta = `<span>Reviewed ${esc(fmtDay(d.completed_at?.slice(0, 10)))}</span>`;
+    meta = `<span>Reviewed ${esc(fmtDateOf(d.completed_at))}</span>`;
     extra = (d.wisdom_rule ? `<span class="entry-rule">${esc(d.wisdom_rule)}</span>` : "") + (d.audit ? miniGrid(d.audit.quadrant) : "");
   }
   return `<li class="entry ${cls}"><a href="#/d/${esc(d.id)}">
@@ -69,6 +62,7 @@ export async function renderLog() {
     } catch (e) {
       if (!e.offline) throw e;
     }
+    if (!view.isConnected) return; // the user moved on while it loaded (CHAOS-4)
   }
   if (!list.length) {
     view.innerHTML = `<div class="empty">
@@ -103,7 +97,7 @@ export async function renderNew() {
           ? `<div class="field">
               <label class="field-label" for="note">What are you deciding?</label>
               <p class="hint">Type it however it comes out: the options, what you're leaning towards, what worries you. The coach sorts it into a draft you can fix.</p>
-              <textarea id="note" class="big" required minlength="10"></textarea>
+              <textarea maxlength="5000" id="note" class="big" required minlength="10"></textarea>
             </div>`
           : `<div class="field">
               <label class="field-label" for="title">Short title</label>
@@ -111,7 +105,7 @@ export async function renderNew() {
             </div>
             <div class="field">
               <label class="field-label" for="description">Context <span class="muted small">(optional)</span></label>
-              <textarea id="description"></textarea>
+              <textarea maxlength="5000" id="description"></textarea>
             </div>`}
         <label class="toggle">
           <span><b>Keep private</b><br><span class="small muted">Never sent to Gemini, not even to find similar decisions.</span></span>
@@ -144,7 +138,7 @@ export async function renderNew() {
       try {
         const d = await api.post("/api/decisions", { title, description: $("#description").value.trim(), is_private: isPrivate });
         store.saveDecision(d);
-        app.go(`#/d/${d.id}`);
+        app.go(`#/d/${d.id}`, { replace: true });
       } catch (ex) { err.textContent = ex.message; done(); }
       return;
     }
@@ -157,7 +151,7 @@ export async function renderNew() {
         const d = await api.post("/api/decisions", { title: firstLine(note), description: note, is_private: isPrivate });
         store.saveDecision(d);
         if (isPrivate) toast("Private: your note stays here. Fill in the fields yourself.");
-        app.go(`#/d/${d.id}`);
+        app.go(`#/d/${d.id}`, { replace: true });
       } catch (ex) { err.textContent = ex.message; done(); }
       return;
     }
@@ -170,11 +164,11 @@ export async function renderNew() {
       d = await api.put(`/api/decisions/${d.id}/draft`, { title: suggestion.title || d.title, description: note, phase1: suggestion.phase1 });
       store.saveDecision(d);
       toast("The coach filled in what it could. Check each field before you lock.");
-      app.go(`#/d/${d.id}`);
+      app.go(`#/d/${d.id}`, { replace: true });
     } catch (ex) {
       if (d) {
         toast(`The coach couldn't sort it (${ex.message}). Your note is saved as the context.`, true);
-        app.go(`#/d/${d.id}`);
+        app.go(`#/d/${d.id}`, { replace: true });
       } else {
         err.textContent = ex.message;
         done();

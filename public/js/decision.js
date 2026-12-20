@@ -5,7 +5,7 @@ import { app, frame, backLink } from "./main.js";
 import { coachUnavailable } from "./log.js";
 import {
   $, $$, esc, fmtDay, fmtTime, daysUntil, relDays, addMonths, localToday, impactChip, IMPACT, QUADRANTS,
-  ICONS, busy, toast, sheet, confirmSheet, scrollToEl,
+  ICONS, busy, toast, sheet, confirmSheet, scrollToEl, lockChecks, fmtDateOf,
 } from "./util.js";
 
 async function load(id) {
@@ -25,7 +25,26 @@ async function load(id) {
 }
 
 export async function renderDecision(id, tab) {
-  const d = await load(id);
+  const seq = app.seq;
+  let d;
+  try {
+    d = await load(id);
+  } catch (e) {
+    if (e.status === 404) {
+      // E.g. Back to a draft that has since been deleted (UX-3).
+      if (seq === app.seq) {
+        toast("That decision isn't in your log any more.");
+        app.go("#/", { replace: true });
+      }
+      return;
+    }
+    throw e;
+  }
+  // The user moved on while this was loading: don't draw over the newer screen (CHAOS-4).
+  if (seq !== app.seq) return;
+  // Leftovers on the phone for a stage this decision has passed (CHAOS-3).
+  if (d.status !== "DRAFT") store.clearDraft(d.id);
+  if (d.status !== "PENDING_REVIEW") store.clearReflection(d.id);
   if (d.status === "DRAFT") return renderDraft(d);
   if (d.status === "LOCKED") return renderLocked(d);
   return renderReview(d, tab);
@@ -83,18 +102,7 @@ function clean(list) {
   return list.map((x) => x.trim()).filter(Boolean);
 }
 
-function checks(p) {
-  const options = clean(p.options_considered);
-  return {
-    statement: !!p.decision_statement.trim(),
-    options: options.length >= 2 && !!p.chosen_option && options.includes(p.chosen_option),
-    reasoning: !!p.reasoning_and_evidence.trim(),
-    assumptions: clean(p.assumptions).length > 0,
-    success: !!p.success_criteria.trim(),
-    downside: !!p.downside_or_regret_check.trim(),
-    review: !!p.review_date && p.review_date > localToday(),
-  };
-}
+const checks = (p) => lockChecks(p);
 const STEP_CHECKS = [["statement", "options"], ["reasoning", "assumptions"], ["success", "downside", "review"]];
 const MISSING = {
   statement: "Describe the decision.",
@@ -269,7 +277,7 @@ function renderDraft(d) {
         <div class="field">
           <label class="field-label" for="f-statement">What are you deciding?</label>
           <p class="hint">One or two sentences, in the words you'd use to a friend.</p>
-          <textarea id="f-statement" data-field="decision_statement">${esc(p.decision_statement)}</textarea>
+          <textarea maxlength="5000" id="f-statement" data-field="decision_statement">${esc(p.decision_statement)}</textarea>
         </div>
         <div class="field">
           <span class="field-label" id="options-label">Options you considered</span>
@@ -283,7 +291,7 @@ function renderDraft(d) {
         <div class="field">
           <label class="field-label" for="f-reasoning">Why this option?</label>
           <p class="hint">Your reasoning and the evidence you have today. This is what you'll judge later, not the outcome.</p>
-          <textarea id="f-reasoning" class="big" data-field="reasoning_and_evidence">${esc(p.reasoning_and_evidence)}</textarea>
+          <textarea maxlength="5000" id="f-reasoning" class="big" data-field="reasoning_and_evidence">${esc(p.reasoning_and_evidence)}</textarea>
         </div>
         <div class="field">
           <span class="field-label">What must be true for this to work?</span>
@@ -296,11 +304,11 @@ function renderDraft(d) {
       <div class="field">
         <label class="field-label" for="f-success">What does success look like?</label>
         <p class="hint">Something you could check, with a number or a date if you can.</p>
-        <textarea id="f-success" data-field="success_criteria">${esc(p.success_criteria)}</textarea>
+        <textarea maxlength="5000" id="f-success" data-field="success_criteria">${esc(p.success_criteria)}</textarea>
       </div>
       <div class="field">
         <label class="field-label" for="f-downside">If it goes wrong, what's the worst case, and could you live with it?</label>
-        <textarea id="f-downside" data-field="downside_or_regret_check">${esc(p.downside_or_regret_check)}</textarea>
+        <textarea maxlength="5000" id="f-downside" data-field="downside_or_regret_check">${esc(p.downside_or_regret_check)}</textarea>
       </div>
       <div class="field">
         <label class="field-label" for="f-review">When should you look back?</label>
@@ -327,6 +335,7 @@ function renderDraft(d) {
   }
 
   function draw() {
+    if (!view.isConnected) return; // the user has left this screen
     view.innerHTML = `
       <div class="progress"><span id="progress-text" class="nums"></span><span class="progress-bar" aria-hidden="true"><i id="progress-bar"></i></span></div>
       <div class="segmented" role="group" aria-label="Steps">
@@ -490,7 +499,7 @@ function renderDraft(d) {
       await api.del(`/api/decisions/${d.id}`);
       store.forgetDecision(d.id);
       toast("Draft deleted.");
-      app.go("#/");
+      app.go("#/", { replace: true });
     } catch (ex) {
       toast(ex.message, true);
     }
@@ -513,19 +522,30 @@ function renderDraft(d) {
     });
     if (!ok) return;
     const done = busy($("#lock-btn"), "Locking…");
-    try {
-      if (dirty) { await saving; await pushToServer(); }
-      if (dirty) throw new Error("Your latest changes aren't on the server yet. Try again in a moment.");
-      const locked = await api.post(`/api/decisions/${d.id}/lock`);
+    const here = location.hash;
+    const finish = (locked) => {
       store.clearDraft(d.id);
       store.saveDecision(locked);
       app.leave = null;
-      toast("Locked.");
-      renderLocked(locked, true);
+      if (location.hash === here) renderLocked(locked, true);
+    };
+    try {
+      if (dirty) { await saving; await pushToServer(); }
+      if (dirty) {
+        const why = $("#saved-state")?.textContent || "";
+        throw new Error(why.startsWith("Not saved") ? why.replace(/^Not saved to the server: /, "Can't lock yet: ") : "Your latest changes aren't on the server yet. Try again in a moment.");
+      }
+      finish(await api.post(`/api/decisions/${d.id}/lock`));
     } catch (ex) {
       done();
-      if (ex.offline) return lock();
-      toast(ex.message, true);
+      // The lock may have reached the server even though the reply was lost (CHAOS-3): check.
+      if (ex.offline || ex.status === 409) {
+        try {
+          const now = await api.get(`/api/decisions/${d.id}`);
+          if (now.status !== "DRAFT") return finish(now);
+        } catch { /* still unreachable */ }
+      }
+      toast(ex.offline ? "The connection dropped before locking. Your draft is safe; try again." : ex.message, true);
     }
   }
 
@@ -556,7 +576,7 @@ function renderLocked(d, justLocked = false) {
     try {
       const fresh = await api.post(`/api/decisions/${d.id}/start-review`);
       store.saveDecision(fresh);
-      app.go(`#/d/${d.id}/reflect`);
+      app.go(`#/d/${d.id}/reflect`, { replace: true });
     } catch (ex) {
       done();
       toast(ex.message, true);
@@ -598,7 +618,7 @@ function renderReview(d, tabParam) {
       ${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}" aria-controls="tab-panel" ${k === "audit" && !completed ? "disabled" : ""}>${l}</button>`).join("")}
     </div>
     <div id="tab-panel" role="tabpanel"></div>`;
-  $$("[data-tab]", view).forEach((b) => b.addEventListener("click", () => app.go(`#/d/${d.id}/${b.dataset.tab}`)));
+  $$("[data-tab]", view).forEach((b) => b.addEventListener("click", () => app.go(`#/d/${d.id}/${b.dataset.tab}`, { replace: true })));
   const panel = $("#tab-panel");
   if (tab === "original") {
     panel.innerHTML = `${lockedStamp(d)}${record(d)}${triageNote(d.triage)}`;
@@ -643,7 +663,7 @@ function reflectForm(d, panel) {
     <form id="reflect-form" novalidate>
       <div class="field">
         <label class="field-label" for="r-outcome">What actually happened?</label>
-        <textarea id="r-outcome" class="big" data-field="actual_outcome">${esc(r.actual_outcome)}</textarea>
+        <textarea maxlength="5000" id="r-outcome" class="big" data-field="actual_outcome">${esc(r.actual_outcome)}</textarea>
       </div>
       <div class="field">
         <span class="field-label">Did your assumptions hold?</span>
@@ -656,12 +676,12 @@ function reflectForm(d, panel) {
       <div class="field">
         <label class="field-label" for="r-blind">What did you miss?</label>
         <p class="hint">Something you didn't consider at the time.</p>
-        <textarea id="r-blind" data-field="blind_spots">${esc(r.blind_spots)}</textarea>
+        <textarea maxlength="5000" id="r-blind" data-field="blind_spots">${esc(r.blind_spots)}</textarea>
       </div>
       <div class="field">
         <label class="field-label" for="r-process">What would you change about how you decided?</label>
         <p class="hint">About the process, not the result.</p>
-        <textarea id="r-process" data-field="process_improvements">${esc(r.process_improvements)}</textarea>
+        <textarea maxlength="5000" id="r-process" data-field="process_improvements">${esc(r.process_improvements)}</textarea>
       </div>
       <div class="field">
         <span class="field-label">Knowing only what you knew then, would you make the same call?</span>
@@ -708,15 +728,26 @@ function reflectForm(d, panel) {
     const ok = await confirmSheet({ title: "Complete the review?", body: "Your reflection is locked too. Then the coach checks how much was your process and how much was luck.", ok: "Complete it", style: "lock" });
     if (!ok) return;
     const done = busy($("#complete-btn"), app.aiReady(d.is_private) ? "Completing, then auditing…" : "Completing…");
+    const here = location.hash;
+    const finish = (decision, auditError) => {
+      store.clearReflection(d.id);
+      store.saveDecision(decision);
+      if (auditError) toast(`Review saved. No audit: ${auditError}`, true);
+      if (location.hash === here) app.go(`#/d/${d.id}/audit`, { replace: true });
+    };
     try {
       const res = await api.post(`/api/decisions/${d.id}/complete`, { phase2: r });
-      store.clearReflection(d.id);
-      store.saveDecision(res.decision);
-      if (res.audit_error) toast(`Review saved. No audit: ${res.audit_error}`, true);
-      app.go(`#/d/${d.id}/audit`);
+      finish(res.decision, res.audit_error);
     } catch (ex) {
       done();
-      toast(ex.message, true);
+      // The review may have been saved even though the reply was lost (CHAOS-3): check.
+      if (ex.offline || ex.status === 409) {
+        try {
+          const now = await api.get(`/api/decisions/${d.id}`);
+          if (now.status === "COMPLETED") return finish(now, null);
+        } catch { /* still unreachable */ }
+      }
+      toast(ex.offline ? "The connection dropped. Your reflection is saved on this phone; try again." : ex.message, true);
     }
   });
   update();
