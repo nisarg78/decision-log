@@ -52,10 +52,10 @@ Wave 1 hit the account's spending limit early and was resumed after it reset, wi
 | release-verifier | 18 | 0 | 7 | 11 | 10 | 8 | 1 |
 | **Total** | **117** | **3** | **47** | **67** | **62** | **55** | 5 |
 
-Four findings were reported twice (REL-002 = SEC-05, UX-8 = CHAOS-8, UX-12 = DES-1, DES-19 = UX-1, plus
-CHAOS-18 = UX-11 found later); they are counted under each agent and fixed once. Unique findings: 112.
-**All 3 P0s and all 41 unique P1s that weren't demoted are fixed and verified**, plus 10 P2s that were
-one-line fixes next to the P1 work. 4 P1s were demoted to P2 (reasons in the table below).
+Five findings were reported twice (REL-002 = SEC-05, UX-8 = CHAOS-8, UX-12 = DES-1, DES-19 = UX-1,
+CHAOS-18 = UX-11); they are counted under each agent and fixed once. Unique findings: 112.
+**All 3 P0s and all 41 unique P1s that weren't demoted are fixed and verified**, plus 13 P2s that were
+small fixes next to the P1 work. 4 P1s were demoted to P2 (reasons in the table below).
 
 ## How the fixes were done
 
