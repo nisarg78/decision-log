@@ -4,6 +4,8 @@ A private decision journal that runs on your iPhone, with Google Gemini as a coa
 
 You record a decision **before** you know how it turns out: what you chose, why, what must be true, and what success looks like. Then you **lock** it. The server stamps the time, and from then on the record can't be edited, not even by you. On the review date you write what actually happened. The coach then sorts the result into one of four boxes (Earned, Bad Luck, Lucky, Lesson), so you learn from your process and not just your luck, and it keeps one rule from each review on your Wisdom tab.
 
+How it's built, the goal behind it, and where everything lives: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 There's also an **Ask** tab for any question to Gemini, which can optionally draw on your past decisions.
 
 It runs entirely on Cloudflare's free tier: a Worker, its static files, and a D1 database. There's nothing to run on your laptop, no App Store, and no certificates. You open a web address in Safari and add it to your Home Screen.
